@@ -1,12 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Building2, CalendarClock, Users } from "lucide-react";
+import { Building2, CalendarClock, Plus, Users } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { CompaniesPanel } from "@/components/admin/companies-panel";
 import { EventsPanel } from "@/components/admin/events-panel";
+import { LeaderForm } from "@/components/admin/leader-form";
 import { ROLE_LABELS } from "@/lib/constants";
 import type { AdminCompany, AdminCoordinator, AdminEvent } from "@/app/admin/page";
 
@@ -24,6 +32,7 @@ export function AdminPanel({
   assistantCoordinators,
 }: AdminPanelProps) {
   const [tab, setTab] = useState("companies");
+  const [leaderOpen, setLeaderOpen] = useState(false);
 
   const assignment = useMemo(() => {
     const map = new Map<string, string[]>();
@@ -80,7 +89,17 @@ export function AdminPanel({
         </TabsContent>
 
         <TabsContent value="coordinators" className="mt-4">
-          <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">
+              {coordinators.length} liderança(s) cadastrada(s)
+            </p>
+            <Button onClick={() => setLeaderOpen(true)} className="gap-2 rounded-full">
+              <Plus className="h-4 w-4" />
+              Adicionar líder
+            </Button>
+          </div>
+
+          <div className="mt-4 space-y-2">
             {coordinators.length === 0 && (
               <p className="text-sm text-muted-foreground">
                 Nenhuma liderança cadastrada ainda.
@@ -109,6 +128,15 @@ export function AdminPanel({
           </div>
         </TabsContent>
       </Tabs>
+
+      <Dialog open={leaderOpen} onOpenChange={setLeaderOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="font-display">Adicionar líder</DialogTitle>
+          </DialogHeader>
+          <LeaderForm onClose={() => setLeaderOpen(false)} />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

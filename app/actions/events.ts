@@ -28,6 +28,7 @@ export async function upsertEvent(
   const parsed = eventUpsertSchema.safeParse({
     id: formData.get("id") || undefined,
     title: formData.get("title"),
+    date: formData.get("date"),
     startTime: formData.get("startTime"),
     endTime: formData.get("endTime"),
     location: formData.get("location"),
@@ -45,8 +46,8 @@ export async function upsertEvent(
 
   const payload = {
     title: data.title,
-    start_time: localToIso(data.startTime),
-    end_time: localToIso(data.endTime),
+    start_time: localToIso(`${data.date}T${data.startTime}`),
+    end_time: localToIso(`${data.date}T${data.endTime}`),
     location: data.location,
     color_code: data.colorCode,
     target_roles: data.targetRoles,

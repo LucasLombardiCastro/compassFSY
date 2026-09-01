@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 const config: Config = {
   darkMode: ["class"],
@@ -18,7 +19,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -56,6 +57,7 @@ const config: Config = {
         },
         brand: {
           cyan: "hsl(var(--brand-cyan))",
+          cyanStrong: "hsl(var(--brand-cyan-strong))",
           magenta: "hsl(var(--brand-magenta))",
           green: "hsl(var(--brand-green))",
           orange: "hsl(var(--brand-orange))",
@@ -90,7 +92,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 };
 
 export default config;

@@ -56,14 +56,24 @@ export function EventForm({ event, onClose }: EventFormProps) {
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="space-y-2">
+          <Label htmlFor="date">Data</Label>
+          <Input
+            id="date"
+            name="date"
+            type="date"
+            defaultValue={event?.date}
+            required
+          />
+        </div>
         <div className="space-y-2">
           <Label htmlFor="startTime">Início</Label>
           <Input
             id="startTime"
             name="startTime"
-            type="datetime-local"
-            defaultValue={event?.startLocal}
+            type="time"
+            defaultValue={event?.startTime}
             required
           />
         </div>
@@ -72,8 +82,8 @@ export function EventForm({ event, onClose }: EventFormProps) {
           <Input
             id="endTime"
             name="endTime"
-            type="datetime-local"
-            defaultValue={event?.endLocal}
+            type="time"
+            defaultValue={event?.endTime}
             required
           />
         </div>

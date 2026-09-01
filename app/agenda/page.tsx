@@ -2,8 +2,12 @@ import { getSessionUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppShell } from "@/components/app-shell";
 import { AgendaView } from "@/components/agenda/agenda-view";
-import { CompanyPlansView } from "@/components/agenda/company-plans-view";
-import type { ActivityPlan, Company, FsyEvent } from "@/lib/types";
+import type { ActivityPlan, Company, FsyEvent, Profile } from "@/lib/types";
+import {
+  buildAssistantCoordinatorGroups,
+  buildCompanyPlanGroups,
+  type PlanGroup,
+} from "@/lib/planning";
 
 export const dynamic = "force-dynamic";
 
@@ -21,65 +25,6 @@ export interface AgendaEventData {
     planningText: string;
     isCompleted: boolean;
   }[];
-}
-
-export interface CompanyPlanEvent {
-  id: string;
-  title: string;
-  start_time: string;
-  location: string;
-  color_code: string;
-  is_separated: boolean;
-  plans: {
-    consultantIndex: number;
-    consultantName: string;
-    planningText: string;
-    isCompleted: boolean;
-  }[];
-}
-
-export interface CompanyPlansData {
-  id: string;
-  name: string;
-  consultants: string[];
-  events: CompanyPlanEvent[];
-}
-
-function mapCompanyPlans(
-  company: Company,
-  events: FsyEvent[],
-  plans: ActivityPlan[],
-  consultants: string[]
-): CompanyPlanEvent[] {
-  const companyEvents = events.filter((e) =>
-    e.target_roles.includes("CONSULTANTS")
-  );
-  const companyPlans = plans.filter((p) => p.company_id === company.id);
-
-  return companyEvents.map((e) => {
-    const indices = e.is_separated
-      ? consultants.map((_, i) => i + 1)
-      : [0];
-    return {
-      id: e.id,
-      title: e.title,
-      start_time: e.start_time,
-      location: e.location,
-      color_code: e.color_code,
-      is_separated: e.is_separated,
-      plans: indices.map((idx) => {
-        const plan = companyPlans.find(
-          (p) => p.event_id === e.id && p.consultant_index === idx
-        );
-        return {
-          consultantIndex: idx,
-          consultantName: idx === 0 ? "Companhia" : consultants[idx - 1] ?? `Consultor ${idx}`,
-          planningText: plan?.planning_text ?? "",
-          isCompleted: plan?.is_completed ?? false,
-        };
-      }),
-    };
-  });
 }
 
 export default async function AgendaPage() {
@@ -150,17 +95,28 @@ export default async function AgendaPage() {
 
   const targetRole = user.role;
 
-  const [eventsRes, myPlansRes, companiesRes, consultantsRes, allPlansRes] =
-    await Promise.all([
-      admin.from("events").select("*").order("start_time"),
-      admin.from("activity_plans").select("*").eq("profile_id", user.profileId),
-      admin.from("companies").select("*").order("name"),
-      admin.from("company_consultants").select("*").order("created_at"),
-      admin.from("activity_plans").select("*"),
-    ]);
+  const [
+    eventsRes,
+    myPlansRes,
+    companiesRes,
+    consultantsRes,
+    allPlansRes,
+    profilesRes,
+  ] = await Promise.all([
+    admin.from("events").select("*").order("start_time"),
+    admin.from("activity_plans").select("*").eq("profile_id", user.profileId),
+    admin.from("companies").select("*").order("name"),
+    admin.from("company_consultants").select("*").order("created_at"),
+    admin.from("activity_plans").select("*"),
+    admin.from("profiles").select("*").order("full_name"),
+  ]);
 
   const allEvents = (eventsRes.data ?? []) as FsyEvent[];
   const myPlans = myPlansRes.data as ActivityPlan[];
+  const allCompanies = (companiesRes.data ?? []) as Company[];
+  const allConsultants = consultantsRes.data ?? [];
+  const allPlans = allPlansRes.data as ActivityPlan[];
+  const profiles = (profilesRes.data ?? []) as Profile[];
 
   const ownEvents = allEvents.filter((e) => e.target_roles.includes(targetRole));
   const ownData: AgendaEventData[] = ownEvents.map((e) => {
@@ -184,10 +140,6 @@ export default async function AgendaPage() {
     };
   });
 
-  const allCompanies = (companiesRes.data ?? []) as Company[];
-  const allConsultants = consultantsRes.data ?? [];
-  const allPlans = allPlansRes.data as ActivityPlan[];
-
   const myCompanies =
     user.role === "ASSISTANT_COORDINATOR"
       ? allCompanies.filter(
@@ -197,30 +149,42 @@ export default async function AgendaPage() {
         )
       : allCompanies;
 
-  const companyPlans: CompanyPlansData[] = myCompanies.map((company) => {
-    const companyConsultants = allConsultants
-      .filter((x) => x.company_id === company.id)
+  const consultantsByCompany = (companyId: string) =>
+    allConsultants
+      .filter((x) => x.company_id === companyId)
       .map((x) => x.consultant_name);
-    return {
-      id: company.id,
-      name: company.name,
-      consultants: companyConsultants,
-      events: mapCompanyPlans(company, allEvents, allPlans, companyConsultants),
-    };
-  });
+
+  const companyGroups: PlanGroup[] = buildCompanyPlanGroups(
+    myCompanies,
+    allEvents,
+    allPlans,
+    consultantsByCompany
+  );
+
+  const assistants =
+    user.role === "ASSISTANT_COORDINATOR"
+      ? []
+      : profiles
+          .filter((p) => p.role === "ASSISTANT_COORDINATOR")
+          .map((p) => ({ id: p.id, full_name: p.full_name }));
+
+  const assistantGroups: PlanGroup[] = buildAssistantCoordinatorGroups(
+    assistants,
+    allEvents,
+    allPlans
+  );
 
   return (
     <AppShell>
-      <div className="space-y-12">
-        <AgendaView
-          userType="profile"
-          consultants={[]}
-          events={ownData}
-          canEdit={true}
-          title="Minhas atividades"
-        />
-        <CompanyPlansView companies={companyPlans} />
-      </div>
+      <AgendaView
+        userType="profile"
+        consultants={[]}
+        events={ownData}
+        canEdit={true}
+        title="Minhas atividades"
+        companies={companyGroups}
+        assistants={assistantGroups}
+      />
     </AppShell>
   );
 }

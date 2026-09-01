@@ -19,12 +19,9 @@ export default async function LoginPage() {
       <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-brand-ink p-12 text-white">
         <div className="brand-gradient absolute inset-0 opacity-90" />
         <div className="dot-grid absolute inset-0 opacity-20 mix-blend-overlay" />
-        <div
-          className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full bg-brand-cyan/30 blur-3xl"
-        />
-        <div
-          className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-brand-magenta/30 blur-3xl"
-        />
+        <div className="animate-float pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full bg-brand-cyan/30 blur-3xl" />
+        <div className="animate-drift pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-brand-magenta/30 blur-3xl" />
+        <div className="animate-drift-slow pointer-events-none absolute right-10 top-10 h-24 w-24 rounded-full bg-brand-green/30 blur-xl" />
 
         <div className="relative flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 font-display text-xl font-extrabold backdrop-blur">
@@ -34,8 +31,9 @@ export default async function LoginPage() {
         </div>
 
         <div className="relative max-w-md">
-          <h1 className="font-display text-4xl font-extrabold leading-tight text-balance">
-            Organize cada atividade do seu FSY com clareza.
+          <h1 className="font-display text-4xl font-black leading-[1.08] text-balance">
+            Organize cada atividade do seu FSY{" "}
+            <span className="font-medium italic">com clareza</span>.
           </h1>
           <p className="mt-4 text-white/80">
             Um espaço único para casal diretor, coordenadores e consultores

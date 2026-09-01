@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LayoutGrid, List } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, ChevronUp, LayoutGrid, List, Users } from "lucide-react";
 import type { AgendaEventData } from "@/app/agenda/page";
+import type { PlanGroup } from "@/lib/planning";
 import { cn, formatDateShort, toDateKey } from "@/lib/utils";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -14,6 +16,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EventPlanEditor, EventSummary } from "@/components/agenda/event-plan-editor";
+import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
 
 interface AgendaViewProps {
   userType: "company" | "profile";
@@ -21,6 +24,8 @@ interface AgendaViewProps {
   events: AgendaEventData[];
   canEdit?: boolean;
   title?: string;
+  companies?: PlanGroup[];
+  assistants?: PlanGroup[];
 }
 
 type ViewMode = "cards" | "accordion";
@@ -30,8 +35,12 @@ export function AgendaView({
   events,
   canEdit = true,
   title = "Agenda",
+  companies,
+  assistants,
 }: AgendaViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("cards");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const dateKeys = useMemo(() => {
     const keys = Array.from(
@@ -52,90 +61,118 @@ export function AgendaView({
     return map;
   }, [events]);
 
-  if (events.length === 0) {
-    return (
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        <p className="mt-2 text-muted-foreground">
-          Nenhuma atividade disponível para o seu perfil.
-        </p>
-      </div>
-    );
-  }
+  const hasCompanies = Boolean(
+    (companies && companies.length > 0) || (assistants && assistants.length > 0)
+  );
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
-          <Button
-            variant={viewMode === "cards" ? "secondary" : "ghost"}
-            size="icon"
-            onClick={() => setViewMode("cards")}
-            title="Cartões"
-          >
-            <LayoutGrid className="h-4 w-4" />
-          </Button>
-          <Button
-            variant={viewMode === "accordion" ? "secondary" : "ghost"}
-            size="icon"
-            onClick={() => setViewMode("accordion")}
-            title="Lista"
-          >
-            <List className="h-4 w-4" />
-          </Button>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-2xl font-bold tracking-tight">{title}</h1>
+        <div className="flex items-center gap-2">
+          {hasCompanies && (
+            <Button
+              variant="outline"
+              size="touch"
+              onClick={() => setModalOpen(true)}
+              className="gap-2 rounded-full"
+            >
+              <Users className="h-4 w-4 text-brand-magenta" />
+              <span className="hidden sm:inline">Companhias</span>
+            </Button>
+          )}
+          <div className="flex items-center gap-1 rounded-full bg-muted p-1">
+            <Button
+              variant={viewMode === "cards" ? "secondary" : "ghost"}
+              size="icon"
+              onClick={() => setViewMode("cards")}
+              title="Cartões"
+              className="rounded-full"
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </Button>
+            <Button
+              variant={viewMode === "accordion" ? "secondary" : "ghost"}
+              size="icon"
+              onClick={() => setViewMode("accordion")}
+              title="Lista"
+              className="rounded-full"
+            >
+              <List className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </div>
 
-      <Tabs value={activeDay} onValueChange={setActiveDay}>
-        <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1">
-          {dateKeys.map((k) => (
-            <TabsTrigger
-              key={k}
-              value={k}
-              className="min-h-[44px] flex-1 sm:flex-none"
-            >
-              {formatDateShort(new Date(`${k}T12:00:00`))}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+      {events.length === 0 ? (
+        <p className="text-muted-foreground">
+          Nenhuma atividade disponível para o seu perfil.
+        </p>
+      ) : (
+        <Tabs value={activeDay} onValueChange={setActiveDay}>
+          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1">
+            {dateKeys.map((k) => (
+              <TabsTrigger
+                key={k}
+                value={k}
+                className="min-h-[44px] flex-1 rounded-full sm:flex-none"
+              >
+                {formatDateShort(new Date(`${k}T12:00:00`))}
+              </TabsTrigger>
+            ))}
+          </TabsList>
 
-        {dateKeys.map((k) => (
-          <TabsContent key={k} value={k}>
-            {viewMode === "cards" ? (
-              <div className="grid gap-4 md:grid-cols-2">
-                {(eventsByDay.get(k) ?? []).map((event) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                    consultants={consultants}
-                    canEdit={canEdit}
-                  />
-                ))}
-              </div>
-            ) : (
-              <Accordion type="single" collapsible className="w-full">
-                {(eventsByDay.get(k) ?? []).map((event) => (
-                  <AccordionItem key={event.id} value={event.id}>
-                    <AccordionTrigger>
-                      <EventSummary event={event} />
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      {canEdit ? (
-                        <EventPlanEditor event={event} consultants={consultants} />
-                      ) : (
-                        <p className="text-sm text-muted-foreground">
-                          Somente visualização.
-                        </p>
-                      )}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            )}
-          </TabsContent>
-        ))}
-      </Tabs>
+          {dateKeys.map((k) => (
+            <TabsContent key={k} value={k}>
+              {viewMode === "cards" ? (
+                <div className="grid gap-4 md:grid-cols-2">
+                  {(eventsByDay.get(k) ?? []).map((event, i) => (
+                    <EventCard
+                      key={event.id}
+                      event={event}
+                      consultants={consultants}
+                      canEdit={canEdit}
+                      index={i}
+                      open={openId === event.id}
+                      onToggle={() =>
+                        setOpenId((cur) => (cur === event.id ? null : event.id))
+                      }
+                    />
+                  ))}
+                </div>
+              ) : (
+                <Accordion type="single" collapsible className="w-full">
+                  {(eventsByDay.get(k) ?? []).map((event) => (
+                    <AccordionItem key={event.id} value={event.id}>
+                      <AccordionTrigger>
+                        <EventSummary event={event} />
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        {canEdit ? (
+                          <EventPlanEditor event={event} consultants={consultants} />
+                        ) : (
+                          <p className="text-sm text-muted-foreground">
+                            Somente visualização.
+                          </p>
+                        )}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              )}
+            </TabsContent>
+          ))}
+        </Tabs>
+      )}
+
+      {hasCompanies && (
+        <CompanyPlansModal
+          open={modalOpen}
+          onOpenChange={setModalOpen}
+          companies={companies ?? []}
+          assistants={assistants ?? []}
+        />
+      )}
     </div>
   );
 }
@@ -144,44 +181,87 @@ function EventCard({
   event,
   consultants,
   canEdit,
+  index,
+  open,
+  onToggle,
 }: {
   event: AgendaEventData;
   consultants: string[];
   canEdit: boolean;
+  index: number;
+  open: boolean;
+  onToggle: () => void;
 }) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <Card className="overflow-hidden shadow-soft border-border/60">
-      <div
-        className="h-1.5"
-        style={{ backgroundColor: event.color_code }}
-      />
-      <CardContent className="p-4 space-y-3">
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="w-full text-left"
-        >
-          <EventSummary event={event} />
-        </button>
-        {open && canEdit && (
-          <EventPlanEditor event={event} consultants={consultants} />
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: index * 0.05 }}
+    >
+      <Card
+        className={cn(
+          "relative overflow-hidden border-border/60 transition-shadow",
+          open ? "shadow-pop" : "shadow-soft hover:shadow-pop"
         )}
-        {open && !canEdit && (
-          <p className="text-sm text-muted-foreground">Somente visualização.</p>
-        )}
-        {canEdit && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setOpen((v) => !v)}
-            className={cn("w-full", open && "text-muted-foreground")}
-          >
-            {open ? "Recolher" : "Planejar atividade"}
-          </Button>
-        )}
-      </CardContent>
-    </Card>
+      >
+        <span
+          className="absolute inset-y-0 left-0 w-[3px]"
+          style={{ backgroundColor: event.color_code }}
+        />
+        <CardContent className="p-4 pl-5">
+          <button type="button" onClick={onToggle} className="w-full text-left">
+            <EventSummary event={event} />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.div
+                key="content"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.25, ease: "easeInOut" }}
+                className="overflow-hidden"
+              >
+                <div className="pt-4">
+                  {canEdit ? (
+                    <EventPlanEditor event={event} consultants={consultants} />
+                  ) : (
+                    <p className="text-sm text-muted-foreground">
+                      Somente visualização.
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {canEdit &&
+            (open ? (
+              <div className="mt-2 flex justify-center">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={onToggle}
+                  className="h-8 w-8 rounded-full text-muted-foreground"
+                  title="Recolher"
+                >
+                  <ChevronUp className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onToggle}
+                className="mt-2 w-full rounded-full"
+              >
+                Planejar atividade
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+            ))}
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 }

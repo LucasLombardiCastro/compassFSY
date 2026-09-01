@@ -1,8 +1,21 @@
-import { AlertTriangle, Building2, CheckCircle2, ClipboardList, Users } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  Building2,
+  CheckCircle2,
+  ClipboardList,
+  Users,
+} from "lucide-react";
 import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
-import { ROLE_LABELS } from "@/lib/constants";
+import type { PlanGroup } from "@/lib/planning";
+import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { SoftBadge } from "@/components/ui/soft-badge";
+import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
 
 interface CoordinatorRow {
   id: string;
@@ -16,6 +29,9 @@ interface LeadershipDashboardProps {
   events: FsyEvent[];
   plans: ActivityPlan[];
   coordinators: CoordinatorRow[];
+  companyGroups: PlanGroup[];
+  assistants: PlanGroup[];
+  isAdmin: boolean;
 }
 
 function companyCompletion(
@@ -44,7 +60,12 @@ export function LeadershipDashboard({
   events,
   plans,
   coordinators,
+  companyGroups,
+  assistants,
+  isAdmin,
 }: LeadershipDashboardProps) {
+  const [plansOpen, setPlansOpen] = useState(false);
+
   const companyEvents = events.filter((e) =>
     e.target_roles.includes("CONSULTANTS")
   );
@@ -66,50 +87,83 @@ export function LeadershipDashboard({
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
           {ROLE_LABELS[role]}
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight">Dashboard</h1>
+        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight">
+          Dashboard
+        </h1>
         <p className="text-muted-foreground">{ROLE_SUBTITLE[role]}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card className="shadow-soft border-border/60">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Companhias
-            </CardTitle>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-cyan/25">
-              <Building2 className="h-4 w-4 text-foreground" />
-            </span>
-          </CardHeader>
-          <CardContent className="text-3xl font-extrabold tracking-tight">
-            {companies.length}
-          </CardContent>
-        </Card>
-        <Card className="shadow-soft border-border/60">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Atividades
-            </CardTitle>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-orange/20">
-              <ClipboardList className="h-4 w-4 text-foreground" />
-            </span>
-          </CardHeader>
-          <CardContent className="text-3xl font-extrabold tracking-tight">
-            {companyEvents.length}
-          </CardContent>
-        </Card>
-        <Card className="shadow-soft border-border/60">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Conclusão global
-            </CardTitle>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-green/20">
-              <CheckCircle2 className="h-4 w-4 text-foreground" />
-            </span>
-          </CardHeader>
-          <CardContent className="text-3xl font-extrabold tracking-tight">
-            {globalPct}%
-          </CardContent>
-        </Card>
+        <button
+          type="button"
+          onClick={() => setPlansOpen(true)}
+          className="group text-left"
+        >
+          <Card className="shadow-soft border-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-pop">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                Companhias
+              </CardTitle>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-cyan/25">
+                <Building2 className="h-4 w-4" />
+              </span>
+            </CardHeader>
+            <CardContent className="px-5 pb-4">
+              <div className="flex items-end justify-between">
+                <span className="text-3xl font-extrabold tracking-tight">
+                  {companies.length}
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </CardContent>
+          </Card>
+        </button>
+
+        <Link href="/agenda" className="group block">
+          <Card className="shadow-soft border-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-pop">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                Atividades
+              </CardTitle>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-orange/20">
+                <ClipboardList className="h-4 w-4" />
+              </span>
+            </CardHeader>
+            <CardContent className="px-5 pb-4">
+              <div className="flex items-end justify-between">
+                <span className="text-3xl font-extrabold tracking-tight">
+                  {companyEvents.length}
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setPlansOpen(true)}
+          className="group text-left"
+        >
+          <Card className="shadow-soft border-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-pop">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                Conclusão global
+              </CardTitle>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-green/20">
+                <CheckCircle2 className="h-4 w-4" />
+              </span>
+            </CardHeader>
+            <CardContent className="px-5 pb-4">
+              <div className="flex items-end justify-between">
+                <span className="text-3xl font-extrabold tracking-tight">
+                  {globalPct}%
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </CardContent>
+          </Card>
+        </button>
       </div>
 
       <Card className="shadow-soft border-border/60">
@@ -127,11 +181,22 @@ export function LeadershipDashboard({
           ) : (
             <ul className="divide-y divide-border">
               {belowHalf.map(({ company, pct }) => (
-                <li key={company.id} className="flex items-center justify-between py-3">
-                  <span className="text-sm font-medium">{company.name}</span>
-                  <Badge variant={pct < 25 ? "destructive" : "secondary"}>
-                    {pct}%
-                  </Badge>
+                <li key={company.id} className="py-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">{company.name}</span>
+                    <SoftBadge color={pct < 25 ? "#E10F54" : "#C2620E"}>
+                      {pct}%
+                    </SoftBadge>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${pct}%`,
+                        backgroundColor: pct < 25 ? "#E10F54" : "#F68D2E",
+                      }}
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -141,22 +206,43 @@ export function LeadershipDashboard({
 
       {coordinators.length > 0 && (
         <Card className="shadow-soft border-border/60">
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <CardTitle className="flex items-center gap-2 text-base">
               <Users className="h-4 w-4 text-brand-magenta" />
               Liderança cadastrada
             </CardTitle>
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="flex items-center gap-1 text-sm font-medium text-primary-foreground underline-offset-4 hover:underline"
+              >
+                Gerenciar
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
           </CardHeader>
           <CardContent className="grid gap-2 sm:grid-cols-2">
             {coordinators.map((c) => (
-              <div key={c.id} className="flex items-center justify-between text-sm">
+              <div
+                key={c.id}
+                className="flex items-center justify-between text-sm"
+              >
                 <span>{c.full_name}</span>
-                <Badge variant="outline">{ROLE_LABELS[c.role] ?? c.role}</Badge>
+                <SoftBadge color={ROLE_COLORS[c.role] ?? "#01B6D1"}>
+                  {ROLE_LABELS[c.role] ?? c.role}
+                </SoftBadge>
               </div>
             ))}
           </CardContent>
         </Card>
       )}
+
+      <CompanyPlansModal
+        open={plansOpen}
+        onOpenChange={setPlansOpen}
+        companies={companyGroups}
+        assistants={assistants}
+      />
     </div>
   );
 }

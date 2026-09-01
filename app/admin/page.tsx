@@ -21,8 +21,9 @@ export interface AdminEvent {
   title: string;
   start_time: string;
   end_time: string;
-  startLocal: string;
-  endLocal: string;
+  date: string;
+  startTime: string;
+  endTime: string;
   location: string;
   color_code: string;
   target_roles: string[];
@@ -64,18 +65,23 @@ export default async function AdminPage() {
       .map((x) => x.consultant_name),
   }));
 
-  const adminEvents: AdminEvent[] = events.map((e) => ({
-    id: e.id,
-    title: e.title,
-    start_time: e.start_time,
-    end_time: e.end_time,
-    startLocal: toDatetimeLocal(e.start_time),
-    endLocal: toDatetimeLocal(e.end_time),
-    location: e.location,
-    color_code: e.color_code,
-    target_roles: e.target_roles,
-    is_separated: e.is_separated,
-  }));
+  const adminEvents: AdminEvent[] = events.map((e) => {
+    const startLocal = toDatetimeLocal(e.start_time);
+    const endLocal = toDatetimeLocal(e.end_time);
+    return {
+      id: e.id,
+      title: e.title,
+      start_time: e.start_time,
+      end_time: e.end_time,
+      date: startLocal.slice(0, 10),
+      startTime: startLocal.slice(11, 16),
+      endTime: endLocal.slice(11, 16),
+      location: e.location,
+      color_code: e.color_code,
+      target_roles: e.target_roles,
+      is_separated: e.is_separated,
+    };
+  });
 
   const coordinators: AdminCoordinator[] = profiles
     .filter(

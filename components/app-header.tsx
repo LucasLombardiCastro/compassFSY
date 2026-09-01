@@ -38,15 +38,15 @@ export function AppHeader({
       <div className="container max-w-5xl flex h-16 items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="brand-gradient relative flex h-9 w-9 items-center justify-center rounded-xl font-display text-base font-extrabold text-white shadow-pop">
+            <span className="brand-gradient relative flex h-9 w-9 items-center justify-center rounded-xl font-display text-lg font-black text-white shadow-pop">
               F
               <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-brand-magenta ring-2 ring-background" />
             </span>
-            <span className="font-display text-lg font-bold tracking-tight text-foreground">
-              FSY&nbsp;Planner
-            </span>
-            <span className="rounded-full bg-brand-cyan/40 px-2 py-0.5 text-xs font-bold text-brand-ink">
-              2027
+            <span className="text-lg tracking-tight text-foreground">
+              <span className="font-extrabold">FSY</span>
+              <span className="ml-1.5 font-light text-muted-foreground">
+                Planner
+              </span>
             </span>
           </Link>
           <nav className="hidden sm:flex items-center gap-1">
@@ -57,10 +57,10 @@ export function AppHeader({
                   key={href}
                   href={href}
                   className={cn(
-                    "px-3.5 py-2 text-sm font-medium rounded-full transition-colors",
+                    "relative px-3.5 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "bg-primary text-primary-foreground shadow-soft"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      ? "text-brand-cyanStrong after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-cyanStrong"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {label}
@@ -90,9 +90,9 @@ export function AppHeader({
               key={href}
               href={href}
               className={cn(
-                "flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-full whitespace-nowrap",
+                "relative flex items-center gap-1.5 px-3.5 py-2 text-sm whitespace-nowrap",
                 active
-                  ? "bg-primary text-primary-foreground"
+                  ? "font-semibold text-brand-cyanStrong after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-cyanStrong"
                   : "text-muted-foreground"
               )}
             >

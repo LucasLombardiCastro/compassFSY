@@ -42,3 +42,23 @@ export const ROLE_LABELS: Record<string, string> = {
 export function eventColorLabel(hex: string) {
   return EVENT_COLORS.find((c) => c.value.toLowerCase() === hex.toLowerCase())?.label ?? hex;
 }
+
+export function activityTypeLabel(isSeparated: boolean) {
+  return isSeparated ? "Companhia Separada" : "Companhia Junta";
+}
+
+export function roleLabel(role: string) {
+  return ROLE_LABELS[role] ?? role;
+}
+
+export const ROLE_COLORS: Record<string, string> = {
+  DIRECTOR: "#E10F54",
+  COORDINATOR: "#C2620E",
+  ASSISTANT_COORDINATOR: "#4C8A2B",
+  CONSULTANTS: "#01B6D1",
+  COMPANY: "#01B6D1",
+};
+
+export function activityTypeColor(isSeparated: boolean) {
+  return isSeparated ? "#4C8A2B" : "#01B6D1";
+}

@@ -6,15 +6,16 @@
 -- =============================================================
 
 -- 1. Novos papéis de liderança
+--    (migra os dados ANTES de recriar a constraint, para não violá-la)
 alter table public.profiles
   drop constraint if exists profiles_role_check;
+
+-- Migra os papéis existentes (STAFF -> DIRECTOR)
+update public.profiles set role = 'DIRECTOR' where role = 'STAFF';
 
 alter table public.profiles
   add constraint profiles_role_check
   check (role in ('DIRECTOR', 'COORDINATOR', 'ASSISTANT_COORDINATOR'));
-
--- Migra os papéis existentes (STAFF -> DIRECTOR)
-update public.profiles set role = 'DIRECTOR' where role = 'STAFF';
 
 -- 2. Migra os valores de target_roles nos eventos
 update public.events

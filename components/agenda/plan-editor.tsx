@@ -3,17 +3,19 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useActionState } from "react";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { savePlan, toggleCompleted, type SavePlanState } from "@/app/actions/plans";
+import { cn } from "@/lib/utils";
 
 interface PlanEditorProps {
   eventId: string;
   consultantIndex: number;
   consultantName?: string;
+  placeholder?: string;
   initialText: string;
   initialCompleted: boolean;
 }
@@ -22,6 +24,7 @@ export function PlanEditor({
   eventId,
   consultantIndex,
   consultantName,
+  placeholder,
   initialText,
   initialCompleted,
 }: PlanEditorProps) {
@@ -57,19 +60,36 @@ export function PlanEditor({
   };
 
   return (
-    <div className="rounded-lg border bg-background p-3 space-y-3">
+    <form action={action} className="space-y-3">
+      <input type="hidden" name="eventId" value={eventId} />
+      <input type="hidden" name="consultantIndex" value={consultantIndex} />
+      <input type="hidden" name="isCompleted" value={checked ? "1" : "0"} />
+
       {consultantName && (
-        <p className="text-sm font-medium">{consultantName}</p>
+        <div className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta" />
+          <span className="text-sm font-semibold">{consultantName}</span>
+        </div>
       )}
+
       <Textarea
         name="planningText"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Descreva o planejamento desta atividade..."
-        className="min-h-[90px]"
+        placeholder={
+          placeholder ??
+          "Descreva o que os consultores irão fazer nessa atividade"
+        }
+        className={cn(
+          "min-h-[110px] resize-none rounded-2xl border-0 bg-muted/40 px-4 py-3.5 text-[15px] leading-relaxed",
+          "placeholder:text-muted-foreground/60",
+          "focus-visible:bg-background focus-visible:ring-1 focus-visible:ring-ring",
+          "transition-colors"
+        )}
       />
+
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Checkbox
             id={`completed-${eventId}-${consultantIndex}`}
             checked={checked}
@@ -78,29 +98,33 @@ export function PlanEditor({
           />
           <Label
             htmlFor={`completed-${eventId}-${consultantIndex}`}
-            className="text-xs font-normal"
+            className="cursor-pointer text-xs text-muted-foreground"
           >
-            Atividade planejada
+            {checked ? "Atividade planejada" : "Marcar como planejada"}
           </Label>
         </div>
-        <form action={action}>
-          <input type="hidden" name="eventId" value={eventId} />
-          <input type="hidden" name="consultantIndex" value={consultantIndex} />
-          <input type="hidden" name="isCompleted" value={checked ? "1" : "0"} />
+
+        <div className="flex items-center gap-2">
+          {dirty && !pending && (
+            <span className="hidden text-xs text-muted-foreground sm:inline">
+              Alterações não salvas
+            </span>
+          )}
           <Button
             type="submit"
-            size="touch"
+            size="sm"
             disabled={!dirty || pending}
-            className="gap-2"
+            className="gap-2 rounded-full px-4"
           >
-            {pending && <Loader2 className="h-4 w-4 animate-spin" />}
-            {pending ? "Salvando..." : "Salvar Planejamento"}
+            {pending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Check className="h-4 w-4" />
+            )}
+            {pending ? "Salvando..." : "Salvar"}
           </Button>
-        </form>
+        </div>
       </div>
-      {dirty && (
-        <p className="text-xs text-muted-foreground">Alterações não salvas</p>
-      )}
-    </div>
+    </form>
   );
 }
