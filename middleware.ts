@@ -1,0 +1,60 @@
+import { type NextRequest, NextResponse } from "next/server";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { COMPANY_COOKIE } from "@/lib/types";
+import { verifyCompanySession } from "@/lib/session";
+
+const PROTECTED_ROUTES = ["/dashboard", "/agenda", "/admin"];
+
+export async function updateSession(request: NextRequest) {
+  let response = NextResponse.next({
+    request: {
+      headers: request.headers,
+    },
+  });
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(
+          cookiesToSet: { name: string; value: string; options: CookieOptions }[]
+        ) {
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value)
+          );
+          response = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options)
+          );
+        },
+      },
+    }
+  );
+
+  // Refresh the Supabase Auth session (staff / coordinators).
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const companyToken = request.cookies.get(COMPANY_COOKIE)?.value;
+  const companySession = companyToken
+    ? await verifyCompanySession(companyToken)
+    : null;
+
+  const isAuthenticated = Boolean(user) || Boolean(companySession);
+  const { pathname } = request.nextUrl;
+
+  if (pathname === "/login" && isAuthenticated) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
+  if (PROTECTED_ROUTES.some((r) => pathname.startsWith(r)) && !isAuthenticated) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  return response;
+}

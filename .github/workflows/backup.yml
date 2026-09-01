@@ -1,0 +1,52 @@
+name: Backup Database
+
+on:
+  schedule:
+    # Daily at 03:00 UTC
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Dump database (plain SQL)
+        env:
+          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          pg_dump \
+            -h "${{ secrets.SUPABASE_DB_HOST }}" \
+            -p 5432 \
+            -U postgres \
+            -d postgres \
+            --no-owner --no-privileges \
+            > backup.sql
+
+      - name: Compress
+        run: gzip -9 backup.sql
+
+      - name: Upload to Cloudflare R2 (free 10 GB)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          pip3 install awscli --quiet
+          aws s3 cp backup.sql.gz \
+            "s3://${{ secrets.R2_BUCKET }}/fsy-backup-$(date +%F-%H%M).sql.gz" \
+            --endpoint-url "${{ secrets.R2_ENDPOINT_URL }}"
+
+      - name: Upload backup as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fsy-db-backup
+          path: backup.sql.gz
+          retention-days: 7
