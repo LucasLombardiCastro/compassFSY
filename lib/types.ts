@@ -1,10 +1,10 @@
-export const ROLE_STAFF = "STAFF" as const;
-export const ROLE_ASSISTANT_COORDINATOR = "ASSISTANT_COORDINATOR" as const;
-export const ROLE_COMPANY = "COMPANY" as const;
+export type ProfileRole = "DIRECTOR" | "COORDINATOR" | "ASSISTANT_COORDINATOR";
 
-export type ProfileRole = "STAFF" | "ASSISTANT_COORDINATOR";
-
-export type TargetRole = "STAFF" | "ASSISTANT_COORDINATOR" | "COMPANY";
+export type TargetRole =
+  | "CONSULTANTS"
+  | "ASSISTANT_COORDINATOR"
+  | "COORDINATOR"
+  | "DIRECTOR";
 
 export interface Profile {
   id: string;

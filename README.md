@@ -17,9 +17,9 @@ Construída conforme o PRD "FSY Planner 2027: Master Prompt e Especificação T�
 ```
 app/
   login/            Tela de login (Companhia + Liderança)
-  dashboard/        Dashboard (Staff / Coord. / Companhia)
+  dashboard/        Dashboard (Casal Diretor / Coord. / Coord. Assist. / Companhia)
   agenda/           Agenda e cards de atividades
-  admin/            Painel da Staff (CRUD)
+  admin/            Painel do Casal Diretor (CRUD)
   actions/          Server Actions (auth, plans, companies, events, scripture)
 components/
   ui/               Componentes shadcn
@@ -46,6 +46,9 @@ supabase/
    - `service_role` key → `SUPABASE_SERVICE_ROLE_KEY` (⚠️ nunca exponha no navegador)
 5. Gere um segredo de sessão: `openssl rand -base64 32` → `SESSION_SECRET`.
 
+> **Já tinha aplicado o schema antigo?** Rode `supabase/migrations/0002_roles_and_activity_type.sql`
+> no SQL Editor para migrar os papéis (STAFF → Casal Diretor) e os `target_roles`.
+
 ### 2. Configurar variáveis de ambiente
 Crie `.env.local` (já existe um de exemplo em `.env.example`):
 
@@ -56,17 +59,18 @@ SUPABASE_SERVICE_ROLE_KEY=...
 SESSION_SECRET=...
 ```
 
-### 3. Criar as contas de Liderança (Staff e Coordenadores)
+### 3. Criar as contas de Liderança (Casal Diretor, Coordenadores e Coord. Assistentes)
 - Em **Authentication > Users > Add user**, crie os usuários com e-mail e senha.
 - O trigger `handle_new_user` cria automaticamente o perfil com role `ASSISTANT_COORDINATOR`.
-- Para promover alguém a **STAFF**, rode no SQL Editor:
+- Para mudar o papel de alguém, rode no SQL Editor:
   ```sql
-  update public.profiles set role = 'STAFF' where id = 'UUID-DO-USUARIO';
+  update public.profiles set role = 'DIRECTOR' where id = 'UUID-DO-USUARIO';
+  -- ou 'COORDINATOR' (Coordenador) / 'ASSISTANT_COORDINATOR' (Coord. Assistente)
   ```
   (o UUID está em Authentication > Users).
 
 ### 4. Cadastrar companhias e senhas
-- Faça login como **STAFF** e use **/admin → Companhias**.
+- Faça login como **Casal Diretor** e use **/admin → Companhias**.
 - A senha da companhia é gravada como hash bcrypt (gerado pela Server Action).
 - No mesmo formulário você cadastra os **nomes dos consultores** e atribui os
   **Coordenadores Assistentes** (masculino/feminino).
@@ -106,8 +110,8 @@ Para restaurar: baixe o `.sql.gz`, descompacte e execute no **SQL Editor** do Su
 
 1. **`activity_plans.profile_id` (extensão ao PRD)** — o schema original só
    permitia planejamento por companhia (`company_id`). Foi adicionada a coluna
-   anulável `profile_id` para que **Staff** e **Coordenadores Assistentes**
-   também salvem planejamentos individuais (com `CHECK` garantindo que cada
+   anulável `profile_id` para que a **liderança** (Casal Diretor, Coordenadores
+   e Coord. Assistentes) também salve planejamentos individuais (com `CHECK` garantindo que cada
    linha é *ou* de companhia *ou* de perfil).
 2. **UPSERT** — implementado via função RPC `save_activity_plan` com
    `ON CONFLICT ... DO UPDATE SET planning_text = EXCLUDED.planning_text,
@@ -124,9 +128,12 @@ Para restaurar: baixe o `.sql.gz`, descompacte e execute no **SQL Editor** do Su
 
 ## RBAC (resumo)
 
-| Funcionalidade | Staff | Coord. Assistentes | Companhias |
-|---|---|---|---|
-| Cadastrar companhias/senhas | ✅ | — | — |
-| Gestão de eventos (CRUD) | ✅ | — | — |
-| Dashboard | Visão global | Suas companhias | Própria companhia |
-| Preencher/salvar planejamento | Eventos Staff | Eventos Coord. | Eventos Companhia |
+| Funcionalidade | Casal Diretor | Coordenador | Coord. Assistentes | Companhias (Consultores) |
+|---|---|---|---|---|
+| Cadastrar companhias/senhas | ✅ | ✅ | — | — |
+| Gestão de eventos (CRUD) | ✅ | ✅ | — | — |
+| Dashboard | Visão global | Visão global | Suas companhias (somente leitura) | Própria companhia |
+| Preencher/salvar planejamento | Eventos "Casal Diretor" | Eventos "Coordenadores" | — (somente visualização) | Eventos "Consultores" |
+
+> **Casal Diretor** e **Coordenadores** são **admins** (poder total). **Coord. Assistentes**
+> têm acesso **somente de visualização**. **Consultores** preenchem o planejamento da sua companhia.

@@ -7,24 +7,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CompaniesPanel } from "@/components/admin/companies-panel";
 import { EventsPanel } from "@/components/admin/events-panel";
-import type { AdminCompany, AdminEvent } from "@/app/admin/page";
-
-interface Coordinator {
-  id: string;
-  full_name: string;
-  role: string;
-}
+import { ROLE_LABELS } from "@/lib/constants";
+import type { AdminCompany, AdminCoordinator, AdminEvent } from "@/app/admin/page";
 
 interface AdminPanelProps {
   companies: AdminCompany[];
   events: AdminEvent[];
-  coordinators: Coordinator[];
+  coordinators: AdminCoordinator[];
+  assistantCoordinators: AdminCoordinator[];
 }
 
 export function AdminPanel({
   companies,
   events,
   coordinators,
+  assistantCoordinators,
 }: AdminPanelProps) {
   const [tab, setTab] = useState("companies");
 
@@ -44,32 +41,38 @@ export function AdminPanel({
   }, [companies]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Painel Admin</h1>
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
+          Administração
+        </p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight">Painel Admin</h1>
         <p className="text-muted-foreground">
           Gestão de companhias, eventos e coordenação
         </p>
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="h-auto w-full justify-start gap-1 p-1">
-          <TabsTrigger value="companies" className="min-h-[44px] gap-2">
+        <TabsList className="h-auto w-full justify-start gap-1 p-1 bg-muted">
+          <TabsTrigger value="companies" className="min-h-[44px] gap-2 rounded-full">
             <Building2 className="h-4 w-4" />
             Companhias
           </TabsTrigger>
-          <TabsTrigger value="events" className="min-h-[44px] gap-2">
+          <TabsTrigger value="events" className="min-h-[44px] gap-2 rounded-full">
             <CalendarClock className="h-4 w-4" />
             Eventos
           </TabsTrigger>
-          <TabsTrigger value="coordinators" className="min-h-[44px] gap-2">
+          <TabsTrigger value="coordinators" className="min-h-[44px] gap-2 rounded-full">
             <Users className="h-4 w-4" />
-            Coordenadores
+            Liderança
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="companies" className="mt-4">
-          <CompaniesPanel companies={companies} coordinators={coordinators} />
+          <CompaniesPanel
+            companies={companies}
+            assistantCoordinators={assistantCoordinators}
+          />
         </TabsContent>
 
         <TabsContent value="events" className="mt-4">
@@ -84,7 +87,7 @@ export function AdminPanel({
               </p>
             )}
             {coordinators.map((c) => (
-              <Card key={c.id}>
+              <Card key={c.id} className="shadow-soft border-border/60">
                 <CardContent className="flex items-center justify-between gap-3 p-4">
                   <div>
                     <p className="font-medium">{c.full_name}</p>
@@ -93,7 +96,7 @@ export function AdminPanel({
                     </p>
                   </div>
                   <div className="flex flex-col items-end gap-1">
-                    <Badge variant="outline">{c.role}</Badge>
+                    <Badge variant="outline">{ROLE_LABELS[c.role] ?? c.role}</Badge>
                     {(assignment.get(c.id) ?? []).map((name) => (
                       <span key={name} className="text-xs text-muted-foreground">
                         {name}

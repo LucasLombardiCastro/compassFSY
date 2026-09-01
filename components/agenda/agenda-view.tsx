@@ -19,11 +19,18 @@ interface AgendaViewProps {
   userType: "company" | "profile";
   consultants: string[];
   events: AgendaEventData[];
+  canEdit?: boolean;
+  title?: string;
 }
 
 type ViewMode = "cards" | "accordion";
 
-export function AgendaView({ consultants, events }: AgendaViewProps) {
+export function AgendaView({
+  consultants,
+  events,
+  canEdit = true,
+  title = "Agenda",
+}: AgendaViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("cards");
 
   const dateKeys = useMemo(() => {
@@ -48,7 +55,7 @@ export function AgendaView({ consultants, events }: AgendaViewProps) {
   if (events.length === 0) {
     return (
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Agenda</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         <p className="mt-2 text-muted-foreground">
           Nenhuma atividade disponível para o seu perfil.
         </p>
@@ -59,7 +66,7 @@ export function AgendaView({ consultants, events }: AgendaViewProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">Agenda</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
           <Button
             variant={viewMode === "cards" ? "secondary" : "ghost"}
@@ -98,7 +105,12 @@ export function AgendaView({ consultants, events }: AgendaViewProps) {
             {viewMode === "cards" ? (
               <div className="grid gap-4 md:grid-cols-2">
                 {(eventsByDay.get(k) ?? []).map((event) => (
-                  <EventCard key={event.id} event={event} consultants={consultants} />
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    consultants={consultants}
+                    canEdit={canEdit}
+                  />
                 ))}
               </div>
             ) : (
@@ -109,7 +121,13 @@ export function AgendaView({ consultants, events }: AgendaViewProps) {
                       <EventSummary event={event} />
                     </AccordionTrigger>
                     <AccordionContent>
-                      <EventPlanEditor event={event} consultants={consultants} />
+                      {canEdit ? (
+                        <EventPlanEditor event={event} consultants={consultants} />
+                      ) : (
+                        <p className="text-sm text-muted-foreground">
+                          Somente visualização.
+                        </p>
+                      )}
                     </AccordionContent>
                   </AccordionItem>
                 ))}
@@ -125,14 +143,16 @@ export function AgendaView({ consultants, events }: AgendaViewProps) {
 function EventCard({
   event,
   consultants,
+  canEdit,
 }: {
   event: AgendaEventData;
   consultants: string[];
+  canEdit: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden shadow-soft border-border/60">
       <div
         className="h-1.5"
         style={{ backgroundColor: event.color_code }}
@@ -145,17 +165,22 @@ function EventCard({
         >
           <EventSummary event={event} />
         </button>
-        {open && (
+        {open && canEdit && (
           <EventPlanEditor event={event} consultants={consultants} />
         )}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setOpen((v) => !v)}
-          className={cn("w-full", open && "text-muted-foreground")}
-        >
-          {open ? "Recolher" : "Planejar atividade"}
-        </Button>
+        {open && !canEdit && (
+          <p className="text-sm text-muted-foreground">Somente visualização.</p>
+        )}
+        {canEdit && (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setOpen((v) => !v)}
+            className={cn("w-full", open && "text-muted-foreground")}
+          >
+            {open ? "Recolher" : "Planejar atividade"}
+          </Button>
+        )}
       </CardContent>
     </Card>
   );

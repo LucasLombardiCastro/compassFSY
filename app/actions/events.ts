@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireStaff } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { eventUpsertSchema } from "@/lib/validations";
 import { localToIso } from "@/lib/utils";
@@ -15,13 +15,15 @@ export async function upsertEvent(
   _prev: EventActionState,
   formData: FormData
 ): Promise<EventActionState> {
-  const staff = await requireStaff();
-  if (!staff) return { error: "Acesso restrito à Staff." };
+  const staff = await requireAdmin();
+  if (!staff) return { error: "Acesso restrito aos admins." };
 
   const targetRoles = formData
     .getAll("targetRoles")
     .map((v) => String(v))
-    .filter((v) => ["STAFF", "ASSISTANT_COORDINATOR", "COMPANY"].includes(v));
+    .filter((v) =>
+      ["CONSULTANTS", "ASSISTANT_COORDINATOR", "COORDINATOR", "DIRECTOR"].includes(v)
+    );
 
   const parsed = eventUpsertSchema.safeParse({
     id: formData.get("id") || undefined,
@@ -29,9 +31,9 @@ export async function upsertEvent(
     startTime: formData.get("startTime"),
     endTime: formData.get("endTime"),
     location: formData.get("location"),
-    colorCode: formData.get("colorCode") || "#3B82F6",
+    colorCode: formData.get("colorCode") || "#7DE3F4",
     targetRoles,
-    isSeparated: formData.get("isSeparated") === "on",
+    isSeparated: formData.get("activityType") === "SEPARATED",
   });
 
   if (!parsed.success) {
@@ -66,8 +68,8 @@ export async function upsertEvent(
 }
 
 export async function deleteEvent(id: string): Promise<EventActionState> {
-  const staff = await requireStaff();
-  if (!staff) return { error: "Acesso restrito à Staff." };
+  const staff = await requireAdmin();
+  if (!staff) return { error: "Acesso restrito aos admins." };
 
   const admin = createAdminClient();
   const { error } = await admin.from("events").delete().eq("id", id);

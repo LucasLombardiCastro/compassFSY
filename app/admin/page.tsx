@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { requireStaff } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppShell } from "@/components/app-shell";
 import { AdminPanel } from "@/components/admin/admin-panel";
@@ -29,9 +29,15 @@ export interface AdminEvent {
   is_separated: boolean;
 }
 
+export interface AdminCoordinator {
+  id: string;
+  full_name: string;
+  role: string;
+}
+
 export default async function AdminPage() {
-  const staff = await requireStaff();
-  if (!staff) redirect("/dashboard");
+  const adminUser = await requireAdmin();
+  if (!adminUser) redirect("/dashboard");
 
   const admin = createAdminClient();
 
@@ -71,8 +77,17 @@ export default async function AdminPage() {
     is_separated: e.is_separated,
   }));
 
-  const coordinators = profiles.filter(
-    (p) => p.role === "ASSISTANT_COORDINATOR" || p.role === "STAFF"
+  const coordinators: AdminCoordinator[] = profiles
+    .filter(
+      (p) =>
+        p.role === "ASSISTANT_COORDINATOR" ||
+        p.role === "COORDINATOR" ||
+        p.role === "DIRECTOR"
+    )
+    .map((p) => ({ id: p.id, full_name: p.full_name, role: p.role }));
+
+  const assistantCoordinators = coordinators.filter(
+    (c) => c.role === "ASSISTANT_COORDINATOR"
   );
 
   return (
@@ -80,11 +95,8 @@ export default async function AdminPage() {
       <AdminPanel
         companies={adminCompanies}
         events={adminEvents}
-        coordinators={coordinators.map((c) => ({
-          id: c.id,
-          full_name: c.full_name,
-          role: c.role,
-        }))}
+        coordinators={coordinators}
+        assistantCoordinators={assistantCoordinators}
       />
     </AppShell>
   );

@@ -3,8 +3,9 @@
 -- Run AFTER schema.sql in the Supabase SQL Editor.
 -- =============================================================
 
--- Promote an existing auth user to STAFF (replace the UUID):
--- update public.profiles set role = 'STAFF' where id = '00000000-0000-0000-0000-000000000000';
+-- Promote an existing auth user to DIRECTOR (Casal Diretor), replacing the UUID:
+-- update public.profiles set role = 'DIRECTOR' where id = '00000000-0000-0000-0000-000000000000';
+-- Other valid roles: 'COORDINATOR' (Coordenador) and 'ASSISTANT_COORDINATOR' (Coord. Assistente).
 
 -- Sample companies (passwords below are PLACEHOLDERS — create real
 -- companies from the /admin panel so the password is hashed with
@@ -28,8 +29,8 @@ on conflict do nothing;
 -- Sample event week (05/Fev/2027 .. 10/Fev/2027)
 insert into public.events (title, start_time, end_time, location, color_code, target_roles, is_separated)
 values
-  ('Devoção Matinal', '2027-02-05 08:00-03', '2027-02-05 09:00-03', 'Capela Principal', '#3B82F6', array['COMPANY'], false),
-  ('Estudo das Escrituras', '2027-02-05 09:30-03', '2027-02-05 10:30-03', 'Salas de Aula', '#10B981', array['COMPANY'], true),
-  ('Atividade Recreativa', '2027-02-05 14:00-03', '2027-02-05 17:00-03', 'Quadra', '#F59E0B', array['COMPANY'], false),
-  ('Reunião de Liderança', '2027-02-05 19:00-03', '2027-02-05 20:30-03', 'Sala de Conselho', '#6366F1', array['STAFF','ASSISTANT_COORDINATOR'], false)
+  ('Devoção Matinal', '2027-02-05 08:00-03', '2027-02-05 09:00-03', 'Capela Principal', '#7DE3F4', array['CONSULTANTS'], false),
+  ('Estudo das Escrituras', '2027-02-05 09:30-03', '2027-02-05 10:30-03', 'Salas de Aula', '#6DB344', array['CONSULTANTS'], true),
+  ('Atividade Recreativa', '2027-02-05 14:00-03', '2027-02-05 17:00-03', 'Quadra', '#F68D2E', array['CONSULTANTS'], false),
+  ('Reunião de Liderança', '2027-02-05 19:00-03', '2027-02-05 20:30-03', 'Sala de Conselho', '#E10F54', array['DIRECTOR','COORDINATOR','ASSISTANT_COORDINATOR'], false)
 on conflict do nothing;

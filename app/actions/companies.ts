@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
-import { requireStaff } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { companyUpsertSchema, assignCoordinatorSchema } from "@/lib/validations";
 
@@ -15,8 +15,8 @@ export async function upsertCompany(
   _prev: CompanyActionState,
   formData: FormData
 ): Promise<CompanyActionState> {
-  const staff = await requireStaff();
-  if (!staff) return { error: "Acesso restrito à Staff." };
+  const staff = await requireAdmin();
+  if (!staff) return { error: "Acesso restrito aos admins." };
 
   const consultantNames = formData
     .getAll("consultantNames")
@@ -96,8 +96,8 @@ export async function updateConsultants(
   _prev: CompanyActionState,
   formData: FormData
 ): Promise<CompanyActionState> {
-  const staff = await requireStaff();
-  if (!staff) return { error: "Acesso restrito à Staff." };
+  const staff = await requireAdmin();
+  if (!staff) return { error: "Acesso restrito aos admins." };
 
   const companyId = String(formData.get("companyId") ?? "");
   const names = formData
@@ -122,8 +122,8 @@ export async function updateConsultants(
 }
 
 export async function deleteCompany(id: string): Promise<CompanyActionState> {
-  const staff = await requireStaff();
-  if (!staff) return { error: "Acesso restrito à Staff." };
+  const staff = await requireAdmin();
+  if (!staff) return { error: "Acesso restrito aos admins." };
 
   const admin = createAdminClient();
   const { error } = await admin.from("companies").delete().eq("id", id);
@@ -138,8 +138,8 @@ export async function assignCoordinator(
   _prev: CompanyActionState,
   formData: FormData
 ): Promise<CompanyActionState> {
-  const staff = await requireStaff();
-  if (!staff) return { error: "Acesso restrito à Staff." };
+  const staff = await requireAdmin();
+  if (!staff) return { error: "Acesso restrito aos admins." };
 
   const parsed = assignCoordinatorSchema.safeParse({
     companyId: formData.get("companyId"),

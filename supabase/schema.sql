@@ -6,19 +6,19 @@
 create extension if not exists pgcrypto;
 
 -- ---------------------------------------------------------------
--- 1. Leadership profiles (Staff and Assistant Coordinators)
+-- 1. Leadership profiles (Casal Diretor, Coordenadores e
+--    Coordenadores Assistentes)
 --    Tied 1:1 to Supabase Auth (auth.users)
 -- ---------------------------------------------------------------
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null,
-  role text not null check (role in ('STAFF', 'ASSISTANT_COORDINATOR')),
+  role text not null check (role in ('DIRECTOR', 'COORDINATOR', 'ASSISTANT_COORDINATOR')),
   created_at timestamptz not null default now()
 );
 
 -- Auto-create a profile row whenever a new Supabase Auth user signs up.
--- Default role is ASSISTANT_COORDINATOR; promote to STAFF manually via SQL
--- (see seed.sql / README).
+-- Default role is ASSISTANT_COORDINATOR; promote via SQL (see seed.sql / README).
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -67,7 +67,7 @@ create table if not exists public.company_consultants (
 -- ---------------------------------------------------------------
 -- 4. Events / activities
 --    target_roles: which audience plans this event
---    e.g. {'COMPANY'}, {'STAFF'}, {'ASSISTANT_COORDINATOR'}
+--    e.g. {'CONSULTANTS'}, {'DIRECTOR'}, {'COORDINATOR'}, {'ASSISTANT_COORDINATOR'}
 -- ---------------------------------------------------------------
 create table if not exists public.events (
   id uuid primary key default gen_random_uuid(),
@@ -75,7 +75,7 @@ create table if not exists public.events (
   start_time timestamptz not null,
   end_time timestamptz not null,
   location text not null,
-  color_code text not null default '#3B82F6',
+  color_code text not null default '#7DE3F4',
   target_roles text[] not null,
   is_separated boolean not null default false,
   created_at timestamptz not null default now()
@@ -85,9 +85,10 @@ create table if not exists public.events (
 -- 5. Activity planning
 --    NOTE (documented extension over the PRD):
 --    In addition to company planning (company_id + consultant_index),
---    a nullable profile_id allows STAFF and ASSISTANT_COORDINATOR to
---    store their own individual planning rows. Every row is either a
---    company plan or a profile plan (never both — CHECK constraint).
+--    a nullable profile_id allows leadership (Casal Diretor,
+--    Coordenadores e Coord. Assistentes) to store their own individual
+--    planning rows. Every row is either a company plan or a profile plan
+--    (never both — CHECK constraint).
 -- ---------------------------------------------------------------
 create table if not exists public.activity_plans (
   id uuid primary key default gen_random_uuid(),

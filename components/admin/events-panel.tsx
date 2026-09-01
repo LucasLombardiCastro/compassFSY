@@ -15,13 +15,8 @@ import {
 import { EventForm } from "@/components/admin/event-form";
 import { deleteEvent } from "@/app/actions/events";
 import { formatDateLong, formatTime } from "@/lib/utils";
+import { ROLE_LABELS } from "@/lib/constants";
 import type { AdminEvent } from "@/app/admin/page";
-
-const ROLE_LABEL: Record<string, string> = {
-  COMPANY: "Companhias",
-  ASSISTANT_COORDINATOR: "Coord. Assist.",
-  STAFF: "Staff",
-};
 
 export function EventsPanel({ events }: { events: AdminEvent[] }) {
   const [open, setOpen] = useState(false);
@@ -55,10 +50,16 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
 
       <div className="space-y-2">
         {events.map((event) => (
-          <Card key={event.id}>
+          <Card key={event.id} className="shadow-soft border-border/60">
             <CardContent className="flex items-center justify-between gap-3 p-4">
               <div className="min-w-0">
-                <p className="font-medium">{event.title}</p>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: event.color_code }}
+                  />
+                  <p className="font-semibold">{event.title}</p>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   {formatDateLong(event.start_time)} ·{" "}
                   {formatTime(event.start_time)} – {formatTime(event.end_time)} ·{" "}
@@ -67,12 +68,12 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
                 <div className="mt-1 flex flex-wrap gap-1">
                   {event.target_roles.map((r) => (
                     <Badge key={r} variant="outline">
-                      {ROLE_LABEL[r] ?? r}
+                      {ROLE_LABELS[r] ?? r}
                     </Badge>
                   ))}
-                  {event.is_separated && (
-                    <Badge variant="secondary">Separado por consultor</Badge>
-                  )}
+                  <Badge variant="secondary">
+                    {event.is_separated ? "Companhia Separada" : "Companhia Junta"}
+                  </Badge>
                 </div>
               </div>
               <div className="flex items-center gap-1">

@@ -40,8 +40,10 @@ export const eventUpsertSchema = z.object({
   startTime: z.string().min(1, "Horário de início obrigatório"),
   endTime: z.string().min(1, "Horário de fim obrigatório"),
   location: z.string().min(1, "Local obrigatório").max(160),
-  colorCode: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Cor inválida").default("#3B82F6"),
-  targetRoles: z.array(z.enum(["STAFF", "ASSISTANT_COORDINATOR", "COMPANY"])).min(1),
+  colorCode: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Cor inválida").default("#7DE3F4"),
+  targetRoles: z
+    .array(z.enum(["CONSULTANTS", "ASSISTANT_COORDINATOR", "COORDINATOR", "DIRECTOR"]))
+    .min(1, "Selecione ao menos um grupo"),
   isSeparated: z.coerce.boolean().default(false),
 });
 

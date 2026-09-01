@@ -1,4 +1,4 @@
-import { Users } from "lucide-react";
+import { BookOpen, Users } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Company, ActivityPlan } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,7 +30,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
 
   const consultants = consultantsRes.data ?? [];
   const companyEvents = (eventsRes.data ?? []).filter((e) =>
-    e.target_roles.includes("COMPANY")
+    e.target_roles.includes("CONSULTANTS")
   );
   const plans = plansRes.data as ActivityPlan[];
 
@@ -48,23 +48,50 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
     )
     .map((c) => c.full_name);
 
+  const progress =
+    companyEvents.length === 0
+      ? 100
+      : Math.round(
+          ((companyEvents.length - pending.length) / companyEvents.length) * 100
+        );
+
   return (
-    <div className="space-y-6">
-      <div className="rounded-xl bg-gradient-to-br from-primary to-indigo-600 p-6 text-primary-foreground">
-        <h1 className="text-2xl font-bold tracking-tight">{company.name}</h1>
-        <p className="mt-1 text-sm opacity-90">
+    <div className="space-y-6 animate-fade-up">
+      <div className="relative overflow-hidden rounded-3xl bg-brand-ink p-7 text-white shadow-soft">
+        <div className="brand-gradient absolute inset-x-0 top-0 h-1.5" />
+        <div
+          className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-30 blur-2xl"
+          style={{ backgroundColor: "#7DE3F4" }}
+        />
+        <div
+          className="pointer-events-none absolute -bottom-20 right-24 h-40 w-40 rounded-full opacity-20 blur-2xl"
+          style={{ backgroundColor: "#E10F54" }}
+        />
+        <p className="text-xs font-semibold uppercase tracking-widest text-white/60">
+          Sua companhia
+        </p>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight">
+          {company.name}
+        </h1>
+        <p className="mt-1 text-sm text-white/70">
           Planejamento de atividades — FSY 2027
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Card>
+        <Card className="shadow-soft border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Consultores</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Consultores
+            </CardTitle>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-cyan/25">
+              <Users className="h-4 w-4" />
+            </span>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{consultants.length}</p>
+            <p className="text-3xl font-extrabold tracking-tight">
+              {consultants.length}
+            </p>
             <ul className="mt-2 space-y-1">
               {consultants.map((c) => (
                 <li key={c.id} className="text-sm text-muted-foreground">
@@ -75,11 +102,15 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="shadow-soft border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pendências</CardTitle>
-            <Badge variant={pending.length === 0 ? "secondary" : "destructive"}>
-              {pending.length}
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Progresso
+            </CardTitle>
+            <Badge
+              variant={pending.length === 0 ? "secondary" : "destructive"}
+            >
+              {progress}%
             </Badge>
           </CardHeader>
           <CardContent>
@@ -92,7 +123,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
         </Card>
       </div>
 
-      <Card>
+      <Card className="shadow-soft border-border/60">
         <CardHeader>
           <CardTitle className="text-base">Coordenadores Assistentes</CardTitle>
         </CardHeader>
@@ -113,9 +144,12 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="shadow-soft border-border/60">
         <CardHeader>
-          <CardTitle className="text-base">Escritura da Companhia</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <BookOpen className="h-4 w-4 text-brand-green" />
+            Escritura da Companhia
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <ScriptureEditor

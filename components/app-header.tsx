@@ -2,19 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, LayoutDashboard, LogOut, ShieldCheck } from "lucide-react";
+import {
+  CalendarDays,
+  LayoutDashboard,
+  LogOut,
+  ShieldCheck,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 interface AppHeaderProps {
   displayName: string;
-  isStaff: boolean;
+  isAdmin: boolean;
   logoutAction: () => Promise<void>;
 }
 
 export function AppHeader({
   displayName,
-  isStaff,
+  isAdmin,
   logoutAction,
 }: AppHeaderProps) {
   const pathname = usePathname();
@@ -24,16 +29,25 @@ export function AppHeader({
     { href: "/agenda", label: "Agenda", icon: CalendarDays },
   ];
 
-  if (isStaff) {
+  if (isAdmin) {
     links.push({ href: "/admin", label: "Admin", icon: ShieldCheck });
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-      <div className="container max-w-5xl flex h-14 items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link href="/dashboard" className="font-bold tracking-tight">
-            FSY&nbsp;Planner&nbsp;2027
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+      <div className="container max-w-5xl flex h-16 items-center justify-between">
+        <div className="flex items-center gap-8">
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <span className="brand-gradient relative flex h-9 w-9 items-center justify-center rounded-xl font-display text-base font-extrabold text-white shadow-pop">
+              F
+              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-brand-magenta ring-2 ring-background" />
+            </span>
+            <span className="font-display text-lg font-bold tracking-tight text-foreground">
+              FSY&nbsp;Planner
+            </span>
+            <span className="rounded-full bg-brand-cyan/40 px-2 py-0.5 text-xs font-bold text-brand-ink">
+              2027
+            </span>
           </Link>
           <nav className="hidden sm:flex items-center gap-1">
             {links.map(({ href, label }) => {
@@ -43,10 +57,10 @@ export function AppHeader({
                   key={href}
                   href={href}
                   className={cn(
-                    "px-3 py-2 text-sm rounded-md transition-colors",
+                    "px-3.5 py-2 text-sm font-medium rounded-full transition-colors",
                     active
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-primary text-primary-foreground shadow-soft"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   )}
                 >
                   {label}
@@ -62,7 +76,7 @@ export function AppHeader({
           </span>
           <form action={logoutAction}>
             <Button variant="ghost" size="icon" type="submit" title="Sair">
-              <LogOut />
+              <LogOut className="h-4 w-4" />
             </Button>
           </form>
         </div>
@@ -76,7 +90,7 @@ export function AppHeader({
               key={href}
               href={href}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-2 text-sm rounded-md whitespace-nowrap",
+                "flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-full whitespace-nowrap",
                 active
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground"

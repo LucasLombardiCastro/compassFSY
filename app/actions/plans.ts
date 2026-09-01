@@ -12,8 +12,9 @@ export interface SavePlanState {
 }
 
 const roleToTarget: Record<string, TargetRole> = {
-  COMPANY: "COMPANY",
-  STAFF: "STAFF",
+  COMPANY: "CONSULTANTS",
+  DIRECTOR: "DIRECTOR",
+  COORDINATOR: "COORDINATOR",
   ASSISTANT_COORDINATOR: "ASSISTANT_COORDINATOR",
 };
 

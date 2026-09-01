@@ -4,26 +4,33 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Brand */
+    --brand-cyan: 189 84% 72%; /* #7DE3F4 */
+    --brand-magenta: 340 87% 47%; /* #E10F54 */
+    --brand-green: 98 45% 48%; /* #6DB344 */
+    --brand-orange: 29 92% 57%; /* #F68D2E */
+    --ink: 200 63% 12%; /* #0B2230 */
+
+    --background: 189 43% 98%;
+    --foreground: 200 63% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 200 63% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    --popover-foreground: 200 63% 12%;
+    --primary: var(--brand-cyan);
+    --primary-foreground: var(--ink);
+    --secondary: var(--brand-magenta);
+    --secondary-foreground: 0 0% 100%;
+    --muted: 189 40% 95%;
+    --muted-foreground: 197 12% 40%;
+    --accent: var(--brand-green);
+    --accent-foreground: 0 0% 100%;
+    --destructive: var(--brand-magenta);
+    --destructive-foreground: 0 0% 100%;
+    --border: 192 25% 88%;
+    --input: 192 25% 88%;
+    --ring: 189 84% 60%;
+    --radius: 0.9rem;
   }
 }
 
@@ -31,7 +38,76 @@
   * {
     @apply border-border;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "cv02";
+    background-image:
+      radial-gradient(
+        1100px 520px at 110% -10%,
+        hsl(var(--brand-cyan) / 0.22),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 460px at -12% 108%,
+        hsl(var(--brand-magenta) / 0.10),
+        transparent 55%
+      ),
+      radial-gradient(
+        700px 400px at 50% 120%,
+        hsl(var(--brand-green) / 0.08),
+        transparent 60%
+      );
+    background-attachment: fixed;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: hsl(var(--brand-cyan) / 0.5);
+    color: hsl(var(--ink));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .brand-gradient {
+    background-image: linear-gradient(
+      115deg,
+      hsl(var(--brand-cyan)),
+      hsl(var(--brand-green)) 48%,
+      hsl(var(--brand-magenta))
+    );
+  }
+  .brand-gradient-soft {
+    background-image: linear-gradient(
+      115deg,
+      hsl(var(--brand-cyan) / 0.9),
+      hsl(var(--brand-green) / 0.85) 48%,
+      hsl(var(--brand-magenta) / 0.85)
+    );
+  }
+  .dot-grid {
+    background-image: radial-gradient(
+      hsl(var(--ink) / 0.10) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+  .shadow-soft {
+    box-shadow:
+      0 1px 2px hsl(var(--ink) / 0.04),
+      0 10px 30px -14px hsl(var(--ink) / 0.25);
+  }
+  .shadow-pop {
+    box-shadow:
+      0 2px 6px hsl(var(--ink) / 0.06),
+      0 18px 40px -18px hsl(var(--ink) / 0.35);
   }
 }

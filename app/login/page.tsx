@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { CalendarDays, Sparkles, Users2 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { LoginForm } from "@/components/login-form";
@@ -14,10 +15,67 @@ export default async function LoginPage() {
     .order("name", { ascending: true });
 
   return (
-    <div className="min-h-dvh flex items-center justify-center p-4">
-      <LoginForm
-        companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}
-      />
+    <div className="min-h-dvh grid lg:grid-cols-[1.1fr_1fr]">
+      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-brand-ink p-12 text-white">
+        <div className="brand-gradient absolute inset-0 opacity-90" />
+        <div className="dot-grid absolute inset-0 opacity-20 mix-blend-overlay" />
+        <div
+          className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full bg-brand-cyan/30 blur-3xl"
+        />
+        <div
+          className="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-brand-magenta/30 blur-3xl"
+        />
+
+        <div className="relative flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 font-display text-xl font-extrabold backdrop-blur">
+            F
+          </span>
+          <span className="font-display text-xl font-bold">FSY Planner 2027</span>
+        </div>
+
+        <div className="relative max-w-md">
+          <h1 className="font-display text-4xl font-extrabold leading-tight text-balance">
+            Organize cada atividade do seu FSY com clareza.
+          </h1>
+          <p className="mt-4 text-white/80">
+            Um espaço único para casal diretor, coordenadores e consultores
+            planejarem juntos o evento.
+          </p>
+
+          <ul className="mt-8 space-y-3">
+            {[
+              { icon: CalendarDays, label: "Agenda de 05 a 10 de fevereiro" },
+              { icon: Users2, label: "Planejamento por companhia ou consultor" },
+              { icon: Sparkles, label: "Acompanhamento em tempo real" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 text-sm">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
+                  <Icon className="h-4 w-4" />
+                </span>
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="relative text-xs text-white/60">
+          FSY Planner · Planejamento de atividades
+        </p>
+      </aside>
+
+      <main className="flex items-center justify-center p-6">
+        <div className="w-full max-w-md animate-fade-up">
+          <div className="mb-6 flex items-center gap-2.5 lg:hidden">
+            <span className="brand-gradient flex h-10 w-10 items-center justify-center rounded-xl font-display text-lg font-extrabold text-white">
+              F
+            </span>
+            <span className="font-display text-lg font-bold">FSY Planner 2027</span>
+          </div>
+          <LoginForm
+            companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}
+          />
+        </div>
+      </main>
     </div>
   );
 }

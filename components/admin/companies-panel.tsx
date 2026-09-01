@@ -17,10 +17,10 @@ import type { AdminCompany } from "@/app/admin/page";
 
 interface CompaniesPanelProps {
   companies: AdminCompany[];
-  coordinators: { id: string; full_name: string }[];
+  assistantCoordinators: { id: string; full_name: string }[];
 }
 
-export function CompaniesPanel({ companies, coordinators }: CompaniesPanelProps) {
+export function CompaniesPanel({ companies, assistantCoordinators }: CompaniesPanelProps) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminCompany | undefined>();
   const [pending, startDelete] = useTransition();
@@ -98,7 +98,7 @@ export function CompaniesPanel({ companies, coordinators }: CompaniesPanelProps)
           </DialogHeader>
           <CompanyForm
             company={editing}
-            coordinators={coordinators}
+            coordinators={assistantCoordinators}
             onClose={() => setOpen(false)}
           />
         </DialogContent>

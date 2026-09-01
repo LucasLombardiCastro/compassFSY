@@ -49,22 +49,29 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   return getProfileUser();
 }
 
-export async function requireStaff(): Promise<{
+export async function requireAdmin(): Promise<{
   type: "PROFILE";
   profileId: string;
   fullName: string;
-  role: "STAFF";
+  role: "DIRECTOR" | "COORDINATOR";
 } | null> {
   const user = await getSessionUser();
-  if (user?.type === "PROFILE" && user.role === "STAFF") {
+  if (
+    user?.type === "PROFILE" &&
+    (user.role === "DIRECTOR" || user.role === "COORDINATOR")
+  ) {
     return {
       type: "PROFILE",
       profileId: user.profileId,
       fullName: user.fullName,
-      role: "STAFF",
+      role: user.role,
     };
   }
   return null;
+}
+
+export function isAdminRole(role: ProfileRole) {
+  return role === "DIRECTOR" || role === "COORDINATOR";
 }
 
 export async function requireCompany(): Promise<{

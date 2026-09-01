@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,13 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { upsertEvent, type EventActionState } from "@/app/actions/events";
+import { ACTIVITY_TYPES, EVENT_COLORS, TARGET_ROLES } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 import type { AdminEvent } from "@/app/admin/page";
-
-const TARGET_ROLES = [
-  { value: "COMPANY", label: "Companhias" },
-  { value: "ASSISTANT_COORDINATOR", label: "Coord. Assistentes" },
-  { value: "STAFF", label: "Staff" },
-];
 
 interface EventFormProps {
   event?: AdminEvent;
@@ -25,6 +21,10 @@ export function EventForm({ event, onClose }: EventFormProps) {
   const [state, action, pending] = useActionState(
     upsertEvent,
     {} as EventActionState
+  );
+  const [color, setColor] = useState(event?.color_code ?? "#7DE3F4");
+  const [activityType, setActivityType] = useState<"JOINT" | "SEPARATED">(
+    event?.is_separated ? "SEPARATED" : "JOINT"
   );
   const prev = useRef(state);
 
@@ -40,8 +40,10 @@ export function EventForm({ event, onClose }: EventFormProps) {
   }, [state, onClose]);
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="space-y-5">
       {event && <input type="hidden" name="id" value={event.id} />}
+      <input type="hidden" name="colorCode" value={color} />
+      <input type="hidden" name="activityType" value={activityType} />
 
       <div className="space-y-2">
         <Label htmlFor="title">Título</Label>
@@ -89,21 +91,33 @@ export function EventForm({ event, onClose }: EventFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="colorCode">Cor</Label>
-        <Input
-          id="colorCode"
-          name="colorCode"
-          type="color"
-          defaultValue={event?.color_code ?? "#3B82F6"}
-          className="h-9 w-16 p-1"
-        />
+        <Label>Cor</Label>
+        <div className="flex gap-3">
+          {EVENT_COLORS.map((c) => (
+            <button
+              key={c.value}
+              type="button"
+              onClick={() => setColor(c.value)}
+              title={c.label}
+              className={cn(
+                "h-9 w-9 rounded-full transition-transform hover:scale-110",
+                color === c.value &&
+                  "ring-2 ring-offset-2 ring-offset-background ring-foreground/40"
+              )}
+              style={{ backgroundColor: c.value }}
+            />
+          ))}
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <Label>Quem planeja esta atividade?</Label>
-        <div className="flex flex-wrap gap-4">
+      <div className="space-y-3">
+        <Label>Quem participa desta atividade?</Label>
+        <div className="grid gap-2 sm:grid-cols-2">
           {TARGET_ROLES.map((r) => (
-            <label key={r.value} className="flex items-center gap-2 text-sm">
+            <label
+              key={r.value}
+              className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/10"
+            >
               <Checkbox
                 name="targetRoles"
                 value={r.value}
@@ -115,15 +129,31 @@ export function EventForm({ event, onClose }: EventFormProps) {
         </div>
       </div>
 
-      <label className="flex items-center gap-2 text-sm">
-        <Checkbox
-          name="isSeparated"
-          defaultChecked={event?.is_separated ?? false}
-        />
-        Planejamento separado por consultor
-      </label>
+      <div className="space-y-3">
+        <Label>Tipo de atividade</Label>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {ACTIVITY_TYPES.map((t) => (
+            <button
+              key={t.value}
+              type="button"
+              onClick={() => setActivityType(t.value)}
+              className={cn(
+                "rounded-xl border p-3 text-left transition-colors",
+                activityType === t.value
+                  ? "border-primary bg-primary/10 ring-1 ring-primary"
+                  : "border-border hover:bg-muted"
+              )}
+            >
+              <p className="text-sm font-semibold">{t.label}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {t.description}
+              </p>
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <div className="flex justify-end gap-2">
+      <div className="flex justify-end gap-2 pt-1">
         <Button type="button" variant="outline" onClick={onClose}>
           Cancelar
         </Button>
