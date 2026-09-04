@@ -2,12 +2,12 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PROFILE_ROLES } from "@/lib/constants";
 import { createLeader, type LeaderActionState } from "@/app/actions/leaders";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface LeaderFormProps {
   onClose: () => void;
@@ -86,7 +86,7 @@ export function LeaderForm({ onClose }: LeaderFormProps) {
           Cancelar
         </Button>
         <Button type="submit" disabled={pending} className="gap-2">
-          {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+          {pending && <MiniTempleSpinner className="h-4 w-4" />}
           {pending ? "Criando..." : "Criar líder"}
         </Button>
       </div>

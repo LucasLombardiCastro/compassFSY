@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from "react";
 import {
-  BookLock,
+  ArrowLeft,
+  BookOpen,
   Building2,
   ChevronDown,
+  ChevronRight,
   MapPin,
   NotebookPen,
   UserRound,
@@ -21,12 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { WarningNotebook } from "@/components/warning-notebook";
 
 interface CompanyPlansModalProps {
   open: boolean;
@@ -41,17 +38,38 @@ export function CompanyPlansModal({
   companies,
   assistants,
 }: CompanyPlansModalProps) {
+  const [selected, setSelected] = useState<PlanGroup | null>(null);
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        if (!v) setSelected(null);
+        onOpenChange(v);
+      }}
+    >
       <DialogContent className="max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-3xl">
         <DialogHeader className="border-b border-border/60 px-6 py-5 pr-14">
           <DialogTitle className="font-display text-xl">
-            Planejamento
+            {selected ? selected.name : "Planejamento"}
           </DialogTitle>
         </DialogHeader>
 
+        {selected && (
+          <button
+            type="button"
+            onClick={() => setSelected(null)}
+            className="absolute right-14 top-3.5 flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Voltar
+          </button>
+        )}
+
         <div className="max-h-[70vh] overflow-y-auto p-6">
-          {companies.length === 0 && assistants.length === 0 ? (
+          {selected ? (
+            <GroupItem group={selected} />
+          ) : companies.length === 0 && assistants.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               Nenhuma companhia ou liderança sob sua responsabilidade.
             </p>
@@ -64,7 +82,7 @@ export function CompanyPlansModal({
                     title="Companhias"
                     accent="bg-brand-cyan"
                   />
-                  <GroupList groups={companies} />
+                  <GroupList groups={companies} onSelect={setSelected} />
                 </section>
               )}
               {assistants.length > 0 && (
@@ -74,7 +92,7 @@ export function CompanyPlansModal({
                     title="Coord. Assistentes"
                     accent="bg-brand-magenta"
                   />
-                  <GroupList groups={assistants} />
+                  <GroupList groups={assistants} onSelect={setSelected} />
                 </section>
               )}
             </div>
@@ -111,51 +129,86 @@ function SectionTitle({
   );
 }
 
-function GroupList({ groups }: { groups: PlanGroup[] }) {
+function GroupList({
+  groups,
+  onSelect,
+}: {
+  groups: PlanGroup[];
+  onSelect: (group: PlanGroup) => void;
+}) {
   return (
-    <Accordion type="single" collapsible className="w-full">
+    <div className="space-y-2">
       {groups.map((group) => (
-        <AccordionItem
+        <button
           key={group.id}
-          value={group.id}
-          className="border-border/60"
+          type="button"
+          onClick={() => onSelect(group)}
+          className="flex w-full items-center gap-2.5 rounded-2xl border border-border/60 p-3 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <AccordionTrigger className="py-4">
-            <span className="flex items-center gap-2.5 text-left">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-cyan/25">
-                {group.subtitle.includes("Coord. Assistente") ? (
-                  <UserRound className="h-4 w-4" />
-                ) : (
-                  <Building2 className="h-4 w-4" />
-                )}
-              </span>
-              <span>
-                <span className="block font-display font-semibold">
-                  {group.name}
-                </span>
-                <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-normal text-muted-foreground">
-                  {group.subtitle
-                    .filter((s) => s !== "Coord. Assistente")
-                    .slice(0, 5)
-                    .map((name) => (
-                      <span key={name} className="inline-flex items-center gap-1">
-                        <UserRound className="h-3 w-3" />
-                        {name}
-                      </span>
-                    ))}
-                  {group.subtitle.length > 5 && (
-                    <span>+{group.subtitle.length - 5}</span>
-                  )}
-                </span>
-              </span>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-cyan/25">
+            {group.subtitle.includes("Coord. Assistente") ? (
+              <UserRound className="h-4 w-4" />
+            ) : (
+              <Building2 className="h-4 w-4" />
+            )}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display font-semibold">
+              {group.name}
             </span>
-          </AccordionTrigger>
-          <AccordionContent>
-            <GroupItem group={group} />
-          </AccordionContent>
-        </AccordionItem>
+            <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-normal text-muted-foreground">
+              {group.subtitle
+                .filter((s) => s !== "Coord. Assistente")
+                .slice(0, 5)
+                .map((name) => (
+                  <span key={name} className="inline-flex items-center gap-1">
+                    <UserRound className="h-3 w-3" />
+                    {name}
+                  </span>
+                ))}
+              {group.subtitle.length > 5 && (
+                <span>+{group.subtitle.length - 5}</span>
+              )}
+            </span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60" />
+        </button>
       ))}
-    </Accordion>
+    </div>
+  );
+}
+
+function GroupInfo({ group }: { group: PlanGroup }) {
+  const consultants = group.subtitle.filter(
+    (s) => s !== "Coord. Assistente"
+  );
+  const scripture = group.scripture?.trim();
+
+  if (consultants.length === 0 && !scripture) return null;
+
+  return (
+    <div className="rounded-2xl border border-border/50 bg-muted/30 px-3.5 py-3">
+      {consultants.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-wide text-brand-cyanStrong">
+            <UserRound className="h-3 w-3" />
+            Consultores
+          </span>
+          {consultants.map((name, i) => (
+            <span key={name} className="inline-flex items-center gap-1.5">
+              {i > 0 && <span className="text-border">•</span>}
+              {name}
+            </span>
+          ))}
+        </div>
+      )}
+      {scripture && (
+        <p className="mt-1.5 flex items-start gap-1.5 text-xs italic leading-relaxed text-muted-foreground">
+          <BookOpen className="mt-0.5 h-3 w-3 shrink-0 -scale-x-100" />
+          <span>“{scripture}”</span>
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -183,6 +236,8 @@ function GroupItem({ group }: { group: PlanGroup }) {
 
   return (
     <div className="space-y-3 pb-2">
+      <GroupInfo group={group} />
+
       <Tabs value={activeDay} onValueChange={setActiveDay}>
         <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1">
           {dateKeys.map((k) => (
@@ -241,7 +296,7 @@ function ActivityItem({ event }: { event: PlanEvent }) {
           {event.planned ? (
             <NotebookPen className="h-4 w-4 text-brand-green" />
           ) : (
-            <BookLock className="h-4 w-4 text-brand-magenta" />
+            <WarningNotebook className="h-4 w-4" />
           )}
           <ChevronDown
             className={cn(
@@ -271,7 +326,7 @@ function ActivityItem({ event }: { event: PlanEvent }) {
                   {plan.isCompleted ? (
                     <NotebookPen className="h-3.5 w-3.5 text-brand-green" />
                   ) : (
-                    <BookLock className="h-3.5 w-3.5 text-brand-magenta" />
+                    <WarningNotebook className="h-3.5 w-3.5" />
                   )}
                 </div>
                 <p className="mt-1 whitespace-pre-wrap text-sm">

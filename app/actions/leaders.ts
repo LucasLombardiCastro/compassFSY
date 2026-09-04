@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { leaderCreateSchema } from "@/lib/validations";
+import { leaderCreateSchema, leaderUpdateSchema } from "@/lib/validations";
 
 export interface LeaderActionState {
   error?: string;
@@ -63,4 +63,59 @@ export async function createLeader(
   revalidatePath("/admin");
   revalidatePath("/dashboard");
   return { success: "Líder criado com sucesso!" };
+}
+
+export async function updateLeader(
+  _prev: LeaderActionState,
+  formData: FormData
+): Promise<LeaderActionState> {
+  const adminUser = await requireAdmin();
+  if (!adminUser) return { error: "Acesso restrito aos admins." };
+
+  const rawPassword = formData.get("password");
+  const parsed = leaderUpdateSchema.safeParse({
+    id: formData.get("id"),
+    fullName: formData.get("fullName"),
+    role: formData.get("role"),
+    password:
+      typeof rawPassword === "string" && rawPassword.trim()
+        ? rawPassword
+        : undefined,
+  });
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
+  }
+
+  const admin = createAdminClient();
+  const { id, fullName, role, password } = parsed.data;
+
+  const { error: profileError } = await admin
+    .from("profiles")
+    .update({ full_name: fullName, role })
+    .eq("id", id);
+  if (profileError) {
+    return { error: "Não foi possível atualizar o líder." };
+  }
+
+  const authPayload: {
+    user_metadata: { full_name: string; role: string };
+    password?: string;
+  } = {
+    user_metadata: { full_name: fullName, role },
+  };
+  if (password) authPayload.password = password;
+
+  const { error: authError } = await admin.auth.admin.updateUserById(
+    id,
+    authPayload
+  );
+  if (authError) {
+    return { error: "Não foi possível atualizar o acesso do líder." };
+  }
+
+  revalidatePath("/admin");
+  revalidatePath("/dashboard");
+  revalidatePath("/agenda");
+  return { success: "Líder atualizado com sucesso!" };
 }

@@ -1,11 +1,12 @@
 "use client";
 
-import { BookLock, MapPin, NotebookPen, Users } from "lucide-react";
+import { MapPin, NotebookPen, Users } from "lucide-react";
 import type { AgendaEventData } from "@/app/agenda/page";
-import { formatTime } from "@/lib/utils";
+import { cn, formatTime } from "@/lib/utils";
 import { activityTypeColor, activityTypeLabel, roleLabel, ROLE_COLORS } from "@/lib/constants";
 import { SoftBadge } from "@/components/ui/soft-badge";
 import { PlanEditor } from "@/components/agenda/plan-editor";
+import { WarningNotebook } from "@/components/warning-notebook";
 
 interface EventPlanEditorProps {
   event: AgendaEventData;
@@ -55,12 +56,18 @@ function isEventPlanned(event: AgendaEventData) {
   return event.plans.length > 0 && event.plans.every((p) => p.isCompleted);
 }
 
-export function EventSummary({ event }: { event: AgendaEventData }) {
+export function EventSummary({
+  event,
+  className,
+}: {
+  event: AgendaEventData;
+  className?: string;
+}) {
   const planned = isEventPlanned(event);
 
   return (
-    <div className="flex items-start justify-between gap-3">
-      <div className="min-w-0">
+    <div className={cn("flex items-start justify-between gap-3", className)}>
+      <div className="min-w-0 flex-1">
         <p className="font-display text-[15px] font-semibold leading-tight">
           {event.title}
         </p>
@@ -89,7 +96,7 @@ export function EventSummary({ event }: { event: AgendaEventData }) {
         {planned ? (
           <NotebookPen className="h-5 w-5 text-brand-green" />
         ) : (
-          <BookLock className="h-5 w-5 text-brand-magenta" />
+          <WarningNotebook className="h-5 w-5" />
         )}
       </div>
     </div>

@@ -15,6 +15,7 @@ import {
 import { CompaniesPanel } from "@/components/admin/companies-panel";
 import { EventsPanel } from "@/components/admin/events-panel";
 import { LeaderForm } from "@/components/admin/leader-form";
+import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
 import { ROLE_LABELS } from "@/lib/constants";
 import type { AdminCompany, AdminCoordinator, AdminEvent } from "@/app/admin/page";
 
@@ -114,13 +115,16 @@ export function AdminPanel({
                       {assignment.get(c.id)?.length ?? 0} companhia(s) atribuída(s)
                     </p>
                   </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <Badge variant="outline">{ROLE_LABELS[c.role] ?? c.role}</Badge>
-                    {(assignment.get(c.id) ?? []).map((name) => (
-                      <span key={name} className="text-xs text-muted-foreground">
-                        {name}
-                      </span>
-                    ))}
+                  <div className="flex items-center gap-2">
+                    <div className="flex flex-col items-end gap-1">
+                      <Badge variant="outline">{ROLE_LABELS[c.role] ?? c.role}</Badge>
+                      {(assignment.get(c.id) ?? []).map((name) => (
+                        <span key={name} className="text-xs text-muted-foreground">
+                          {name}
+                        </span>
+                      ))}
+                    </div>
+                    <LeaderEditDialog leader={c} />
                   </div>
                 </CardContent>
               </Card>

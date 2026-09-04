@@ -1,0 +1,24 @@
+import { MiniTemple } from "@/components/brand-logos";
+
+export default function Loading() {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 p-6 backdrop-blur-sm">
+      <div className="animate-fade-up relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl border border-border/60 bg-card px-10 py-9 shadow-pop">
+        <div className="mesh-gradient absolute inset-0" />
+        <span className="relative flex h-16 w-16 items-center justify-center">
+          <span className="absolute inset-0 animate-spin rounded-full border-2 border-dashed border-brand-cyanStrong/50" />
+          <span className="absolute inset-2 rounded-2xl bg-white/80 shadow-soft backdrop-blur" />
+          <MiniTemple className="relative h-10 w-10 rounded-xl object-contain" />
+        </span>
+        <div className="relative text-center">
+          <p className="font-display text-base font-extrabold tracking-tight">
+            Compass FSY
+          </p>
+          <p className="mt-1 text-xs font-medium text-muted-foreground">
+            Carregando…
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

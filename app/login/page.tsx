@@ -3,6 +3,7 @@ import { CalendarDays, Sparkles, Users2 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { LoginForm } from "@/components/login-form";
+import { LoginLogo, MiniTemple } from "@/components/brand-logos";
 
 export default async function LoginPage() {
   const user = await getSessionUser();
@@ -24,26 +25,32 @@ export default async function LoginPage() {
         <div className="animate-drift-slow pointer-events-none absolute right-10 top-10 h-24 w-24 rounded-full bg-brand-green/30 blur-xl" />
 
         <div className="relative flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 font-display text-xl font-extrabold backdrop-blur">
-            F
+          <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-pop">
+            <MiniTemple className="h-full w-full rounded-2xl object-cover" />
           </span>
-          <span className="font-display text-xl font-bold">FSY Planner 2027</span>
+          <span>
+            <span className="block font-display text-xl font-bold leading-none">
+              Compass FSY
+            </span>
+            <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+              Campinas
+            </span>
+          </span>
         </div>
 
         <div className="relative max-w-md">
           <h1 className="font-display text-4xl font-black leading-[1.08] text-balance">
-            Organize cada atividade do seu FSY{" "}
-            <span className="font-medium italic">com clareza</span>.
+            Planeje seu dia a dia do{" "}
+            <span className="font-medium italic">FSY Campinas 2027</span>.
           </h1>
           <p className="mt-4 text-white/80">
-            Um espaço único para casal diretor, coordenadores e consultores
-            planejarem juntos o evento.
+            Organize sua agenda nos dias do evento e acompanhe o planejamento tudo em um único lugar.
           </p>
 
           <ul className="mt-8 space-y-3">
             {[
-              { icon: CalendarDays, label: "Agenda de 05 a 10 de fevereiro" },
-              { icon: Users2, label: "Planejamento por companhia ou consultor" },
+              { icon: CalendarDays, label: "05 à 10 de fevereiro" },
+              { icon: Users2, label: "Consultores e Coordenadores" },
               { icon: Sparkles, label: "Acompanhamento em tempo real" },
             ].map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-3 text-sm">
@@ -57,17 +64,14 @@ export default async function LoginPage() {
         </div>
 
         <p className="relative text-xs text-white/60">
-          FSY Planner · Planejamento de atividades
+          Compass FSY | Campinas · Planejamento de atividades
         </p>
       </aside>
 
       <main className="flex items-center justify-center p-6">
         <div className="w-full max-w-md animate-fade-up">
-          <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-            <span className="brand-gradient flex h-10 w-10 items-center justify-center rounded-xl font-display text-lg font-extrabold text-white">
-              F
-            </span>
-            <span className="font-display text-lg font-bold">FSY Planner 2027</span>
+          <div className="mb-8 flex justify-center">
+            <LoginLogo className="h-auto w-72 max-w-full sm:w-80" />
           </div>
           <LoginForm
             companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}

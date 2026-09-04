@@ -22,6 +22,7 @@ export interface PlanGroup {
   id: string;
   name: string;
   subtitle: string[];
+  scripture?: string;
   events: PlanEvent[];
 }
 
@@ -43,6 +44,7 @@ export function buildCompanyPlanGroups(
       id: company.id,
       name: company.name,
       subtitle: consultants,
+      scripture: company.scripture,
       events: companyEvents.map((e) => {
         const indices = e.is_separated
           ? consultants.map((_, i) => i + 1)

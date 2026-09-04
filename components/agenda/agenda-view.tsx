@@ -144,8 +144,8 @@ export function AgendaView({
                 <Accordion type="single" collapsible className="w-full">
                   {(eventsByDay.get(k) ?? []).map((event) => (
                     <AccordionItem key={event.id} value={event.id}>
-                      <AccordionTrigger>
-                        <EventSummary event={event} />
+                      <AccordionTrigger className="py-4 hover:no-underline">
+                        <EventSummary event={event} className="flex-1 text-left" />
                       </AccordionTrigger>
                       <AccordionContent>
                         {canEdit ? (
@@ -163,6 +163,28 @@ export function AgendaView({
             </TabsContent>
           ))}
         </Tabs>
+      )}
+
+      {hasCompanies && (
+        <div className="flex justify-center pt-4">
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="group flex w-full items-center justify-center gap-3.5 rounded-2xl border border-border bg-white/90 px-6 py-4 text-left shadow-soft backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-pop sm:w-auto sm:px-10"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-cyan/25 text-brand-cyanStrong transition-colors group-hover:bg-brand-cyan/40">
+              <Users className="h-5 w-5" />
+            </span>
+            <span className="text-left leading-tight">
+              <span className="block font-display text-base font-bold text-brand-ink">
+                Ver planejamento das companhias
+              </span>
+              <span className="block text-xs font-medium text-muted-foreground">
+                Acompanhe o progresso de cada companhia e coord. assistente
+              </span>
+            </span>
+          </button>
+        </div>
       )}
 
       {hasCompanies && (

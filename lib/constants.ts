@@ -1,3 +1,8 @@
+export const APP_NAME = "Compass FSY | Campinas";
+
+// FSY 2027 — Campinas. Usado como fallback do countdown quando não há eventos.
+export const FSY_START_ISO = "2027-02-05T08:00:00-03:00";
+
 export const BRAND_COLORS = {
   cyan: "#7DE3F4",
   magenta: "#E10F54",

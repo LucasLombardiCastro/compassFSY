@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Users,
+  UserRound,
 } from "lucide-react";
 import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
 import type { PlanGroup } from "@/lib/planning";
@@ -16,6 +17,9 @@ import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SoftBadge } from "@/components/ui/soft-badge";
 import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
+import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
+import { FsyCountdown } from "@/components/fsy-countdown";
+import { FullLogo } from "@/components/brand-logos";
 
 interface CoordinatorRow {
   id: string;
@@ -25,6 +29,8 @@ interface CoordinatorRow {
 
 interface LeadershipDashboardProps {
   role: ProfileRole;
+  displayName: string;
+  fsyStartIso: string;
   companies: Company[];
   events: FsyEvent[];
   plans: ActivityPlan[];
@@ -56,6 +62,8 @@ const ROLE_SUBTITLE: Record<ProfileRole, string> = {
 
 export function LeadershipDashboard({
   role,
+  displayName,
+  fsyStartIso,
   companies,
   events,
   plans,
@@ -70,10 +78,26 @@ export function LeadershipDashboard({
     e.target_roles.includes("CONSULTANTS")
   );
 
-  const rows = companies.map((company) => ({
-    company,
-    pct: companyCompletion(company, companyEvents, plans),
-  }));
+  const coordinatorById = new Map(
+    coordinators.map((c) => [c.id, c.full_name])
+  );
+  const groupById = new Map(companyGroups.map((g) => [g.id, g]));
+
+  const rows = companies.map((company) => {
+    const group = groupById.get(company.id);
+    const assistantIds = [
+      company.assistant_coordinator_male_id,
+      company.assistant_coordinator_female_id,
+    ].filter((id): id is string => Boolean(id));
+    return {
+      company,
+      pct: companyCompletion(company, companyEvents, plans),
+      consultants: group?.subtitle ?? [],
+      assistants: assistantIds
+        .map((id) => coordinatorById.get(id))
+        .filter((name): name is string => Boolean(name)),
+    };
+  });
 
   const globalPct = rows.length
     ? Math.round(rows.reduce((acc, r) => acc + r.pct, 0) / rows.length)
@@ -83,14 +107,23 @@ export function LeadershipDashboard({
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
-          {ROLE_LABELS[role]}
-        </p>
-        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight">
-          Dashboard
-        </h1>
-        <p className="text-muted-foreground">{ROLE_SUBTITLE[role]}</p>
+      <div className="relative overflow-hidden rounded-3xl border border-border/60 p-6 shadow-soft sm:p-7">
+        <div className="mesh-gradient absolute inset-0" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <FullLogo className="hidden h-16 w-16 shrink-0 rounded-2xl object-cover sm:block lg:h-20 lg:w-20" />
+            <div className="min-w-0">
+              <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
+                {ROLE_LABELS[role]}
+              </p>
+              <h1 className="mt-1 font-display text-2xl font-bold tracking-tight">
+                Bem-vindo, {displayName}!
+              </h1>
+              <p className="text-muted-foreground">{ROLE_SUBTITLE[role]}</p>
+            </div>
+          </div>
+          <FsyCountdown startIso={fsyStartIso} className="shrink-0" />
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -180,10 +213,12 @@ export function LeadershipDashboard({
             </p>
           ) : (
             <ul className="divide-y divide-border">
-              {belowHalf.map(({ company, pct }) => (
-                <li key={company.id} className="py-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">{company.name}</span>
+              {belowHalf.map(({ company, pct, consultants, assistants }) => (
+                <li key={company.id} className="py-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-display text-sm font-bold">
+                      {company.name}
+                    </p>
                     <SoftBadge color={pct < 25 ? "#E10F54" : "#C2620E"}>
                       {pct}%
                     </SoftBadge>
@@ -196,6 +231,52 @@ export function LeadershipDashboard({
                         backgroundColor: pct < 25 ? "#E10F54" : "#F68D2E",
                       }}
                     />
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-x-8 gap-y-3 text-xs">
+                    <div className="min-w-0">
+                      <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                        <UserRound className="h-3.5 w-3.5 text-brand-cyanStrong" />
+                        Consultores
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {consultants.length > 0 ? (
+                          consultants.map((name) => (
+                            <span
+                              key={name}
+                              className="inline-flex items-center gap-1 rounded-full bg-brand-cyan/20 px-2.5 py-1 font-semibold text-brand-ink"
+                            >
+                              <UserRound className="h-3 w-3 text-brand-cyanStrong" />
+                              {name}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="italic text-muted-foreground/70">
+                            Sem consultores cadastrados
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {assistants.length > 0 && (
+                      <div>
+                        <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                          <UserRound className="h-3.5 w-3.5 text-brand-magenta" />
+                          Coord. assistentes
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {assistants.map((name) => (
+                            <span
+                              key={name}
+                              className="inline-flex items-center gap-1 rounded-full bg-brand-magenta/10 px-2.5 py-1 font-semibold text-brand-magenta"
+                            >
+                              <UserRound className="h-3 w-3" />
+                              {name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}
@@ -221,16 +302,23 @@ export function LeadershipDashboard({
               </Link>
             )}
           </CardHeader>
-          <CardContent className="grid gap-2 sm:grid-cols-2">
-            {coordinators.map((c) => (
+          <CardContent className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
+            {coordinators.map((c, i) => (
               <div
                 key={c.id}
-                className="flex items-center justify-between text-sm"
+                className={`flex items-center justify-between gap-3 text-sm ${
+                  i % 2 === 1
+                    ? "sm:border-l sm:border-border/70 sm:pl-4"
+                    : "sm:pr-2"
+                }`}
               >
-                <span>{c.full_name}</span>
-                <SoftBadge color={ROLE_COLORS[c.role] ?? "#01B6D1"}>
-                  {ROLE_LABELS[c.role] ?? c.role}
-                </SoftBadge>
+                <span className="truncate">{c.full_name}</span>
+                <span className="flex shrink-0 items-center gap-1.5">
+                  <SoftBadge color={ROLE_COLORS[c.role] ?? "#01B6D1"}>
+                    {ROLE_LABELS[c.role] ?? c.role}
+                  </SoftBadge>
+                  {isAdmin && <LeaderEditDialog leader={c} />}
+                </span>
               </div>
             ))}
           </CardContent>

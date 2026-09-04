@@ -2,7 +2,6 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,6 +10,7 @@ import { upsertEvent, type EventActionState } from "@/app/actions/events";
 import { ACTIVITY_TYPES, EVENT_COLORS, TARGET_ROLES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { AdminEvent } from "@/app/admin/page";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface EventFormProps {
   event?: AdminEvent;
@@ -168,7 +168,7 @@ export function EventForm({ event, onClose }: EventFormProps) {
           Cancelar
         </Button>
         <Button type="submit" disabled={pending} className="gap-2">
-          {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+          {pending && <MiniTempleSpinner className="h-4 w-4" />}
           {event ? "Salvar alterações" : "Criar evento"}
         </Button>
       </div>

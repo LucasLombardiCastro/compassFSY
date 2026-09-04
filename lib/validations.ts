@@ -55,6 +55,16 @@ export const leaderCreateSchema = z.object({
   role: z.enum(["DIRECTOR", "COORDINATOR", "ASSISTANT_COORDINATOR"]),
 });
 
+export const leaderUpdateSchema = z.object({
+  id: z.string().uuid(),
+  fullName: z.string().min(2, "Nome muito curto").max(120),
+  role: z.enum(["DIRECTOR", "COORDINATOR", "ASSISTANT_COORDINATOR"]),
+  password: z
+    .string()
+    .min(6, "Senha deve ter ao menos 6 caracteres")
+    .optional(),
+});
+
 export const assignCoordinatorSchema = z.object({
   companyId: z.string().uuid(),
   assistantCoordinatorMaleId: z.string().uuid().nullable(),

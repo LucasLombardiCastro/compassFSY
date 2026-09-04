@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { FSY_START_ISO } from "@/lib/constants";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -62,4 +63,13 @@ export function toDateKey(date: string | Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
     d.getDate()
   ).padStart(2, "0")}`;
+}
+
+// Earliest event date = kickoff do FSY. Falls back to the configured date.
+export function getFsyStartIso(events: { start_time: string }[]): string {
+  const first = events.reduce<Date | null>((acc, e) => {
+    const d = new Date(e.start_time);
+    return !acc || d.getTime() < acc.getTime() ? d : acc;
+  }, null);
+  return first ? first.toISOString() : FSY_START_ISO;
 }

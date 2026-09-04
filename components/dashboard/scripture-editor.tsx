@@ -2,10 +2,11 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { BookOpen, Check, Loader2, Pencil, X } from "lucide-react";
+import { BookOpen, Check, Pencil, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { saveScripture, type SaveScriptureState } from "@/app/actions/scripture";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface ScriptureEditorProps {
   companyId: string;
@@ -54,7 +55,7 @@ export function ScriptureEditor({
             className="gap-2 rounded-full"
           >
             {pending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <MiniTempleSpinner className="h-4 w-4" />
             ) : (
               <Check className="h-4 w-4" />
             )}

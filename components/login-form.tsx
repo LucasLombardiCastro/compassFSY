@@ -25,6 +25,7 @@ import {
   type ActionState,
 } from "@/app/actions/auth";
 import { cn } from "@/lib/utils";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface LoginFormProps {
   companies: { id: string; name: string }[];
@@ -65,7 +66,7 @@ export function LoginForm({ companies }: LoginFormProps) {
               )}
             >
               <Building2 className="h-4 w-4" />
-              Companhia
+              Consultores
             </button>
             <button
               type="button"
@@ -78,7 +79,7 @@ export function LoginForm({ companies }: LoginFormProps) {
               )}
             >
               <ShieldCheck className="h-4 w-4" />
-              Liderança
+              Coordenadores
             </button>
           </div>
 
@@ -115,7 +116,14 @@ export function LoginForm({ companies }: LoginFormProps) {
                 />
               </div>
               <Button type="submit" className="w-full" size="touch" disabled={pending}>
-                {pending ? "Entrando..." : "Entrar"}
+                {pending ? (
+                  <>
+                    <MiniTempleSpinner className="h-4 w-4" />
+                    Entrando...
+                  </>
+                ) : (
+                  "Entrar"
+                )}
               </Button>
             </form>
           ) : (
@@ -143,7 +151,14 @@ export function LoginForm({ companies }: LoginFormProps) {
                 />
               </div>
               <Button type="submit" className="w-full" size="touch" disabled={pending}>
-                {pending ? "Entrando..." : "Entrar"}
+                {pending ? (
+                  <>
+                    <MiniTempleSpinner className="h-4 w-4" />
+                    Entrando...
+                  </>
+                ) : (
+                  "Entrar"
+                )}
               </Button>
             </form>
           )}

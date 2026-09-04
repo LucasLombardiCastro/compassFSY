@@ -8,6 +8,7 @@ import {
   buildAssistantCoordinatorGroups,
   buildCompanyPlanGroups,
 } from "@/lib/planning";
+import { getFsyStartIso } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -87,6 +88,8 @@ export default async function DashboardPage() {
     <AppShell>
       <LeadershipDashboard
         role={user.role}
+        displayName={user.fullName}
+        fsyStartIso={getFsyStartIso(events)}
         companies={visibleCompanies}
         events={events}
         plans={plans}

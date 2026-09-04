@@ -2,12 +2,13 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { upsertCompany, type CompanyActionState } from "@/app/actions/companies";
 import type { AdminCompany } from "@/app/admin/page";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface CoordinatorOption {
   id: string;
@@ -145,7 +146,7 @@ export function CompanyForm({ company, coordinators, onClose }: CompanyFormProps
           Cancelar
         </Button>
         <Button type="submit" disabled={pending} className="gap-2">
-          {pending && <Loader2 className="h-4 w-4 animate-spin" />}
+          {pending && <MiniTempleSpinner className="h-4 w-4" />}
           {company ? "Salvar alterações" : "Criar companhia"}
         </Button>
       </div>

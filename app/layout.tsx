@@ -10,8 +10,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "FSY Planner 2027",
-  description: "Planejamento de atividades — FSY 2027",
+  title: "Compass FSY | Campinas",
+  description: "Planejamento de atividades — Compass FSY | Campinas",
 };
 
 export const viewport: Viewport = {

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { MiniTemple } from "@/components/brand-logos";
 
 interface AppHeaderProps {
   displayName: string;
@@ -38,14 +39,13 @@ export function AppHeader({
       <div className="container max-w-5xl flex h-16 items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="brand-gradient relative flex h-9 w-9 items-center justify-center rounded-xl font-display text-lg font-black text-white shadow-pop">
-              F
-              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-brand-magenta ring-2 ring-background" />
+            <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl shadow-pop">
+              <MiniTemple className="h-full w-full rounded-xl object-cover" />
             </span>
             <span className="text-lg tracking-tight text-foreground">
-              <span className="font-extrabold">FSY</span>
+              <span className="font-extrabold">Compass FSY</span>
               <span className="ml-1.5 font-light text-muted-foreground">
-                Planner
+                Campinas
               </span>
             </span>
           </Link>
