@@ -1,7 +1,7 @@
 # FSY Planner 2027
 
-Aplicação web para planejamento de atividades do evento **FSY 2027** (05/Fev – 10/Fev/2027).
-Construída conforme o PRD "FSY Planner 2027: Master Prompt e Especificação Técnica (V3)".
+Aplicação web para planejamento de atividades do evento **FSY 2027**. Evento conta com +100 voluntários e +600 visitantes. 
+Autor: Lucas Lombardi Castro
 
 ## Stack
 
