@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { CompaniesPanel } from "@/components/admin/companies-panel";
 import { EventsPanel } from "@/components/admin/events-panel";
+import { BackupButton } from "@/components/admin/backup-button";
 import { LeaderForm } from "@/components/admin/leader-form";
 import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
 import { ROLE_LABELS } from "@/lib/constants";
@@ -52,14 +53,17 @@ export function AdminPanel({
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
-          Administração
-        </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight">Painel Admin</h1>
-        <p className="text-muted-foreground">
-          Gestão de companhias, eventos e coordenação
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
+            Administração
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight">Painel Admin</h1>
+          <p className="text-muted-foreground">
+            Gestão de companhias, eventos e coordenação
+          </p>
+        </div>
+        <BackupButton />
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>

@@ -4,7 +4,8 @@ on:
   schedule:
     # Daily at 03:00 UTC
     - cron: "0 3 * * *"
-  workflow_dispatch:
+  # Manual trigger (also used by the "Run backup now" button in /admin).
+  workflow_dispatch: {}
 
 jobs:
   backup:
@@ -18,6 +19,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql-client
 
+      # GitHub-hosted runners only have IPv4, and Supabase's direct connection
+      # host (db.<project-ref>.supabase.co) is IPv6-only on the free plan. So
+      # SUPABASE_DB_HOST must point at the Supavisor pooler in *session* mode:
+      #   Host: aws-0-<region>.pooler.supabase.com   (region from Dashboard > Connect)
+      #   User: postgres.<project-ref>               (the project ref is required)
+      #   Port: 5432                                 (session mode; NOT 6543/transaction mode)
+      - name: Check connectivity
+        env:
+          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          pg_isready -h "${{ secrets.SUPABASE_DB_HOST }}" -p 5432 -t 15 \
+            || { echo "::error::Could not reach ${{ secrets.SUPABASE_DB_HOST }}:5432 — check the pooler host and that the runner has IPv4 access."; exit 1; }
+
       - name: Dump database (plain SQL)
         env:
           PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
@@ -25,7 +39,7 @@ jobs:
           pg_dump \
             -h "${{ secrets.SUPABASE_DB_HOST }}" \
             -p 5432 \
-            -U postgres \
+            -U "${{ secrets.SUPABASE_DB_USER }}" \
             -d postgres \
             --no-owner --no-privileges \
             > backup.sql
