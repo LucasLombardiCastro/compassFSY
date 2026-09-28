@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CalendarCheck2, MapPin, NotebookPen, Users } from "lucide-react";
+import { CalendarCheck2, Lock, MapPin, NotebookPen, Users } from "lucide-react";
 import type { AgendaEventData } from "@/app/agenda/page";
-import { cn, formatTime } from "@/lib/utils";
+import { cn, formatTime, initials } from "@/lib/utils";
 import {
   activityTypeColor,
   activityTypeLabel,
@@ -18,13 +18,6 @@ import { WarningNotebook } from "@/components/warning-notebook";
 interface EventPlanEditorProps {
   event: AgendaEventData;
   consultants: string[];
-}
-
-function initials(name: string) {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 0) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
 export function NoPlanningNotice({ className }: { className?: string }) {
@@ -50,6 +43,41 @@ export function NoPlanningNotice({ className }: { className?: string }) {
   );
 }
 
+export function NoPlanningSummary({
+  event,
+  className,
+}: {
+  event: AgendaEventData;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex items-start justify-between gap-3", className)}>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="font-display text-[15px] font-semibold leading-tight">
+            {event.title}
+          </p>
+          <span className="rounded-full bg-muted-foreground/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Sem planejamento
+          </span>
+        </div>
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
+          <span>{formatTime(event.start_time)}</span>
+          <span className="select-none text-border">|</span>
+          <span className="inline-flex min-w-0 items-center gap-1">
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{event.location}</span>
+          </span>
+        </p>
+      </div>
+      <Lock
+        aria-hidden
+        className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground/40"
+      />
+    </div>
+  );
+}
+
 export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
   if (event.requires_planning === false) {
     return <NoPlanningNotice />;
@@ -57,7 +85,7 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
 
   if (event.is_separated && consultants.length > 0) {
     return (
-      <div className="space-y-3">
+      <div className="space-y-5">
         {consultants.map((name, i) => {
           const idx = i + 1;
           const plan = event.plans.find((p) => p.consultantIndex === idx);
@@ -67,7 +95,6 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: i * 0.05 }}
-              className="overflow-hidden rounded-2xl border border-border/60 bg-muted/20 p-3.5 sm:p-4"
             >
               <div className="mb-3 flex items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full brand-gradient text-xs font-bold text-brand-ink">
@@ -157,13 +184,12 @@ export function EventSummary({
       </div>
 
       <div className="flex shrink-0 items-center">
-        {noPlanning ? (
-          <CalendarCheck2 className="h-5 w-5 text-brand-cyanStrong" />
-        ) : planned ? (
-          <NotebookPen className="h-5 w-5 text-brand-green" />
-        ) : (
-          <WarningNotebook className="h-5 w-5" />
-        )}
+        {!noPlanning &&
+          (planned ? (
+            <NotebookPen className="h-5 w-5 text-brand-green" />
+          ) : (
+            <WarningNotebook className="h-5 w-5" />
+          ))}
       </div>
     </div>
   );

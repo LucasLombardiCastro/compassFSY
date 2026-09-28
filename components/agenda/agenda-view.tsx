@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import {
   EventPlanEditor,
   EventSummary,
+  NoPlanningSummary,
 } from "@/components/agenda/event-plan-editor";
 import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
 
@@ -162,11 +163,8 @@ export function AgendaView({
                         </AccordionContent>
                       </AccordionItem>
                     ) : (
-                      <div
-                        key={event.id}
-                        className="my-1 rounded-2xl border border-border/60 bg-card px-4 py-3 shadow-soft"
-                      >
-                        <EventSummary event={event} />
+                      <div key={event.id} className="border-b py-4">
+                        <NoPlanningSummary event={event} />
                       </div>
                     )
                   )}
@@ -243,21 +241,28 @@ function EventCard({
     >
       <Card
         className={cn(
-          "relative overflow-hidden border-border/60 transition-shadow",
-          open ? "shadow-pop" : "shadow-soft hover:shadow-pop"
+          "relative overflow-hidden transition-shadow",
+          !needsPlanning
+            ? "border-border/60 shadow-soft"
+            : open
+              ? "border-border/60 shadow-pop"
+              : "border-border/60 shadow-soft hover:shadow-pop"
         )}
       >
         <span
-          className="absolute inset-y-0 left-0 w-[3px]"
+          className={cn(
+            "absolute inset-y-0 left-0 w-[3px]",
+            !needsPlanning && "opacity-50"
+          )}
           style={{ backgroundColor: event.color_code }}
         />
-        <CardContent className="p-4 pl-5">
+        <CardContent className="relative p-4 pl-5">
           {needsPlanning ? (
             <button type="button" onClick={onToggle} className="w-full text-left">
               <EventSummary event={event} />
             </button>
           ) : (
-            <EventSummary event={event} />
+            <NoPlanningSummary event={event} />
           )}
 
           {needsPlanning && (

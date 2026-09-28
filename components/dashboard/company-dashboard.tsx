@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { Company, ActivityPlan } from "@/lib/types";
 import { getFsyStartIso, toDateKey } from "@/lib/utils";
 import { ScriptureEditor } from "@/components/dashboard/scripture-editor";
+import { DayProgressCards } from "@/components/dashboard/day-progress-cards";
 import { FsyCountdown } from "@/components/fsy-countdown";
 import { FullLogo } from "@/components/brand-logos";
 
@@ -70,15 +71,19 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
       month: "2-digit",
     }).format(new Date(`${key}T12:00:00`));
 
-  const dayBarColor = (pct: number) =>
-    pct >= 100 ? "#6DB344" : pct >= 50 ? "#01B6D1" : "#F68D2E";
+  const dayCards = perDay.map((day) => ({
+    label: formatDayKey(day.key),
+    total: day.total,
+    done: day.done,
+    pct: day.pct,
+  }));
 
   const fsyStartIso = getFsyStartIso(companyEvents);
 
   return (
     <div className="space-y-10 animate-fade-up">
       <div className="relative overflow-hidden rounded-3xl border border-border/60 p-6 shadow-soft sm:p-8">
-        <div className="mesh-gradient absolute inset-0" />
+        <div className="mesh-gradient animate-aurora absolute inset-0" />
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-4">
@@ -163,36 +168,12 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
       </div>
 
       {perDay.length > 0 && (
-        <section className="max-w-xl">
+        <section>
           <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
             % do planejamento por dia
           </h2>
-          <div className="mt-3 divide-y divide-border/70">
-            {perDay.map((day) => {
-              const color = dayBarColor(day.pct);
-              return (
-                <div key={day.key} className="flex items-center gap-3 py-2.5">
-                  <span className="w-24 shrink-0 text-sm font-medium capitalize text-foreground">
-                    {formatDayKey(day.key)}
-                  </span>
-                  <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="animate-grow-x h-full rounded-full"
-                      style={{ width: `${day.pct}%`, backgroundColor: color }}
-                    />
-                  </div>
-                  <span
-                    className="w-12 shrink-0 text-right font-display text-sm font-bold tabular-nums tracking-tight"
-                    style={{ color }}
-                  >
-                    {day.pct}%
-                  </span>
-                  <span className="w-10 shrink-0 text-right text-[11px] font-semibold text-muted-foreground">
-                    {day.done}/{day.total}
-                  </span>
-                </div>
-              );
-            })}
+          <div className="mt-3">
+            <DayProgressCards days={dayCards} />
           </div>
         </section>
       )}

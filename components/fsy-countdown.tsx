@@ -51,7 +51,7 @@ export function FsyCountdown({ startIso, className }: FsyCountdownProps) {
       {/* Mobile: looks like a button, sits below "Ver agenda" */}
       <div
         className={cn(
-          "sm:hidden inline-flex h-11 items-center gap-2.5 rounded-full border border-border/70 bg-white/85 px-4 shadow-soft backdrop-blur",
+          "sm:hidden inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-full border border-border/70 bg-white/85 px-4 text-center shadow-soft backdrop-blur",
           className
         )}
         role="timer"

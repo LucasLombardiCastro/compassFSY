@@ -1,15 +1,42 @@
 "use server";
 
+import { createClient } from "@supabase/supabase-js";
 import { requireAdmin } from "@/lib/auth";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export interface TriggerBackupState {
   error?: string;
   success?: string;
 }
 
-export async function triggerBackup(): Promise<TriggerBackupState> {
+export async function triggerBackup(
+  password: string
+): Promise<TriggerBackupState> {
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
+
+  if (!password) return { error: "Informe sua senha de acesso." };
+
+  // Reautentica o usuário (e-mail + senha) antes de gastar minutos do GitHub Actions.
+  const admin = createAdminClient();
+  const { data: userData, error: userError } = await admin.auth.admin.getUserById(
+    staff.profileId
+  );
+  const email = userData?.user?.email;
+  if (userError || !email) {
+    return { error: "Não foi possível identificar sua conta." };
+  }
+
+  const auth = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { auth: { persistSession: false, autoRefreshToken: false } }
+  );
+  const { error: signInError } = await auth.auth.signInWithPassword({
+    email,
+    password,
+  });
+  if (signInError) return { error: "Senha incorreta." };
 
   const token = process.env.GITHUB_BACKUP_PAT;
   const repo = process.env.GITHUB_BACKUP_REPO;

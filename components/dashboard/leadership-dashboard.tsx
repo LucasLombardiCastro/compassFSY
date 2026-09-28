@@ -15,6 +15,7 @@ import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
 import type { PlanGroup } from "@/lib/planning";
 import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { ProgressRing, progressColor } from "@/components/progress-ring";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SoftBadge } from "@/components/ui/soft-badge";
 import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
@@ -92,6 +93,7 @@ function StatTile({
   value,
   suffix,
   icon: Icon,
+  gradient,
   color,
   onClick,
   href,
@@ -100,27 +102,32 @@ function StatTile({
   label: string;
   value: number;
   suffix?: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{
+    className?: string;
+    style?: React.CSSProperties;
+  }>;
+  gradient: string;
   color: string;
   onClick?: () => void;
   href?: string;
 }) {
   const inner = (
-    <div className="relative h-full overflow-hidden rounded-3xl border border-border/60 bg-card p-5 shadow-soft transition-shadow duration-300 group-hover:shadow-pop">
-      <div
-        className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-50"
-        style={{ backgroundColor: color }}
-      />
+    <div
+      className={cn(
+        "relative h-full overflow-hidden rounded-2xl border border-border/60 p-5 shadow-soft",
+        gradient
+      )}
+    >
       <span
-        className="relative flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105"
-        style={{ backgroundColor: `${color}1A`, color }}
+        className="relative flex h-11 w-11 items-center justify-center rounded-xl"
+        style={{ backgroundColor: `${color}26`, color }}
       >
-        <Icon className="h-7 w-7" />
+        <Icon className="h-6 w-6" />
       </span>
       <p className="relative mt-4 font-display text-4xl font-black leading-none tracking-tight text-foreground">
         <AnimatedNumber value={value} suffix={suffix} />
       </p>
-      <p className="relative mt-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+      <p className="relative mt-1.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
         {label}
       </p>
     </div>
@@ -145,82 +152,27 @@ function StatTile({
   );
 }
 
-function progressColor(pct: number) {
-  return pct >= 100
-    ? "#6DB344"
-    : pct >= 50
-      ? "#01B6D1"
-      : pct >= 25
-        ? "#F68D2E"
-        : "#E10F54";
-}
-
-function ProgressRing({
-  value,
-  color,
-  size = 58,
-  stroke = 6,
-}: {
-  value: number;
-  color: string;
-  size?: number;
-  stroke?: number;
-}) {
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-
-  return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="hsl(var(--muted))"
-          strokeWidth={stroke}
-        />
-        <motion.circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={color}
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: circumference * (1 - value / 100) }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </svg>
-      <span
-        className="absolute inset-0 flex items-center justify-center text-sm font-extrabold tabular-nums"
-        style={{ color }}
-      >
-        {value}%
-      </span>
-    </div>
-  );
-}
-
 function CompanyProgressRow({
   index,
   name,
   consultants,
   assistants,
   pct,
+  onOpen,
 }: {
   index: number;
   name: string;
   consultants: string[];
   assistants: string[];
   pct: number;
+  onOpen: () => void;
 }) {
   const color = progressColor(pct);
 
   return (
-    <motion.div
+    <motion.button
+      type="button"
+      onClick={onOpen}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
@@ -229,7 +181,7 @@ function CompanyProgressRow({
         damping: 26,
         delay: index * 0.04,
       }}
-      className="flex items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-3.5 shadow-soft transition-shadow duration-300 hover:shadow-pop"
+      className="flex w-full items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-3.5 text-left shadow-soft transition-shadow duration-300 hover:shadow-pop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <ProgressRing value={pct} color={color} />
       <div className="min-w-0 flex-1">
@@ -259,7 +211,7 @@ function CompanyProgressRow({
           </p>
         )}
       </div>
-    </motion.div>
+    </motion.button>
   );
 }
 
@@ -309,6 +261,7 @@ export function LeadershipDashboard({
   isAdmin,
 }: LeadershipDashboardProps) {
   const [plansOpen, setPlansOpen] = useState(false);
+  const [focusedCompanyId, setFocusedCompanyId] = useState<string | null>(null);
 
   const companyEvents = events.filter(
     (e) => e.target_roles.includes("CONSULTANTS") && e.requires_planning
@@ -344,7 +297,7 @@ export function LeadershipDashboard({
   return (
     <div className="space-y-6 animate-fade-up">
       <div className="relative overflow-hidden rounded-3xl border border-border/60 p-6 shadow-soft sm:p-7">
-        <div className="mesh-gradient absolute inset-0" />
+        <div className="mesh-gradient animate-aurora absolute inset-0" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <FullLogo className="hidden h-16 w-16 shrink-0 rounded-2xl object-cover sm:block lg:h-20 lg:w-20" />
@@ -368,6 +321,7 @@ export function LeadershipDashboard({
           label="Companhias"
           value={companies.length}
           icon={Building2}
+          gradient="tile-cyan"
           color="#01B6D1"
           onClick={() => setPlansOpen(true)}
         />
@@ -376,6 +330,7 @@ export function LeadershipDashboard({
           label="Atividades"
           value={companyEvents.length}
           icon={ClipboardList}
+          gradient="tile-orange"
           color="#F68D2E"
           href="/agenda"
         />
@@ -385,6 +340,7 @@ export function LeadershipDashboard({
           value={globalPct}
           suffix="%"
           icon={CheckCircle2}
+          gradient="tile-green"
           color="#6DB344"
           onClick={() => setPlansOpen(true)}
         />
@@ -420,6 +376,7 @@ export function LeadershipDashboard({
                   consultants={consultants}
                   assistants={assistants}
                   pct={pct}
+                  onOpen={() => setFocusedCompanyId(company.id)}
                 />
               )
             )}
@@ -468,10 +425,16 @@ export function LeadershipDashboard({
       )}
 
       <CompanyPlansModal
-        open={plansOpen}
-        onOpenChange={setPlansOpen}
+        open={plansOpen || focusedCompanyId !== null}
+        onOpenChange={(v) => {
+          if (!v) {
+            setPlansOpen(false);
+            setFocusedCompanyId(null);
+          }
+        }}
         companies={companyGroups}
         assistants={assistants}
+        initialGroupId={focusedCompanyId}
       />
     </div>
   );
