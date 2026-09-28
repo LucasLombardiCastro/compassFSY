@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
-  AlertTriangle,
   ArrowUpRight,
   Building2,
   CheckCircle2,
@@ -14,6 +14,7 @@ import {
 import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
 import type { PlanGroup } from "@/lib/planning";
 import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SoftBadge } from "@/components/ui/soft-badge";
 import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
@@ -25,6 +26,241 @@ interface CoordinatorRow {
   id: string;
   full_name: string;
   role: string;
+}
+
+function Pop({
+  index,
+  children,
+}: {
+  index: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        type: "spring",
+        stiffness: 260,
+        damping: 26,
+        delay: index * 0.06,
+      }}
+      whileHover={{ y: -3 }}
+      className="h-full"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function AnimatedNumber({
+  value,
+  suffix = "",
+  className,
+}: {
+  value: number;
+  suffix?: string;
+  className?: string;
+}) {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+    const start = performance.now();
+    const duration = 700;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(Math.round(value * eased));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+
+  return (
+    <span className={cn("tabular-nums", className)}>
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
+function StatTile({
+  index,
+  label,
+  value,
+  suffix,
+  icon: Icon,
+  color,
+  onClick,
+  href,
+}: {
+  index: number;
+  label: string;
+  value: number;
+  suffix?: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+  onClick?: () => void;
+  href?: string;
+}) {
+  const inner = (
+    <div className="relative h-full overflow-hidden rounded-3xl border border-border/60 bg-card p-5 shadow-soft transition-shadow duration-300 group-hover:shadow-pop">
+      <div
+        className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-50"
+        style={{ backgroundColor: color }}
+      />
+      <span
+        className="relative flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105"
+        style={{ backgroundColor: `${color}1A`, color }}
+      >
+        <Icon className="h-7 w-7" />
+      </span>
+      <p className="relative mt-4 font-display text-4xl font-black leading-none tracking-tight text-foreground">
+        <AnimatedNumber value={value} suffix={suffix} />
+      </p>
+      <p className="relative mt-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+        {label}
+      </p>
+    </div>
+  );
+
+  return (
+    <Pop index={index}>
+      {href ? (
+        <Link href={href} className="group block h-full">
+          {inner}
+        </Link>
+      ) : (
+        <button
+          type="button"
+          onClick={onClick}
+          className="group block h-full w-full text-left"
+        >
+          {inner}
+        </button>
+      )}
+    </Pop>
+  );
+}
+
+function progressColor(pct: number) {
+  return pct >= 100
+    ? "#6DB344"
+    : pct >= 50
+      ? "#01B6D1"
+      : pct >= 25
+        ? "#F68D2E"
+        : "#E10F54";
+}
+
+function ProgressRing({
+  value,
+  color,
+  size = 58,
+  stroke = 6,
+}: {
+  value: number;
+  color: string;
+  size?: number;
+  stroke?: number;
+}) {
+  const radius = (size - stroke) / 2;
+  const circumference = 2 * Math.PI * radius;
+
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="hsl(var(--muted))"
+          strokeWidth={stroke}
+        />
+        <motion.circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={color}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: circumference }}
+          animate={{ strokeDashoffset: circumference * (1 - value / 100) }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </svg>
+      <span
+        className="absolute inset-0 flex items-center justify-center text-sm font-extrabold tabular-nums"
+        style={{ color }}
+      >
+        {value}%
+      </span>
+    </div>
+  );
+}
+
+function CompanyProgressRow({
+  index,
+  name,
+  consultants,
+  assistants,
+  pct,
+}: {
+  index: number;
+  name: string;
+  consultants: string[];
+  assistants: string[];
+  pct: number;
+}) {
+  const color = progressColor(pct);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        type: "spring",
+        stiffness: 260,
+        damping: 26,
+        delay: index * 0.04,
+      }}
+      className="flex items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-3.5 shadow-soft transition-shadow duration-300 hover:shadow-pop"
+    >
+      <ProgressRing value={pct} color={color} />
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-display text-sm font-bold text-foreground">
+          {name}
+        </p>
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          {consultants.length > 0 ? (
+            consultants.map((n) => (
+              <span
+                key={n}
+                className="inline-flex max-w-full items-center gap-1 rounded-full bg-brand-cyan/15 px-2 py-0.5 text-[11px] font-medium text-brand-ink"
+              >
+                <UserRound className="h-3 w-3 shrink-0 text-brand-cyanStrong" />
+                <span className="truncate">{n}</span>
+              </span>
+            ))
+          ) : (
+            <span className="text-[11px] italic text-muted-foreground/70">
+              Sem consultores cadastrados
+            </span>
+          )}
+        </div>
+        {assistants.length > 0 && (
+          <p className="mt-1 truncate text-[11px] text-muted-foreground">
+            Coord. assistentes: {assistants.join(", ")}
+          </p>
+        )}
+      </div>
+    </motion.div>
+  );
 }
 
 interface LeadershipDashboardProps {
@@ -74,8 +310,8 @@ export function LeadershipDashboard({
 }: LeadershipDashboardProps) {
   const [plansOpen, setPlansOpen] = useState(false);
 
-  const companyEvents = events.filter((e) =>
-    e.target_roles.includes("CONSULTANTS")
+  const companyEvents = events.filter(
+    (e) => e.target_roles.includes("CONSULTANTS") && e.requires_planning
   );
 
   const coordinatorById = new Map(
@@ -103,7 +339,7 @@ export function LeadershipDashboard({
     ? Math.round(rows.reduce((acc, r) => acc + r.pct, 0) / rows.length)
     : 0;
 
-  const belowHalf = rows.filter((r) => r.pct < 50);
+  const sortedRows = [...rows].sort((a, b) => a.pct - b.pct);
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -127,163 +363,69 @@ export function LeadershipDashboard({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <button
-          type="button"
+        <StatTile
+          index={0}
+          label="Companhias"
+          value={companies.length}
+          icon={Building2}
+          color="#01B6D1"
           onClick={() => setPlansOpen(true)}
-          className="group text-left"
-        >
-          <Card className="shadow-soft border-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-pop">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Companhias
-              </CardTitle>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-cyan/25">
-                <Building2 className="h-4 w-4" />
-              </span>
-            </CardHeader>
-            <CardContent className="px-5 pb-4">
-              <div className="flex items-end justify-between">
-                <span className="text-3xl font-extrabold tracking-tight">
-                  {companies.length}
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </CardContent>
-          </Card>
-        </button>
-
-        <Link href="/agenda" className="group block">
-          <Card className="shadow-soft border-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-pop">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Atividades
-              </CardTitle>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-orange/20">
-                <ClipboardList className="h-4 w-4" />
-              </span>
-            </CardHeader>
-            <CardContent className="px-5 pb-4">
-              <div className="flex items-end justify-between">
-                <span className="text-3xl font-extrabold tracking-tight">
-                  {companyEvents.length}
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-
-        <button
-          type="button"
+        />
+        <StatTile
+          index={1}
+          label="Atividades"
+          value={companyEvents.length}
+          icon={ClipboardList}
+          color="#F68D2E"
+          href="/agenda"
+        />
+        <StatTile
+          index={2}
+          label="Conclusão global"
+          value={globalPct}
+          suffix="%"
+          icon={CheckCircle2}
+          color="#6DB344"
           onClick={() => setPlansOpen(true)}
-          className="group text-left"
-        >
-          <Card className="shadow-soft border-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-pop">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Conclusão global
-              </CardTitle>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-green/20">
-                <CheckCircle2 className="h-4 w-4" />
-              </span>
-            </CardHeader>
-            <CardContent className="px-5 pb-4">
-              <div className="flex items-end justify-between">
-                <span className="text-3xl font-extrabold tracking-tight">
-                  {globalPct}%
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </CardContent>
-          </Card>
-        </button>
+        />
       </div>
 
-      <Card className="shadow-soft border-border/60">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <AlertTriangle className="h-4 w-4 text-brand-orange" />
-            Companhias abaixo de 50%
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {belowHalf.length === 0 ? (
+      <section className="space-y-3">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-bold tracking-tight">
+              Companhias
+            </h2>
             <p className="text-sm text-muted-foreground">
-              Nenhuma companhia abaixo de 50%. Ótimo trabalho!
+              Progresso de planejamento de todas as companhias
             </p>
-          ) : (
-            <ul className="divide-y divide-border">
-              {belowHalf.map(({ company, pct, consultants, assistants }) => (
-                <li key={company.id} className="py-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-display text-sm font-bold">
-                      {company.name}
-                    </p>
-                    <SoftBadge color={pct < 25 ? "#E10F54" : "#C2620E"}>
-                      {pct}%
-                    </SoftBadge>
-                  </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${pct}%`,
-                        backgroundColor: pct < 25 ? "#E10F54" : "#F68D2E",
-                      }}
-                    />
-                  </div>
+          </div>
+          <span className="shrink-0 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
+            {sortedRows.length}
+          </span>
+        </div>
 
-                  <div className="mt-3 flex flex-wrap gap-x-8 gap-y-3 text-xs">
-                    <div className="min-w-0">
-                      <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                        <UserRound className="h-3.5 w-3.5 text-brand-cyanStrong" />
-                        Consultores
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {consultants.length > 0 ? (
-                          consultants.map((name) => (
-                            <span
-                              key={name}
-                              className="inline-flex items-center gap-1 rounded-full bg-brand-cyan/20 px-2.5 py-1 font-semibold text-brand-ink"
-                            >
-                              <UserRound className="h-3 w-3 text-brand-cyanStrong" />
-                              {name}
-                            </span>
-                          ))
-                        ) : (
-                          <span className="italic text-muted-foreground/70">
-                            Sem consultores cadastrados
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {assistants.length > 0 && (
-                      <div>
-                        <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                          <UserRound className="h-3.5 w-3.5 text-brand-magenta" />
-                          Coord. assistentes
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {assistants.map((name) => (
-                            <span
-                              key={name}
-                              className="inline-flex items-center gap-1 rounded-full bg-brand-magenta/10 px-2.5 py-1 font-semibold text-brand-magenta"
-                            >
-                              <UserRound className="h-3 w-3" />
-                              {name}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+        {sortedRows.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Nenhuma companhia cadastrada.
+          </p>
+        ) : (
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {sortedRows.map(
+              ({ company, pct, consultants, assistants }, i) => (
+                <CompanyProgressRow
+                  key={company.id}
+                  index={i}
+                  name={company.name}
+                  consultants={consultants}
+                  assistants={assistants}
+                  pct={pct}
+                />
+              )
+            )}
+          </div>
+        )}
+      </section>
 
       {coordinators.length > 0 && (
         <Card className="shadow-soft border-border/60">

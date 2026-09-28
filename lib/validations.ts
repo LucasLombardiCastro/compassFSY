@@ -46,6 +46,7 @@ export const eventUpsertSchema = z.object({
     .array(z.enum(["CONSULTANTS", "ASSISTANT_COORDINATOR", "COORDINATOR", "DIRECTOR"]))
     .min(1, "Selecione ao menos um grupo"),
   isSeparated: z.coerce.boolean().default(false),
+  requiresPlanning: z.coerce.boolean().default(true),
 });
 
 export const leaderCreateSchema = z.object({

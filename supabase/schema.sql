@@ -78,6 +78,9 @@ create table if not exists public.events (
   color_code text not null default '#7DE3F4',
   target_roles text[] not null,
   is_separated boolean not null default false,
+  -- Eventos sem planejamento (ex.: jantar, preparar para dormir)
+  -- aparecem apenas na agenda e não entram nas métricas de progresso.
+  requires_planning boolean not null default true,
   created_at timestamptz not null default now()
 );
 

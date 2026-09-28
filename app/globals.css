@@ -45,6 +45,7 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
     font-feature-settings: "cv11", "ss01", "cv02";
     background-image:
       radial-gradient(
@@ -71,6 +72,22 @@
   ::selection {
     background: hsl(var(--brand-cyan) / 0.5);
     color: hsl(var(--ink));
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  span,
+  label,
+  a {
+    overflow-wrap: break-word;
+  }
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
   }
   body::after {
     content: "";
@@ -175,4 +192,43 @@
 }
 .animate-drift-slow {
   animation: drift 18s ease-in-out infinite;
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-grow-x {
+  transform-origin: left;
+  animation: grow-x 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-sheen {
+  animation: sheen 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

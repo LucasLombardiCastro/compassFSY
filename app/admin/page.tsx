@@ -28,6 +28,7 @@ export interface AdminEvent {
   color_code: string;
   target_roles: string[];
   is_separated: boolean;
+  requires_planning: boolean;
 }
 
 export interface AdminCoordinator {
@@ -80,6 +81,7 @@ export default async function AdminPage() {
       color_code: e.color_code,
       target_roles: e.target_roles,
       is_separated: e.is_separated,
+      requires_planning: e.requires_planning,
     };
   });
 

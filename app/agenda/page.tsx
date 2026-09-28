@@ -19,6 +19,7 @@ export interface AgendaEventData {
   location: string;
   color_code: string;
   is_separated: boolean;
+  requires_planning: boolean;
   target_roles: string[];
   plans: {
     consultantIndex: number;
@@ -66,19 +67,22 @@ export default async function AgendaPage() {
       location: e.location,
       color_code: e.color_code,
       is_separated: e.is_separated,
+      requires_planning: e.requires_planning,
       target_roles: e.target_roles,
-      plans: (e.is_separated ? consultants.map((_, i) => i + 1) : [0]).map(
-        (idx) => {
-          const plan = plans.find(
-            (p) => p.event_id === e.id && p.consultant_index === idx
-          );
-          return {
-            consultantIndex: idx,
-            planningText: plan?.planning_text ?? "",
-            isCompleted: plan?.is_completed ?? false,
-          };
-        }
-      ),
+      plans: e.requires_planning
+        ? (e.is_separated ? consultants.map((_, i) => i + 1) : [0]).map(
+            (idx) => {
+              const plan = plans.find(
+                (p) => p.event_id === e.id && p.consultant_index === idx
+              );
+              return {
+                consultantIndex: idx,
+                planningText: plan?.planning_text ?? "",
+                isCompleted: plan?.is_completed ?? false,
+              };
+            }
+          )
+        : [],
     }));
 
     return (
@@ -129,14 +133,17 @@ export default async function AgendaPage() {
       location: e.location,
       color_code: e.color_code,
       is_separated: e.is_separated,
+      requires_planning: e.requires_planning,
       target_roles: e.target_roles,
-      plans: [
-        {
-          consultantIndex: 0,
-          planningText: plan?.planning_text ?? "",
-          isCompleted: plan?.is_completed ?? false,
-        },
-      ],
+      plans: e.requires_planning
+        ? [
+            {
+              consultantIndex: 0,
+              planningText: plan?.planning_text ?? "",
+              isCompleted: plan?.is_completed ?? false,
+            },
+          ]
+        : [],
     };
   });
 

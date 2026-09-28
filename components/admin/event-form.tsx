@@ -23,8 +23,16 @@ export function EventForm({ event, onClose }: EventFormProps) {
     {} as EventActionState
   );
   const [color, setColor] = useState(event?.color_code ?? "#7DE3F4");
-  const [activityType, setActivityType] = useState<"JOINT" | "SEPARATED">(
-    event?.is_separated ? "SEPARATED" : "JOINT"
+  const [activityType, setActivityType] = useState<
+    "JOINT" | "SEPARATED" | "NONE"
+  >(
+    event
+      ? event.requires_planning
+        ? event.is_separated
+          ? "SEPARATED"
+          : "JOINT"
+        : "NONE"
+      : "JOINT"
   );
   const prev = useRef(state);
 
@@ -141,7 +149,7 @@ export function EventForm({ event, onClose }: EventFormProps) {
 
       <div className="space-y-3">
         <Label>Tipo de atividade</Label>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-3">
           {ACTIVITY_TYPES.map((t) => (
             <button
               key={t.value}

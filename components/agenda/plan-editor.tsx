@@ -12,7 +12,7 @@ import { savePlan, toggleCompleted, type SavePlanState } from "@/app/actions/pla
 import { cn } from "@/lib/utils";
 import { MiniTempleSpinner } from "@/components/brand-logos";
 
-const MAX_TEXTAREA_HEIGHT = 118;
+const MAX_TEXTAREA_HEIGHT = 160;
 
 interface PlanEditorProps {
   eventId: string;
@@ -21,6 +21,7 @@ interface PlanEditorProps {
   placeholder?: string;
   initialText: string;
   initialCompleted: boolean;
+  showHeader?: boolean;
 }
 
 export function PlanEditor({
@@ -30,6 +31,7 @@ export function PlanEditor({
   placeholder,
   initialText,
   initialCompleted,
+  showHeader = true,
 }: PlanEditorProps) {
   const [value, setValue] = useState(initialText);
   const [baseline, setBaseline] = useState(initialText);
@@ -76,12 +78,14 @@ export function PlanEditor({
       <input type="hidden" name="consultantIndex" value={consultantIndex} />
       <input type="hidden" name="isCompleted" value={checked ? "1" : "0"} />
 
-      <div className="flex items-center gap-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta" />
-        <span className="text-xs font-semibold text-muted-foreground">
-          Planejamento{consultantName ? ` de ${consultantName}` : ""}
-        </span>
-      </div>
+      {showHeader && (
+        <div className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta" />
+          <span className="text-xs font-semibold text-muted-foreground">
+            Planejamento{consultantName ? ` de ${consultantName}` : ""}
+          </span>
+        </div>
+      )}
 
       <Textarea
         ref={textareaRef}
@@ -93,14 +97,14 @@ export function PlanEditor({
           "Descreva o que os consultores irão fazer nessa atividade"
         }
         className={cn(
-          "min-h-[52px] max-h-[118px] w-full resize-none overflow-y-auto rounded-2xl border-0 bg-muted/40 px-4 py-3.5 text-[15px] leading-relaxed",
+          "min-h-[64px] max-h-[160px] w-full resize-none overflow-y-auto rounded-2xl border border-border/70 bg-background px-4 py-3.5 text-[15px] leading-relaxed",
           "placeholder:text-muted-foreground/60",
-          "focus-visible:bg-background focus-visible:ring-1 focus-visible:ring-ring",
-          "transition-colors"
+          "focus-visible:border-brand-cyanStrong/50 focus-visible:ring-2 focus-visible:ring-brand-cyan/25 focus-visible:ring-offset-0",
+          "transition-all duration-200"
         )}
       />
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Checkbox
             id={`completed-${eventId}-${consultantIndex}`}
@@ -116,7 +120,7 @@ export function PlanEditor({
           </Label>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2">
           {dirty && !pending && (
             <span className="hidden text-xs text-muted-foreground sm:inline">
               Alterações não salvas

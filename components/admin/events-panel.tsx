@@ -14,6 +14,7 @@ import { formatDateLong, formatDateShort, formatTime, toDateKey } from "@/lib/ut
 import {
   activityTypeColor,
   activityTypeLabel,
+  eventActivityType,
   ROLE_COLORS,
   ROLE_LABELS,
 } from "@/lib/constants";
@@ -142,8 +143,8 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
                               {ROLE_LABELS[r] ?? r}
                             </SoftBadge>
                           ))}
-                          <SoftBadge color={activityTypeColor(event.is_separated)}>
-                            {activityTypeLabel(event.is_separated)}
+                          <SoftBadge color={activityTypeColor(eventActivityType(event))}>
+                            {activityTypeLabel(eventActivityType(event))}
                           </SoftBadge>
                         </div>
                       </div>

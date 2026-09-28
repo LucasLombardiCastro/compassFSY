@@ -35,6 +35,7 @@ export async function upsertEvent(
     colorCode: formData.get("colorCode") || "#7DE3F4",
     targetRoles,
     isSeparated: formData.get("activityType") === "SEPARATED",
+    requiresPlanning: formData.get("activityType") !== "NONE",
   });
 
   if (!parsed.success) {
@@ -52,6 +53,7 @@ export async function upsertEvent(
     color_code: data.colorCode,
     target_roles: data.targetRoles,
     is_separated: data.isSeparated,
+    requires_planning: data.requiresPlanning,
   };
 
   if (id) {

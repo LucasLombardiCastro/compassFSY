@@ -31,15 +31,14 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
   if (!company) return <p>Companhia não encontrada.</p>;
 
   const consultants = consultantsRes.data ?? [];
-  const companyEvents = (eventsRes.data ?? []).filter((e) =>
-    e.target_roles.includes("CONSULTANTS")
+  const companyEvents = (eventsRes.data ?? []).filter(
+    (e) => e.target_roles.includes("CONSULTANTS") && e.requires_planning
   );
   const plans = plansRes.data as ActivityPlan[];
 
   const completedEventIds = new Set(
     plans.filter((p) => p.is_completed).map((p) => p.event_id)
   );
-  const pending = companyEvents.filter((e) => !completedEventIds.has(e.id));
   const coordinators = coordinatorsRes.data ?? [];
 
   const coordNames = coordinators
@@ -49,13 +48,6 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
         c.id === company.assistant_coordinator_female_id
     )
     .map((c) => c.full_name);
-
-  const progress =
-    companyEvents.length === 0
-      ? 100
-      : Math.round(
-          ((companyEvents.length - pending.length) / companyEvents.length) * 100
-        );
 
   const dayKeys = Array.from(
     new Set(companyEvents.map((e) => toDateKey(e.start_time)))
@@ -170,26 +162,6 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
         </section>
       </div>
 
-      <section className="max-w-md">
-        <div className="flex items-center justify-between text-sm">
-          <span className="font-medium text-muted-foreground">
-            Progresso do planejamento
-          </span>
-          <span className="font-display font-bold text-foreground">{progress}%</span>
-        </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
-          <div
-            className="brand-gradient h-full rounded-full transition-all"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {pending.length === 0
-            ? "Todas as atividades foram planejadas. Muito bem!"
-            : `${pending.length} atividade(s) ainda aguardando planejamento.`}
-        </p>
-      </section>
-
       {perDay.length > 0 && (
         <section className="max-w-xl">
           <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
@@ -205,7 +177,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
                   </span>
                   <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
                     <div
-                      className="h-full rounded-full transition-all"
+                      className="animate-grow-x h-full rounded-full"
                       style={{ width: `${day.pct}%`, backgroundColor: color }}
                     />
                   </div>

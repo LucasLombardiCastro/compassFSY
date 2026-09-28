@@ -1,9 +1,16 @@
 "use client";
 
-import { MapPin, NotebookPen, Users } from "lucide-react";
+import { motion } from "framer-motion";
+import { CalendarCheck2, MapPin, NotebookPen, Users } from "lucide-react";
 import type { AgendaEventData } from "@/app/agenda/page";
 import { cn, formatTime } from "@/lib/utils";
-import { activityTypeColor, activityTypeLabel, roleLabel, ROLE_COLORS } from "@/lib/constants";
+import {
+  activityTypeColor,
+  activityTypeLabel,
+  eventActivityType,
+  roleLabel,
+  ROLE_COLORS,
+} from "@/lib/constants";
 import { SoftBadge } from "@/components/ui/soft-badge";
 import { PlanEditor } from "@/components/agenda/plan-editor";
 import { WarningNotebook } from "@/components/warning-notebook";
@@ -13,23 +20,78 @@ interface EventPlanEditorProps {
   consultants: string[];
 }
 
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export function NoPlanningNotice({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-4 py-3",
+        className
+      )}
+    >
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-cyan/20 text-brand-cyanStrong">
+        <CalendarCheck2 className="h-4 w-4" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-foreground">
+          Não requer planejamento
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Esta atividade apenas consta na agenda.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
+  if (event.requires_planning === false) {
+    return <NoPlanningNotice />;
+  }
+
   if (event.is_separated && consultants.length > 0) {
     return (
-      <div className="space-y-1 divide-y divide-border/50">
+      <div className="space-y-3">
         {consultants.map((name, i) => {
           const idx = i + 1;
           const plan = event.plans.find((p) => p.consultantIndex === idx);
           return (
-            <PlanEditor
+            <motion.div
               key={`${event.id}-${idx}`}
-              eventId={event.id}
-              consultantIndex={idx}
-              consultantName={name}
-              placeholder={`Descreva o que o(a) ${name} vai fazer nessa atividade`}
-              initialText={plan?.planningText ?? ""}
-              initialCompleted={plan?.isCompleted ?? false}
-            />
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: i * 0.05 }}
+              className="overflow-hidden rounded-2xl border border-border/60 bg-muted/20 p-3.5 sm:p-4"
+            >
+              <div className="mb-3 flex items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full brand-gradient text-xs font-bold text-brand-ink">
+                  {initials(name)}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-foreground">
+                    {name}
+                  </p>
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    Consultor(a)
+                  </p>
+                </div>
+              </div>
+              <PlanEditor
+                eventId={event.id}
+                consultantIndex={idx}
+                consultantName={name}
+                placeholder={`O que ${name} vai fazer nessa atividade?`}
+                initialText={plan?.planningText ?? ""}
+                initialCompleted={plan?.isCompleted ?? false}
+                showHeader={false}
+              />
+            </motion.div>
           );
         })}
       </div>
@@ -53,6 +115,7 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
 }
 
 function isEventPlanned(event: AgendaEventData) {
+  if (event.requires_planning === false) return true;
   return event.plans.length > 0 && event.plans.every((p) => p.isCompleted);
 }
 
@@ -64,6 +127,8 @@ export function EventSummary({
   className?: string;
 }) {
   const planned = isEventPlanned(event);
+  const type = eventActivityType(event);
+  const noPlanning = type === "NONE";
 
   return (
     <div className={cn("flex items-start justify-between gap-3", className)}>
@@ -75,17 +140,16 @@ export function EventSummary({
           {formatTime(event.start_time)} – {formatTime(event.end_time)}
         </p>
         <p className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5" />
+          <MapPin className="h-3.5 w-3.5 shrink-0" />
           {event.location}
         </p>
 
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-          <SoftBadge color={activityTypeColor(event.is_separated)}>
-            {activityTypeLabel(event.is_separated)}
+          <SoftBadge color={activityTypeColor(type)}>
+            {noPlanning && <CalendarCheck2 className="h-3 w-3" />}
+            {activityTypeLabel(type)}
           </SoftBadge>
-          <SoftBadge
-            color={ROLE_COLORS[event.target_roles[0]] ?? "#01B6D1"}
-          >
+          <SoftBadge color={ROLE_COLORS[event.target_roles[0]] ?? "#01B6D1"}>
             <Users className="h-3 w-3" />
             {event.target_roles.map(roleLabel).join(", ")}
           </SoftBadge>
@@ -93,7 +157,9 @@ export function EventSummary({
       </div>
 
       <div className="flex shrink-0 items-center">
-        {planned ? (
+        {noPlanning ? (
+          <CalendarCheck2 className="h-5 w-5 text-brand-cyanStrong" />
+        ) : planned ? (
           <NotebookPen className="h-5 w-5 text-brand-green" />
         ) : (
           <WarningNotebook className="h-5 w-5" />

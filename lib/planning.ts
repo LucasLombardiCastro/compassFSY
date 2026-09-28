@@ -32,8 +32,8 @@ export function buildCompanyPlanGroups(
   plans: ActivityPlan[],
   consultantsByCompany: (companyId: string) => string[]
 ): PlanGroup[] {
-  const companyEvents = events.filter((e) =>
-    e.target_roles.includes("CONSULTANTS")
+  const companyEvents = events.filter(
+    (e) => e.target_roles.includes("CONSULTANTS") && e.requires_planning
   );
 
   return companies.map((company) => {
@@ -82,8 +82,8 @@ export function buildAssistantCoordinatorGroups(
   events: FsyEvent[],
   plans: ActivityPlan[]
 ): PlanGroup[] {
-  const assistantEvents = events.filter((e) =>
-    e.target_roles.includes("ASSISTANT_COORDINATOR")
+  const assistantEvents = events.filter(
+    (e) => e.target_roles.includes("ASSISTANT_COORDINATOR") && e.requires_planning
   );
 
   return assistants.map((a) => {

@@ -39,6 +39,7 @@ export interface FsyEvent {
   color_code: string;
   target_roles: TargetRole[];
   is_separated: boolean;
+  requires_planning: boolean;
   created_at: string;
 }
 

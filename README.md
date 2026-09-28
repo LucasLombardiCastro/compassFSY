@@ -11,6 +11,9 @@ sees every company's progress in real time.
 
 - Day-by-day agenda with card and compact-list views.
 - Plan editor per activity: *joint* (one plan per company) or *separated* (one per consultant).
+- Activities that **don't require planning** (e.g. "Jantar", "Preparar para dormir"):
+  they show up on the agenda only, with no text box, and are ignored by every
+  progress metric.
 - Explicit save flow (unsaved / saving / success) backed by an atomic UPSERT.
 - Company overview modal for leadership to audit progress.
 - Admin panel: CRUD for companies, consultants, events, and leadership users.
@@ -111,7 +114,8 @@ SESSION_SECRET=a-long-random-string
 
 > Already applied an older schema? Run
 > `supabase/migrations/0002_roles_and_activity_type.sql` to migrate roles and
-> `target_roles`.
+> `target_roles`, then `supabase/migrations/0003_event_requires_planning.sql` to
+> add the `requires_planning` column (existing events default to `true`).
 
 ### Leadership accounts
 

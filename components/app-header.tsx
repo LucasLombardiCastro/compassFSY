@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   CalendarDays,
   LayoutDashboard,
@@ -59,11 +60,18 @@ export function AppHeader({
                   className={cn(
                     "relative px-3.5 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "text-brand-cyanStrong after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-cyanStrong"
+                      ? "text-brand-cyanStrong"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-underline-desktop"
+                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-cyanStrong"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -92,12 +100,19 @@ export function AppHeader({
               className={cn(
                 "relative flex items-center gap-1.5 px-3.5 py-2 text-sm whitespace-nowrap",
                 active
-                  ? "font-semibold text-brand-cyanStrong after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-cyanStrong"
+                  ? "font-semibold text-brand-cyanStrong"
                   : "text-muted-foreground"
               )}
             >
               <Icon className="h-4 w-4" />
               {label}
+              {active && (
+                <motion.span
+                  layoutId="nav-underline-mobile"
+                  className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-brand-cyanStrong"
+                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                />
+              )}
             </Link>
           );
         })}

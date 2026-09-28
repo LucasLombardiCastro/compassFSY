@@ -31,9 +31,12 @@ export const TARGET_ROLES = [
   { value: "DIRECTOR", label: "Casal Diretor" },
 ] as const;
 
+export type ActivityTypeValue = "JOINT" | "SEPARATED" | "NONE";
+
 export const ACTIVITY_TYPES = [
   { value: "JOINT", label: "Companhia Junta", description: "Um único planejamento para toda a companhia" },
   { value: "SEPARATED", label: "Companhia Separada", description: "Planejamento individual por consultor" },
+  { value: "NONE", label: "Sem planejamento", description: "Só aparece na agenda (ex.: jantar, dormir)" },
 ] as const;
 
 export const ROLE_LABELS: Record<string, string> = {
@@ -48,8 +51,24 @@ export function eventColorLabel(hex: string) {
   return EVENT_COLORS.find((c) => c.value.toLowerCase() === hex.toLowerCase())?.label ?? hex;
 }
 
-export function activityTypeLabel(isSeparated: boolean) {
-  return isSeparated ? "Companhia Separada" : "Companhia Junta";
+export function eventActivityType(event: {
+  is_separated: boolean;
+  requires_planning: boolean;
+}): ActivityTypeValue {
+  if (event.requires_planning === false) return "NONE";
+  return event.is_separated ? "SEPARATED" : "JOINT";
+}
+
+export function activityTypeLabel(type: ActivityTypeValue) {
+  return ACTIVITY_TYPES.find((t) => t.value === type)?.label ?? type;
+}
+
+export function activityTypeColor(type: ActivityTypeValue) {
+  return type === "SEPARATED"
+    ? "#4C8A2B"
+    : type === "NONE"
+      ? "#64748B"
+      : "#01B6D1";
 }
 
 export function roleLabel(role: string) {
@@ -64,6 +83,4 @@ export const ROLE_COLORS: Record<string, string> = {
   COMPANY: "#01B6D1",
 };
 
-export function activityTypeColor(isSeparated: boolean) {
-  return isSeparated ? "#4C8A2B" : "#01B6D1";
-}
+

@@ -67,7 +67,7 @@ export function AdminPanel({
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="h-auto w-full justify-start gap-1 p-1 bg-muted">
+        <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1 bg-muted">
           <TabsTrigger value="companies" className="min-h-[44px] gap-2 rounded-full">
             <Building2 className="h-4 w-4" />
             Companhias

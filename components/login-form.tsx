@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { motion } from "framer-motion";
 import { Building2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,32 +56,37 @@ export function LoginForm({ companies }: LoginFormProps) {
       </CardHeader>
       <CardContent className="space-y-5">
           <div className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
-            <button
-              type="button"
-              onClick={() => setMode("company")}
-              className={cn(
-                "flex items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold transition-all min-h-[44px]",
-                mode === "company"
-                  ? "bg-card shadow-soft text-foreground"
-                  : "text-muted-foreground"
-              )}
-            >
-              <Building2 className="h-4 w-4" />
-              Consultores
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("leadership")}
-              className={cn(
-                "flex items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold transition-all min-h-[44px]",
-                mode === "leadership"
-                  ? "bg-card shadow-soft text-foreground"
-                  : "text-muted-foreground"
-              )}
-            >
-              <ShieldCheck className="h-4 w-4" />
-              Coordenadores
-            </button>
+            {(
+              [
+                { value: "company", label: "Consultores", icon: Building2 },
+                { value: "leadership", label: "Coordenadores", icon: ShieldCheck },
+              ] as const
+            ).map(({ value, label, icon: Icon }) => {
+              const active = mode === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setMode(value)}
+                  className={cn(
+                    "relative flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors",
+                    active ? "text-foreground" : "text-muted-foreground"
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="login-mode-pill"
+                      className="absolute inset-0 rounded-full bg-card shadow-soft"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2">
+                    <Icon className="h-4 w-4" />
+                    {label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {state.error && (

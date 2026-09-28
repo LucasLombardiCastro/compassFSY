@@ -309,8 +309,10 @@ function ActivityItem({ event }: { event: PlanEvent }) {
 
       {open && (
         <div className="border-t border-border/50 p-3">
-          <SoftBadge color={activityTypeColor(event.is_separated)}>
-            {activityTypeLabel(event.is_separated)}
+          <SoftBadge
+            color={activityTypeColor(event.is_separated ? "SEPARATED" : "JOINT")}
+          >
+            {activityTypeLabel(event.is_separated ? "SEPARATED" : "JOINT")}
           </SoftBadge>
 
           <div className="mt-2.5 space-y-1.5">

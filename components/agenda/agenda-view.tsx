@@ -15,7 +15,10 @@ import {
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { EventPlanEditor, EventSummary } from "@/components/agenda/event-plan-editor";
+import {
+  EventPlanEditor,
+  EventSummary,
+} from "@/components/agenda/event-plan-editor";
 import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
 
 interface AgendaViewProps {
@@ -123,7 +126,7 @@ export function AgendaView({
           </TabsList>
 
           {dateKeys.map((k) => (
-            <TabsContent key={k} value={k}>
+            <TabsContent key={k} value={k} className="animate-fade-up">
               {viewMode === "cards" ? (
                 <div className="grid gap-4 md:grid-cols-2">
                   {(eventsByDay.get(k) ?? []).map((event, i) => (
@@ -142,22 +145,31 @@ export function AgendaView({
                 </div>
               ) : (
                 <Accordion type="single" collapsible className="w-full">
-                  {(eventsByDay.get(k) ?? []).map((event) => (
-                    <AccordionItem key={event.id} value={event.id}>
-                      <AccordionTrigger className="py-4 hover:no-underline">
-                        <EventSummary event={event} className="flex-1 text-left" />
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        {canEdit ? (
-                          <EventPlanEditor event={event} consultants={consultants} />
-                        ) : (
-                          <p className="text-sm text-muted-foreground">
-                            Somente visualização.
-                          </p>
-                        )}
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
+                  {(eventsByDay.get(k) ?? []).map((event) =>
+                    event.requires_planning ? (
+                      <AccordionItem key={event.id} value={event.id}>
+                        <AccordionTrigger className="py-4 hover:no-underline">
+                          <EventSummary event={event} className="flex-1 text-left" />
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          {canEdit ? (
+                            <EventPlanEditor event={event} consultants={consultants} />
+                          ) : (
+                            <p className="text-sm text-muted-foreground">
+                              Somente visualização.
+                            </p>
+                          )}
+                        </AccordionContent>
+                      </AccordionItem>
+                    ) : (
+                      <div
+                        key={event.id}
+                        className="my-1 rounded-2xl border border-border/60 bg-card px-4 py-3 shadow-soft"
+                      >
+                        <EventSummary event={event} />
+                      </div>
+                    )
+                  )}
                 </Accordion>
               )}
             </TabsContent>
@@ -214,11 +226,20 @@ function EventCard({
   open: boolean;
   onToggle: () => void;
 }) {
+  const needsPlanning = event.requires_planning !== false;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: index * 0.05 }}
+      transition={{
+        type: "spring",
+        stiffness: 260,
+        damping: 26,
+        delay: index * 0.04,
+      }}
+      whileHover={{ y: -2 }}
+      className="min-w-0"
     >
       <Card
         className={cn(
@@ -231,34 +252,41 @@ function EventCard({
           style={{ backgroundColor: event.color_code }}
         />
         <CardContent className="p-4 pl-5">
-          <button type="button" onClick={onToggle} className="w-full text-left">
+          {needsPlanning ? (
+            <button type="button" onClick={onToggle} className="w-full text-left">
+              <EventSummary event={event} />
+            </button>
+          ) : (
             <EventSummary event={event} />
-          </button>
+          )}
 
-          <AnimatePresence initial={false}>
-            {open && (
-              <motion.div
-                key="content"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="overflow-hidden"
-              >
-                <div className="pt-4">
-                  {canEdit ? (
-                    <EventPlanEditor event={event} consultants={consultants} />
-                  ) : (
-                    <p className="text-sm text-muted-foreground">
-                      Somente visualização.
-                    </p>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {needsPlanning && (
+            <AnimatePresence initial={false}>
+              {open && (
+                <motion.div
+                  key="content"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-4">
+                    {canEdit ? (
+                      <EventPlanEditor event={event} consultants={consultants} />
+                    ) : (
+                      <p className="text-sm text-muted-foreground">
+                        Somente visualização.
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          )}
 
-          {canEdit &&
+          {needsPlanning &&
+            canEdit &&
             (open ? (
               <div className="mt-2 flex justify-center">
                 <Button
