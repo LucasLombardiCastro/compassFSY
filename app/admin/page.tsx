@@ -1,10 +1,16 @@
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth";
+import { getSessionUser, requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppShell } from "@/components/app-shell";
 import { AdminPanel } from "@/components/admin/admin-panel";
 import { toDatetimeLocal } from "@/lib/utils";
 import type { Company, FsyEvent, Profile } from "@/lib/types";
+import {
+  guestCompanies,
+  guestConsultants,
+  guestEvents,
+  guestProfiles,
+} from "@/lib/guest-data";
 
 export const dynamic = "force-dynamic";
 
@@ -38,23 +44,37 @@ export interface AdminCoordinator {
 }
 
 export default async function AdminPage() {
+  const user = await getSessionUser();
+  const isGuest = user?.type === "GUEST";
   const adminUser = await requireAdmin();
-  if (!adminUser) redirect("/dashboard");
+  if (!adminUser && !isGuest) redirect("/dashboard");
 
-  const admin = createAdminClient();
+  let companies: Company[];
+  let consultants: { company_id: string; consultant_name: string }[];
+  let events: FsyEvent[];
+  let profiles: Profile[];
 
-  const [companiesRes, consultantsRes, eventsRes, profilesRes] =
-    await Promise.all([
-      admin.from("companies").select("*").order("name"),
-      admin.from("company_consultants").select("*").order("created_at"),
-      admin.from("events").select("*").order("start_time"),
-      admin.from("profiles").select("*").order("full_name"),
-    ]);
+  if (isGuest) {
+    companies = guestCompanies();
+    consultants = guestConsultants();
+    events = guestEvents();
+    profiles = guestProfiles();
+  } else {
+    const admin = createAdminClient();
 
-  const companies = (companiesRes.data ?? []) as Company[];
-  const consultants = consultantsRes.data ?? [];
-  const events = (eventsRes.data ?? []) as FsyEvent[];
-  const profiles = (profilesRes.data ?? []) as Profile[];
+    const [companiesRes, consultantsRes, eventsRes, profilesRes] =
+      await Promise.all([
+        admin.from("companies").select("*").order("name"),
+        admin.from("company_consultants").select("*").order("created_at"),
+        admin.from("events").select("*").order("start_time"),
+        admin.from("profiles").select("*").order("full_name"),
+      ]);
+
+    companies = (companiesRes.data ?? []) as Company[];
+    consultants = consultantsRes.data ?? [];
+    events = (eventsRes.data ?? []) as FsyEvent[];
+    profiles = (profilesRes.data ?? []) as Profile[];
+  }
 
   const adminCompanies: AdminCompany[] = companies.map((c) => ({
     id: c.id,

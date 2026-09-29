@@ -1,5 +1,12 @@
 export const APP_NAME = "Compass FSY | Campinas";
 
+export const GUEST_DISPLAY_NAME = "Visitante";
+
+// Returned by every write action while in guest mode. The mutation is skipped
+// entirely, so the demonstration never touches the database.
+export const GUEST_MODE_MESSAGE =
+  "Modo visitante: simulação de demonstração — nada foi salvo no banco de dados.";
+
 // FSY 2027 — Campinas. Usado como fallback do countdown quando não há eventos.
 export const FSY_START_ISO = "2027-02-05T08:00:00-03:00";
 

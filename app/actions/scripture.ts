@@ -1,9 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireCompany } from "@/lib/auth";
+import { getSessionUser, requireCompany } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { saveScriptureSchema } from "@/lib/validations";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface SaveScriptureState {
   error?: string;
@@ -14,6 +15,9 @@ export async function saveScripture(
   _prev: SaveScriptureState,
   formData: FormData
 ): Promise<SaveScriptureState> {
+  const user = await getSessionUser();
+  if (user?.type === "GUEST") return { success: GUEST_MODE_MESSAGE };
+
   const company = await requireCompany();
   if (!company) return { error: "Acesso restrito às companhias." };
 

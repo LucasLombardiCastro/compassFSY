@@ -1,10 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/auth";
+import { isGuestUser, requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { eventUpsertSchema } from "@/lib/validations";
 import { localToIso } from "@/lib/utils";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface EventActionState {
   error?: string;
@@ -15,6 +16,8 @@ export async function upsertEvent(
   _prev: EventActionState,
   formData: FormData
 ): Promise<EventActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 
@@ -71,6 +74,8 @@ export async function upsertEvent(
 }
 
 export async function deleteEvent(id: string): Promise<EventActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 

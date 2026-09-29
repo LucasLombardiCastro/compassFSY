@@ -3,8 +3,8 @@
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
-import { COMPANY_COOKIE } from "@/lib/types";
-import { signCompanySession } from "@/lib/session";
+import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
+import { signCompanySession, signGuestSession } from "@/lib/session";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { companyLoginSchema, leadershipLoginSchema } from "@/lib/validations";
@@ -50,6 +50,7 @@ export async function loginCompany(
   });
 
   const cookieStore = await cookies();
+  cookieStore.delete(GUEST_COOKIE);
   cookieStore.set(COMPANY_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -84,12 +85,38 @@ export async function loginLeadership(
     return { error: "Credenciais inválidas" };
   }
 
+  const cookieStore = await cookies();
+  cookieStore.delete(GUEST_COOKIE);
+
   redirect("/dashboard");
+}
+
+// Opens the read-only demonstration. No credentials are required and no
+// database access is granted: pages render mock data and every write action
+// short-circuits while a guest session is active.
+export async function loginAsGuest(): Promise<void> {
+  const cookieStore = await cookies();
+
+  cookieStore.delete(COMPANY_COOKIE);
+  const token = await signGuestSession();
+  cookieStore.set(GUEST_COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 60 * 60 * 24 * 7,
+    path: "/",
+  });
+
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.signOut();
+
+  redirect("/dashboard?welcome=1");
 }
 
 export async function logout(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.delete(COMPANY_COOKIE);
+  cookieStore.delete(GUEST_COOKIE);
 
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();

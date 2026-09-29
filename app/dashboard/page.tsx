@@ -3,12 +3,26 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { AppShell } from "@/components/app-shell";
 import { CompanyDashboard } from "@/components/dashboard/company-dashboard";
 import { LeadershipDashboard } from "@/components/dashboard/leadership-dashboard";
-import type { ActivityPlan, Company, FsyEvent, Profile } from "@/lib/types";
+import type {
+  ActivityPlan,
+  Company,
+  FsyEvent,
+  Profile,
+  ProfileRole,
+} from "@/lib/types";
 import {
   buildAssistantCoordinatorGroups,
   buildCompanyPlanGroups,
 } from "@/lib/planning";
 import { getFsyStartIso } from "@/lib/utils";
+import { GUEST_DISPLAY_NAME } from "@/lib/constants";
+import {
+  guestCompanies,
+  guestConsultants,
+  guestEvents,
+  guestPlans,
+  guestProfiles,
+} from "@/lib/guest-data";
 
 export const dynamic = "force-dynamic";
 
@@ -27,32 +41,50 @@ export default async function DashboardPage() {
     );
   }
 
-  const admin = createAdminClient();
+  const isGuest = user.type === "GUEST";
+  const effectiveRole: ProfileRole = isGuest ? "COORDINATOR" : user.role;
+  const effectiveName = isGuest ? GUEST_DISPLAY_NAME : user.fullName;
+  const profileId = isGuest ? null : user.profileId;
 
-  const [companiesRes, eventsRes, plansRes, coordinatorsRes, consultantsRes] =
-    await Promise.all([
-      admin.from("companies").select("*").order("name"),
-      admin.from("events").select("*").order("start_time"),
-      admin.from("activity_plans").select("*"),
-      admin.from("profiles").select("*").order("full_name"),
-      admin.from("company_consultants").select("*").order("created_at"),
-    ]);
+  let allCompanies: Company[];
+  let events: FsyEvent[];
+  let plans: ActivityPlan[];
+  let profiles: Profile[];
+  let consultants: { company_id: string; consultant_name: string }[];
 
-  const isAssistant = user.role === "ASSISTANT_COORDINATOR";
+  if (isGuest) {
+    allCompanies = guestCompanies();
+    events = guestEvents();
+    plans = guestPlans();
+    profiles = guestProfiles();
+    consultants = guestConsultants();
+  } else {
+    const admin = createAdminClient();
+    const [companiesRes, eventsRes, plansRes, coordinatorsRes, consultantsRes] =
+      await Promise.all([
+        admin.from("companies").select("*").order("name"),
+        admin.from("events").select("*").order("start_time"),
+        admin.from("activity_plans").select("*"),
+        admin.from("profiles").select("*").order("full_name"),
+        admin.from("company_consultants").select("*").order("created_at"),
+      ]);
 
-  const allCompanies = (companiesRes.data ?? []) as Company[];
+    allCompanies = (companiesRes.data ?? []) as Company[];
+    events = (eventsRes.data ?? []) as FsyEvent[];
+    plans = (plansRes.data ?? []) as ActivityPlan[];
+    profiles = (coordinatorsRes.data ?? []) as Profile[];
+    consultants = consultantsRes.data ?? [];
+  }
+
+  const isAssistant = effectiveRole === "ASSISTANT_COORDINATOR";
+
   const visibleCompanies = isAssistant
     ? allCompanies.filter(
         (c) =>
-          c.assistant_coordinator_male_id === user.profileId ||
-          c.assistant_coordinator_female_id === user.profileId
+          c.assistant_coordinator_male_id === profileId ||
+          c.assistant_coordinator_female_id === profileId
       )
     : allCompanies;
-
-  const events = (eventsRes.data ?? []) as FsyEvent[];
-  const plans = (plansRes.data ?? []) as ActivityPlan[];
-  const profiles = (coordinatorsRes.data ?? []) as Profile[];
-  const consultants = consultantsRes.data ?? [];
 
   const consultantsByCompany = (companyId: string) =>
     consultants
@@ -87,8 +119,8 @@ export default async function DashboardPage() {
   return (
     <AppShell>
       <LeadershipDashboard
-        role={user.role}
-        displayName={user.fullName}
+        role={effectiveRole}
+        displayName={effectiveName}
         fsyStartIso={getFsyStartIso(events)}
         companies={visibleCompanies}
         events={events}
@@ -96,7 +128,7 @@ export default async function DashboardPage() {
         coordinators={coordinators}
         companyGroups={companyGroups}
         assistants={assistantGroups}
-        isAdmin={isAdminRole(user.role)}
+        isAdmin={isGuest || isAdminRole(effectiveRole)}
       />
     </AppShell>
   );

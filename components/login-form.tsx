@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { motion } from "framer-motion";
-import { Building2, ShieldCheck } from "lucide-react";
+import { Building2, Eye, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  loginAsGuest,
   loginCompany,
   loginLeadership,
   type ActionState,
@@ -168,6 +169,29 @@ export function LoginForm({ companies }: LoginFormProps) {
               </Button>
             </form>
           )}
+
+          <div className="relative py-1 text-center">
+            <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-border" />
+            <span className="relative bg-card px-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              ou
+            </span>
+          </div>
+
+          <form action={loginAsGuest}>
+            <Button
+              type="submit"
+              variant="outline"
+              size="touch"
+              className="group w-full border-brand-cyanStrong/40 bg-brand-cyan/10 text-brand-ink hover:bg-brand-cyan/20"
+            >
+              <Eye className="h-4 w-4 text-brand-cyanStrong transition-transform group-hover:scale-110" />
+              Conhecer em Modo Visitante
+            </Button>
+          </form>
+          <p className="text-center text-xs leading-relaxed text-muted-foreground">
+            Explore o sistema com dados de demonstração. Nada é salvo no banco de
+            dados.
+          </p>
         </CardContent>
       </Card>
   );

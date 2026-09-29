@@ -1,9 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/auth";
+import { isGuestUser, requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { leaderCreateSchema, leaderUpdateSchema } from "@/lib/validations";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface LeaderActionState {
   error?: string;
@@ -14,6 +15,8 @@ export async function createLeader(
   _prev: LeaderActionState,
   formData: FormData
 ): Promise<LeaderActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const adminUser = await requireAdmin();
   if (!adminUser) return { error: "Acesso restrito aos admins." };
 
@@ -69,6 +72,8 @@ export async function updateLeader(
   _prev: LeaderActionState,
   formData: FormData
 ): Promise<LeaderActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const adminUser = await requireAdmin();
   if (!adminUser) return { error: "Acesso restrito aos admins." };
 

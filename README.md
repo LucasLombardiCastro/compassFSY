@@ -9,6 +9,13 @@ sees every company's progress in real time.
 
 ## Features
 
+- **Guest mode** for portfolio visitors: one click on the login page opens a
+  step-by-step animated tour and renders the whole app — dashboard, agenda and
+  admin — with realistic mock data. Every write is simulated server-side, so
+  nothing is ever saved.
+- **Offline agenda PDF**: the agenda exports a branded, print-ready PDF
+  (colors, logo and every planned activity) for use during the event without
+  internet.
 - Day-by-day agenda with card and compact-list views.
 - Plan editor per activity: *joint* (one plan per company) or *separated* (one per consultant).
 - Activities that **don't require planning** (e.g. "Jantar", "Preparar para dormir"):

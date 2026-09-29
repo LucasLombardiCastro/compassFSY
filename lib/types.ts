@@ -57,6 +57,8 @@ export interface ActivityPlan {
 
 export type SessionUser =
   | { type: "COMPANY"; companyId: string; companyName: string }
-  | { type: "PROFILE"; profileId: string; fullName: string; role: ProfileRole };
+  | { type: "PROFILE"; profileId: string; fullName: string; role: ProfileRole }
+  | { type: "GUEST" };
 
 export const COMPANY_COOKIE = "fsy_company_session";
+export const GUEST_COOKIE = "fsy_guest_session";

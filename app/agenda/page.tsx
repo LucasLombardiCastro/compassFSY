@@ -2,12 +2,26 @@ import { getSessionUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppShell } from "@/components/app-shell";
 import { AgendaView } from "@/components/agenda/agenda-view";
-import type { ActivityPlan, Company, FsyEvent, Profile } from "@/lib/types";
+import type {
+  ActivityPlan,
+  Company,
+  FsyEvent,
+  Profile,
+  TargetRole,
+} from "@/lib/types";
 import {
   buildAssistantCoordinatorGroups,
   buildCompanyPlanGroups,
   type PlanGroup,
 } from "@/lib/planning";
+import {
+  GUEST_PROFILE_ID,
+  guestCompanies,
+  guestConsultants,
+  guestEvents,
+  guestPlans,
+  guestProfiles,
+} from "@/lib/guest-data";
 
 export const dynamic = "force-dynamic";
 
@@ -97,30 +111,49 @@ export default async function AgendaPage() {
     );
   }
 
-  const targetRole = user.role;
+  const isGuest = user.type === "GUEST";
+  const targetRole: TargetRole =
+    user.type === "GUEST" ? "COORDINATOR" : user.role;
+  const profileId = user.type === "GUEST" ? GUEST_PROFILE_ID : user.profileId;
 
-  const [
-    eventsRes,
-    myPlansRes,
-    companiesRes,
-    consultantsRes,
-    allPlansRes,
-    profilesRes,
-  ] = await Promise.all([
-    admin.from("events").select("*").order("start_time"),
-    admin.from("activity_plans").select("*").eq("profile_id", user.profileId),
-    admin.from("companies").select("*").order("name"),
-    admin.from("company_consultants").select("*").order("created_at"),
-    admin.from("activity_plans").select("*"),
-    admin.from("profiles").select("*").order("full_name"),
-  ]);
+  let allEvents: FsyEvent[];
+  let myPlans: ActivityPlan[];
+  let allCompanies: Company[];
+  let allConsultants: { company_id: string; consultant_name: string }[];
+  let allPlans: ActivityPlan[];
+  let profiles: Profile[];
 
-  const allEvents = (eventsRes.data ?? []) as FsyEvent[];
-  const myPlans = myPlansRes.data as ActivityPlan[];
-  const allCompanies = (companiesRes.data ?? []) as Company[];
-  const allConsultants = consultantsRes.data ?? [];
-  const allPlans = allPlansRes.data as ActivityPlan[];
-  const profiles = (profilesRes.data ?? []) as Profile[];
+  if (isGuest) {
+    allEvents = guestEvents();
+    allPlans = guestPlans();
+    myPlans = allPlans.filter((p) => p.profile_id === GUEST_PROFILE_ID);
+    allCompanies = guestCompanies();
+    allConsultants = guestConsultants();
+    profiles = guestProfiles();
+  } else {
+    const [
+      eventsRes,
+      myPlansRes,
+      companiesRes,
+      consultantsRes,
+      allPlansRes,
+      profilesRes,
+    ] = await Promise.all([
+      admin.from("events").select("*").order("start_time"),
+      admin.from("activity_plans").select("*").eq("profile_id", user.profileId),
+      admin.from("companies").select("*").order("name"),
+      admin.from("company_consultants").select("*").order("created_at"),
+      admin.from("activity_plans").select("*"),
+      admin.from("profiles").select("*").order("full_name"),
+    ]);
+
+    allEvents = (eventsRes.data ?? []) as FsyEvent[];
+    myPlans = myPlansRes.data as ActivityPlan[];
+    allCompanies = (companiesRes.data ?? []) as Company[];
+    allConsultants = consultantsRes.data ?? [];
+    allPlans = allPlansRes.data as ActivityPlan[];
+    profiles = (profilesRes.data ?? []) as Profile[];
+  }
 
   const ownEvents = allEvents.filter((e) => e.target_roles.includes(targetRole));
   const ownData: AgendaEventData[] = ownEvents.map((e) => {
@@ -148,11 +181,11 @@ export default async function AgendaPage() {
   });
 
   const myCompanies =
-    user.role === "ASSISTANT_COORDINATOR"
+    targetRole === "ASSISTANT_COORDINATOR"
       ? allCompanies.filter(
           (c) =>
-            c.assistant_coordinator_male_id === user.profileId ||
-            c.assistant_coordinator_female_id === user.profileId
+            c.assistant_coordinator_male_id === profileId ||
+            c.assistant_coordinator_female_id === profileId
         )
       : allCompanies;
 
@@ -169,7 +202,7 @@ export default async function AgendaPage() {
   );
 
   const assistants =
-    user.role === "ASSISTANT_COORDINATOR"
+    targetRole === "ASSISTANT_COORDINATOR"
       ? []
       : profiles
           .filter((p) => p.role === "ASSISTANT_COORDINATOR")

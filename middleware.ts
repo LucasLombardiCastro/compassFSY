@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
-import { COMPANY_COOKIE } from "@/lib/types";
-import { verifyCompanySession } from "@/lib/session";
+import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
+import { verifyCompanySession, verifyGuestSession } from "@/lib/session";
 
 const PROTECTED_ROUTES = ["/dashboard", "/agenda", "/admin"];
 
@@ -45,7 +45,11 @@ export async function updateSession(request: NextRequest) {
     ? await verifyCompanySession(companyToken)
     : null;
 
-  const isAuthenticated = Boolean(user) || Boolean(companySession);
+  const guestToken = request.cookies.get(GUEST_COOKIE)?.value;
+  const guestSession = guestToken ? await verifyGuestSession(guestToken) : false;
+
+  const isAuthenticated =
+    Boolean(user) || Boolean(companySession) || guestSession;
   const { pathname } = request.nextUrl;
 
   if (pathname === "/login" && isAuthenticated) {

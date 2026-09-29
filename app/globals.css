@@ -243,3 +243,45 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Agenda PDF export
+   The printable document is rendered in a portal (direct child of <body>) and
+   stays hidden on screen. While printing, everything else is hidden so the
+   browser's "Save as PDF" produces a clean, branded document.
+--------------------------------------------------------------------------- */
+.print-portal {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 12mm 12mm 16mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  body::after {
+    display: none !important;
+  }
+  body > *:not(.print-portal) {
+    display: none !important;
+  }
+  .print-portal {
+    display: block !important;
+  }
+  .print-portal * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .print-page {
+    break-inside: avoid;
+  }
+  .print-break {
+    break-before: page;
+  }
+}

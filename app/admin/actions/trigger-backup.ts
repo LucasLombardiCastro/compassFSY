@@ -1,8 +1,9 @@
 "use server";
 
 import { createClient } from "@supabase/supabase-js";
-import { requireAdmin } from "@/lib/auth";
+import { isGuestUser, requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface TriggerBackupState {
   error?: string;
@@ -12,6 +13,8 @@ export interface TriggerBackupState {
 export async function triggerBackup(
   password: string
 ): Promise<TriggerBackupState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 

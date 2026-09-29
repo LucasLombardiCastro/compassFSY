@@ -21,6 +21,7 @@ import {
   NoPlanningSummary,
 } from "@/components/agenda/event-plan-editor";
 import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
+import { AgendaExport } from "@/components/agenda/agenda-export";
 
 interface AgendaViewProps {
   userType: "company" | "profile";
@@ -74,6 +75,14 @@ export function AgendaView({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-2xl font-bold tracking-tight">{title}</h1>
         <div className="flex items-center gap-2">
+          {events.length > 0 && (
+            <AgendaExport
+              events={events}
+              consultants={consultants}
+              companies={companies ?? []}
+              assistants={assistants ?? []}
+            />
+          )}
           {hasCompanies && (
             <Button
               variant="outline"

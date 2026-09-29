@@ -1,10 +1,20 @@
 import { cookies } from "next/headers";
-import { COMPANY_COOKIE, type ProfileRole, type SessionUser } from "@/lib/types";
+import {
+  COMPANY_COOKIE,
+  GUEST_COOKIE,
+  type ProfileRole,
+  type SessionUser,
+} from "@/lib/types";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { verifyCompanySession } from "@/lib/session";
+import { verifyCompanySession, verifyGuestSession } from "@/lib/session";
 
-export { signCompanySession, verifyCompanySession } from "@/lib/session";
+export {
+  signCompanySession,
+  verifyCompanySession,
+  signGuestSession,
+  verifyGuestSession,
+} from "@/lib/session";
 
 async function getCompanyUser(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
@@ -43,10 +53,26 @@ async function getProfileUser(): Promise<SessionUser | null> {
   };
 }
 
+async function getGuestUser(): Promise<SessionUser | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(GUEST_COOKIE)?.value;
+  if (!token) return null;
+  return (await verifyGuestSession(token)) ? { type: "GUEST" } : null;
+}
+
 export async function getSessionUser(): Promise<SessionUser | null> {
   const company = await getCompanyUser();
   if (company) return company;
-  return getProfileUser();
+  const profile = await getProfileUser();
+  if (profile) return profile;
+  return getGuestUser();
+}
+
+// Guest sessions are read-only: actions use this to short-circuit with a
+// friendly message instead of touching the database.
+export async function isGuestUser(): Promise<boolean> {
+  const user = await getSessionUser();
+  return user?.type === "GUEST";
 }
 
 export async function requireAdmin(): Promise<{
@@ -87,4 +113,9 @@ export async function requireCompany(): Promise<{
 export async function clearCompanySession() {
   const cookieStore = await cookies();
   cookieStore.delete(COMPANY_COOKIE);
+}
+
+export async function clearGuestSession() {
+  const cookieStore = await cookies();
+  cookieStore.delete(GUEST_COOKIE);
 }

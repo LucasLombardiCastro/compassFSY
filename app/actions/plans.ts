@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getSessionUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { savePlanSchema } from "@/lib/validations";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import type { TargetRole } from "@/lib/types";
 
 export interface SavePlanState {
@@ -24,6 +25,7 @@ export async function savePlan(
 ): Promise<SavePlanState> {
   const user = await getSessionUser();
   if (!user) return { error: "Sessão expirada. Faça login novamente." };
+  if (user.type === "GUEST") return { success: GUEST_MODE_MESSAGE };
 
   const parsed = savePlanSchema.safeParse({
     eventId: formData.get("eventId"),
@@ -81,6 +83,7 @@ export async function toggleCompleted(
 ): Promise<SavePlanState> {
   const user = await getSessionUser();
   if (!user) return { error: "Sessão expirada. Faça login novamente." };
+  if (user.type === "GUEST") return { success: GUEST_MODE_MESSAGE };
 
   const admin = createAdminClient();
   const companyId = user.type === "COMPANY" ? user.companyId : null;

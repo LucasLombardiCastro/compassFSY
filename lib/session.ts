@@ -40,3 +40,23 @@ export async function verifyCompanySession(
     return null;
   }
 }
+
+// Guest sessions grant read-only access to the mock demonstration data.
+// The token only ever carries the "GUEST" role (no ids), and every write is
+// short-circuited server-side, so a forged guest cookie cannot change data.
+export async function signGuestSession() {
+  return new SignJWT({ role: "GUEST" })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("7d")
+    .sign(secretKey);
+}
+
+export async function verifyGuestSession(token: string): Promise<boolean> {
+  try {
+    const { payload } = await jwtVerify(token, secretKey);
+    return payload.role === "GUEST";
+  } catch {
+    return false;
+  }
+}

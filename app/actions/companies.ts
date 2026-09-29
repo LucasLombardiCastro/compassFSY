@@ -2,9 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
-import { requireAdmin } from "@/lib/auth";
+import { isGuestUser, requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { companyUpsertSchema, assignCoordinatorSchema } from "@/lib/validations";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface CompanyActionState {
   error?: string;
@@ -15,6 +16,8 @@ export async function upsertCompany(
   _prev: CompanyActionState,
   formData: FormData
 ): Promise<CompanyActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 
@@ -96,6 +99,8 @@ export async function updateConsultants(
   _prev: CompanyActionState,
   formData: FormData
 ): Promise<CompanyActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 
@@ -122,6 +127,8 @@ export async function updateConsultants(
 }
 
 export async function deleteCompany(id: string): Promise<CompanyActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 
@@ -138,6 +145,8 @@ export async function assignCoordinator(
   _prev: CompanyActionState,
   formData: FormData
 ): Promise<CompanyActionState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 
