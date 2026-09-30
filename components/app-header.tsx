@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   LogOut,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -84,7 +83,6 @@ export function AppHeader({
         <div className="flex items-center gap-3">
           {isGuest ? (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cyan/20 px-3 py-1.5 text-xs font-bold text-brand-ink">
-              <Sparkles className="h-3.5 w-3.5 text-brand-cyanStrong" />
               <span className="hidden sm:inline">{displayName}</span>
               <span className="sm:hidden">Visitante</span>
             </span>

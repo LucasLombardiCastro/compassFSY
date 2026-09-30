@@ -7,6 +7,8 @@ import {
   ArrowUpRight,
   Building2,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardList,
   Users,
   UserRound,
@@ -114,20 +116,20 @@ function StatTile({
   const inner = (
     <div
       className={cn(
-        "relative h-full overflow-hidden rounded-2xl border border-border/60 p-5 shadow-soft",
+        "relative h-full overflow-hidden rounded-2xl border border-border/60 p-3 shadow-soft sm:p-5",
         gradient
       )}
     >
       <span
-        className="relative flex h-11 w-11 items-center justify-center rounded-xl"
+        className="relative flex h-9 w-9 items-center justify-center rounded-lg sm:h-11 sm:w-11 sm:rounded-xl"
         style={{ backgroundColor: `${color}26`, color }}
       >
-        <Icon className="h-6 w-6" />
+        <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
       </span>
-      <p className="relative mt-4 font-display text-4xl font-black leading-none tracking-tight text-foreground">
+      <p className="relative mt-2.5 font-display text-2xl font-black leading-none tracking-tight text-foreground sm:mt-4 sm:text-4xl">
         <AnimatedNumber value={value} suffix={suffix} />
       </p>
-      <p className="relative mt-1.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+      <p className="relative mt-1 text-[9px] font-bold uppercase tracking-wider text-muted-foreground sm:mt-1.5 sm:text-[11px] sm:tracking-widest">
         {label}
       </p>
     </div>
@@ -181,9 +183,9 @@ function CompanyProgressRow({
         damping: 26,
         delay: index * 0.04,
       }}
-      className="flex w-full items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-3.5 text-left shadow-soft transition-shadow duration-300 hover:shadow-pop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex w-full items-center gap-2.5 rounded-2xl border border-border/60 bg-card p-3 text-left shadow-soft transition-shadow duration-300 hover:shadow-pop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3.5 sm:p-3.5"
     >
-      <ProgressRing value={pct} color={color} />
+      <ProgressRing value={pct} color={color} size={52} stroke={5} />
       <div className="min-w-0 flex-1">
         <p className="truncate font-display text-sm font-bold text-foreground">
           {name}
@@ -207,7 +209,7 @@ function CompanyProgressRow({
         </div>
         {assistants.length > 0 && (
           <p className="mt-1 truncate text-[11px] text-muted-foreground">
-            Coord. assistentes: {assistants.join(", ")}
+            CAs: {assistants.join(", ")}
           </p>
         )}
       </div>
@@ -262,6 +264,7 @@ export function LeadershipDashboard({
 }: LeadershipDashboardProps) {
   const [plansOpen, setPlansOpen] = useState(false);
   const [focusedCompanyId, setFocusedCompanyId] = useState<string | null>(null);
+  const [showAllCompanies, setShowAllCompanies] = useState(false);
 
   const companyEvents = events.filter(
     (e) => e.target_roles.includes("CONSULTANTS") && e.requires_planning
@@ -293,6 +296,7 @@ export function LeadershipDashboard({
     : 0;
 
   const sortedRows = [...rows].sort((a, b) => a.pct - b.pct);
+  const visibleRows = showAllCompanies ? sortedRows : sortedRows.slice(0, 5);
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -315,7 +319,7 @@ export function LeadershipDashboard({
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2.5 min-[360px]:grid-cols-3 sm:gap-4">
         <StatTile
           index={0}
           label="Companhias"
@@ -325,15 +329,17 @@ export function LeadershipDashboard({
           color="#01B6D1"
           onClick={() => setPlansOpen(true)}
         />
-        <StatTile
-          index={1}
-          label="Atividades"
-          value={companyEvents.length}
-          icon={ClipboardList}
-          gradient="tile-orange"
-          color="#F68D2E"
-          href="/agenda"
-        />
+        <div className="hidden min-[360px]:block">
+          <StatTile
+            index={1}
+            label="Atividades"
+            value={companyEvents.length}
+            icon={ClipboardList}
+            gradient="tile-orange"
+            color="#F68D2E"
+            href="/agenda"
+          />
+        </div>
         <StatTile
           index={2}
           label="Conclusão global"
@@ -366,21 +372,45 @@ export function LeadershipDashboard({
             Nenhuma companhia cadastrada.
           </p>
         ) : (
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            {sortedRows.map(
-              ({ company, pct, consultants, assistants }, i) => (
-                <CompanyProgressRow
-                  key={company.id}
-                  index={i}
-                  name={company.name}
-                  consultants={consultants}
-                  assistants={assistants}
-                  pct={pct}
-                  onOpen={() => setFocusedCompanyId(company.id)}
-                />
-              )
+          <>
+            <div className="space-y-2.5">
+              {visibleRows.map(
+                ({ company, pct, consultants, assistants }, i) => (
+                  <CompanyProgressRow
+                    key={company.id}
+                    index={i}
+                    name={company.name}
+                    consultants={consultants}
+                    assistants={assistants}
+                    pct={pct}
+                    onOpen={() => setFocusedCompanyId(company.id)}
+                  />
+                )
+              )}
+            </div>
+
+            {sortedRows.length > 5 && (
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowAllCompanies((v) => !v)}
+                  className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card px-4 py-2 text-sm font-semibold text-muted-foreground shadow-soft transition-colors hover:text-foreground"
+                >
+                  {showAllCompanies ? (
+                    <>
+                      Mostrar menos
+                      <ChevronUp className="h-4 w-4" />
+                    </>
+                  ) : (
+                    <>
+                      Mostrar mais ({sortedRows.length - 5})
+                      <ChevronDown className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+              </div>
             )}
-          </div>
+          </>
         )}
       </section>
 

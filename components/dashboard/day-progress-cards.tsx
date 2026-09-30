@@ -12,7 +12,7 @@ export interface DayProgress {
 
 export function DayProgressCards({ days }: { days: DayProgress[] }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
       {days.map((day, i) => (
         <motion.div
           key={day.label}
@@ -24,15 +24,15 @@ export function DayProgressCards({ days }: { days: DayProgress[] }) {
             damping: 26,
             delay: i * 0.05,
           }}
-          className="flex items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-3.5 shadow-soft transition-shadow duration-300 hover:shadow-pop"
+          className="flex items-center gap-2.5 rounded-2xl border border-border/60 bg-card p-3 shadow-soft transition-shadow duration-300 hover:shadow-pop sm:gap-3.5"
         >
-          <ProgressRing value={day.pct} />
+          <ProgressRing value={day.pct} size={50} stroke={5} />
           <div className="min-w-0">
-            <p className="truncate font-display text-sm font-bold capitalize text-foreground">
+            <p className="truncate font-display text-[13px] font-bold capitalize text-foreground sm:text-sm">
               {day.label}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {day.done} de {day.total} atividades
+            <p className="mt-0.5 text-[11px] text-muted-foreground sm:text-xs">
+              {day.done} de {day.total}
             </p>
           </div>
         </motion.div>

@@ -144,13 +144,13 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
         </section>
 
         <section>
-          <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-            Coordenadores Assistentes
+          <h2 className="font-display text-sm font-semibold normal-case tracking-widest text-muted-foreground">
+            CAs
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {coordNames.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                Nenhum coordenador atribuído.
+                Nenhum CA atribuído.
               </p>
             ) : (
               coordNames.map((n) => (

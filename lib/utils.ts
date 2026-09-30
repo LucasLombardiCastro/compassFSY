@@ -36,6 +36,31 @@ export function formatDateShort(date: string | Date) {
   }).format(new Date(date));
 }
 
+export function formatWeekday(date: string | Date) {
+  const label = new Intl.DateTimeFormat("pt-BR", {
+    weekday: "long",
+  }).format(new Date(date));
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+export function formatWeekdayShort(date: string | Date) {
+  const label = new Intl.DateTimeFormat("pt-BR", {
+    weekday: "short",
+  })
+    .format(new Date(date))
+    .replace(".", "");
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+export function formatMonthShort(date: string | Date) {
+  const label = new Intl.DateTimeFormat("pt-BR", {
+    month: "short",
+  })
+    .format(new Date(date))
+    .replace(".", "");
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 export function isSameDay(a: Date, b: Date) {
   return (
     a.getFullYear() === b.getFullYear() &&

@@ -7,11 +7,12 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
+  Code2,
   Database,
-  FileDown,
   HelpCircle,
   LayoutDashboard,
-  ShieldCheck,
+  Rocket,
+  SkipForward,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -49,63 +50,64 @@ const STEPS: Step[] = [
     eyebrow: "Bem-vindo",
     title: "Você está no Modo Visitante",
     description:
-      "Fizemos esta demonstração para você conhecer o Compass FSY de ponta a ponta. Explore tudo livremente — sem cadastro e sem risco.",
+      "Esta é uma demonstração do Compass FSY, a ferramenta que a liderança voluntária usa para planejar o FSY Campinas 2027 — um evento com mais de 600 jovens e mais de 100 voluntários.",
     points: [
-      "Todos os dados são fictícios, criados só para esta visita.",
-      "Cada tela e cada botão estão liberados para você experimentar.",
-      "Nada é gravado: ao sair, o sistema volta ao estado original.",
-    ],
-  },
-  {
-    icon: LayoutDashboard,
-    accent: "#01B6D1",
-    eyebrow: "Passo 1",
-    title: "Dashboard de acompanhamento",
-    description:
-      "A visão geral do evento em tempo real. Aqui a liderança enxerga o progresso de cada companhia sem precisar perguntar.",
-    points: [
-      "Cartões com total de companhias, atividades e conclusão global.",
-      "Cada companhia mostra seus consultores e coordenadores assistentes.",
-      "Clique em uma companhia para ver o planejamento detalhado.",
+      "Explore todas as telas livremente, sem cadastro e sem risco.",
+      "Os dados são fictícios e nada é gravado no banco de dados.",
+      "A qualquer momento você pode pular a introdução ou rever este tour.",
     ],
   },
   {
     icon: CalendarDays,
     accent: "#6DB344",
-    eyebrow: "Passo 2",
+    eyebrow: "Passo 1",
     title: "Agenda dia a dia",
     description:
-      "O coração do planejamento. Cada atividade do evento aparece organizada por dia, com horário, local e tipo de planejamento.",
+      "O coração do app: mais de 90 atividades organizadas por dia, com horário, participantes e tipo de planejamento.",
     points: [
-      "Atividades conjuntas, separadas por consultor ou que não exigem planejamento.",
+      "Atividades em companhia junta, separadas por consultor ou sem planejamento.",
       "Marcação de concluído com salvamento automático e indicador visual.",
-      "Baixe a agenda completa em PDF para levar offline ao evento.",
+      "Exportação em PDF para consultar offline durante o evento.",
     ],
   },
   {
-    icon: ShieldCheck,
+    icon: LayoutDashboard,
+    accent: "#01B6D1",
+    eyebrow: "Passo 2",
+    title: "Visão geral e administração",
+    description:
+      "A liderança acompanha o progresso das companhias em tempo real e gerencia o evento em um único lugar.",
+    points: [
+      "Dashboard com o progresso de cada companhia e CA.",
+      "Administração de companhias, consultores, eventos e líderes.",
+      "No modo visitante tudo é visível, mas nenhuma alteração é salva.",
+    ],
+  },
+  {
+    icon: Code2,
     accent: "#E10F54",
-    eyebrow: "Passo 3",
-    title: "Painel administrativo",
+    eyebrow: "",
+    title: "Como foi construído",
     description:
-      "A equipe de liderança gerencia companhias, eventos e acessos por aqui. Tudo visível no modo visitante — apenas sem gravar alterações.",
+      "Construído do zero, pensado para rodar sem custo e funcionar offline no dia do evento.",
     points: [
-      "CRUD completo de companhias, consultores e coordenadores assistentes.",
-      "Criação da programação do evento com cores, públicos e tipos.",
-      "Gestão de líderes e disparo de backup do banco.",
+      "Next.js 15 + React 19 + TypeScript, com Server Actions e validação por Zod.",
+      "Tailwind CSS, shadcn/ui (Radix) e Framer Motion na interface.",
+      "Supabase (PostgreSQL, Auth e RLS) nos dados; jose e bcryptjs nas sessões.",
+      "Deploy na Vercel com backup diário do banco via GitHub Actions + pg_dump.",
     ],
   },
   {
-    icon: FileDown,
+    icon: Rocket,
     accent: "#F68D2E",
-    eyebrow: "Passo 4",
-    title: "Tudo pronto para o dia do evento",
+    eyebrow: "Comece agora",
+    title: "Tudo pronto para explorar",
     description:
-      "Pensado para funcionar mesmo sem internet. O planejamento já feito fica disponível para consulta rápida a qualquer momento.",
+      "O planejamento já feito fica disponível para consulta rápida, mesmo sem internet.",
     points: [
-      "Exporte a agenda em um PDF bonito, com a identidade do Compass FSY.",
-      "Leve impresso ou salvo no celular para consultar offline.",
-      "Comece a explorar agora — divirta-se!",
+      "Navegue pela agenda, pelo dashboard e pelo painel administrativo.",
+      "Abra o planejamento de cada companhia e acompanhe o progresso.",
+      "Divirta-se explorando — e obrigado pela visita!",
     ],
   },
 ];
@@ -189,7 +191,6 @@ export function GuestWelcome() {
                 </div>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-brand-ink shadow-soft backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5 text-brand-magenta" />
                 Modo Visitante
               </span>
             </div>
@@ -224,25 +225,37 @@ export function GuestWelcome() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5">
-                {STEPS.map((s, i) => (
-                  <button
-                    key={s.title}
-                    type="button"
-                    aria-label={`Ir para ${s.title}`}
-                    onClick={() => go(i)}
-                    className={cn(
-                      "h-2 rounded-full transition-all",
-                      i === step
-                        ? "w-6 bg-brand-cyanStrong"
-                        : "w-2 bg-muted-foreground/25 hover:bg-muted-foreground/40"
-                    )}
-                  />
-                ))}
+              <div className="flex items-center gap-3">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => finish(false)}
+                  className="gap-1.5 rounded-full text-muted-foreground"
+                >
+                  <SkipForward className="h-4 w-4" />
+                  Pular introdução
+                </Button>
+                <div className="hidden items-center gap-1.5 sm:flex">
+                  {STEPS.map((s, i) => (
+                    <button
+                      key={s.title}
+                      type="button"
+                      aria-label={`Ir para ${s.title}`}
+                      onClick={() => go(i)}
+                      className={cn(
+                        "h-2 rounded-full transition-all",
+                        i === step
+                          ? "w-6 bg-brand-cyanStrong"
+                          : "w-2 bg-muted-foreground/25 hover:bg-muted-foreground/40"
+                      )}
+                    />
+                  ))}
+                </div>
               </div>
 
               <div className="flex items-center gap-2">
-                {step > 0 ? (
+                {step > 0 && (
                   <Button
                     type="button"
                     variant="ghost"
@@ -252,16 +265,6 @@ export function GuestWelcome() {
                   >
                     <ArrowLeft className="h-4 w-4" />
                     Voltar
-                  </Button>
-                ) : (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => finish(false)}
-                    className="rounded-full text-muted-foreground"
-                  >
-                    Pular tour
                   </Button>
                 )}
 
@@ -310,12 +313,14 @@ function StepBody({ step }: { step: Step }) {
       </motion.span>
 
       <div className="min-w-0">
-        <p
-          className="text-[11px] font-bold uppercase tracking-[0.18em]"
-          style={{ color: step.accent }}
-        >
-          {step.eyebrow}
-        </p>
+        {step.eyebrow && (
+          <p
+            className="text-[11px] font-bold uppercase tracking-[0.18em]"
+            style={{ color: step.accent }}
+          >
+            {step.eyebrow}
+          </p>
+        )}
         <h2 className="mt-1 font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
           {step.title}
         </h2>

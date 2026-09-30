@@ -56,7 +56,7 @@ export function buildCompanyPlanGroups(
           return {
             consultantIndex: idx,
             consultantName:
-              idx === 0 ? "Companhia" : consultants[idx - 1] ?? `Consultor ${idx}`,
+              idx === 0 ? company.name : consultants[idx - 1] ?? `Consultor ${idx}`,
             planningText: plan?.planning_text ?? "",
             isCompleted: plan?.is_completed ?? false,
           };
@@ -92,7 +92,7 @@ export function buildAssistantCoordinatorGroups(
     return {
       id: a.id,
       name: a.full_name,
-      subtitle: ["Coord. Assistente"],
+      subtitle: ["CAs"],
       events: assistantEvents.map((e) => {
         const plan = ownPlans.find((p) => p.event_id === e.id);
         return {

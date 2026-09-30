@@ -1,16 +1,16 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SoftBadge } from "@/components/ui/soft-badge";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { EventForm } from "@/components/admin/event-form";
+import { DayCarousel } from "@/components/agenda/day-carousel";
 import { deleteEvent } from "@/app/actions/events";
-import { formatDateLong, formatDateShort, formatTime, toDateKey } from "@/lib/utils";
+import { formatDateLong, formatTime, toDateKey } from "@/lib/utils";
 import {
   activityTypeColor,
   activityTypeLabel,
@@ -33,6 +33,12 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
   }, [events]);
 
   const [activeDay, setActiveDay] = useState<string>(dateKeys[0] ?? "");
+
+  useEffect(() => {
+    if (dateKeys.length > 0 && !dateKeys.includes(activeDay)) {
+      setActiveDay(dateKeys[0]);
+    }
+  }, [dateKeys, activeDay]);
 
   const eventsByDay = useMemo(() => {
     const map = new Map<string, AdminEvent[]>();
@@ -105,73 +111,63 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
           Nenhum evento cadastrado ainda.
         </p>
       ) : (
-        <Tabs value={activeDay} onValueChange={setActiveDay}>
-          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1">
-            {dateKeys.map((k) => (
-              <TabsTrigger
-                key={k}
-                value={k}
-                className="min-h-[44px] flex-1 rounded-full sm:flex-none"
-              >
-                {formatDateShort(new Date(`${k}T12:00:00`))}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+        <div className="space-y-4">
+          <DayCarousel
+            days={dateKeys}
+            value={activeDay}
+            onChange={setActiveDay}
+          />
 
-          {dateKeys.map((k) => (
-            <TabsContent key={k} value={k} className="mt-3">
-              <div className="space-y-2">
-                {(eventsByDay.get(k) ?? []).map((event) => (
-                  <Card key={event.id} className="shadow-soft border-border/60">
-                    <CardContent className="flex items-center justify-between gap-3 p-4">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className="h-2.5 w-2.5 shrink-0 rounded-full"
-                            style={{ backgroundColor: event.color_code }}
-                          />
-                          <p className="font-semibold">{event.title}</p>
-                        </div>
-                        <p className="text-sm text-muted-foreground">
-                          {formatDateLong(event.start_time)} ·{" "}
-                          {formatTime(event.start_time)} –{" "}
-                          {formatTime(event.end_time)} · {event.location}
-                        </p>
-                        <div className="mt-1 flex flex-wrap gap-1">
-                          {event.target_roles.map((r) => (
-                            <SoftBadge key={r} color={ROLE_COLORS[r] ?? "#01B6D1"}>
-                              {ROLE_LABELS[r] ?? r}
-                            </SoftBadge>
-                          ))}
-                          <SoftBadge color={activityTypeColor(eventActivityType(event))}>
-                            {activityTypeLabel(eventActivityType(event))}
-                          </SoftBadge>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => openEdit(event)}
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          disabled={pending}
-                          onClick={() => handleDelete(event.id)}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-          ))}
-        </Tabs>
+          <div className="space-y-2">
+            {(eventsByDay.get(activeDay) ?? []).map((event) => (
+              <Card key={event.id} className="shadow-soft border-border/60">
+                <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: event.color_code }}
+                      />
+                      <p className="font-semibold">{event.title}</p>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      {formatDateLong(event.start_time)} ·{" "}
+                      {formatTime(event.start_time)} –{" "}
+                      {formatTime(event.end_time)} · {event.location}
+                    </p>
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {event.target_roles.map((r) => (
+                        <SoftBadge key={r} color={ROLE_COLORS[r] ?? "#01B6D1"}>
+                          {ROLE_LABELS[r] ?? r}
+                        </SoftBadge>
+                      ))}
+                      <SoftBadge color={activityTypeColor(eventActivityType(event))}>
+                        {activityTypeLabel(eventActivityType(event))}
+                      </SoftBadge>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => openEdit(event)}
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      disabled={pending}
+                      onClick={() => handleDelete(event.id)}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );

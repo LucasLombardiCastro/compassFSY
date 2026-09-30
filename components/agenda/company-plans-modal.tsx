@@ -13,13 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import type { PlanEvent, PlanGroup } from "@/lib/planning";
-import {
-  cn,
-  formatDateShort,
-  formatTime,
-  initials,
-  toDateKey,
-} from "@/lib/utils";
+import { cn, formatTime, initials, toDateKey } from "@/lib/utils";
 import { activityTypeColor, activityTypeLabel } from "@/lib/constants";
 import { SoftBadge } from "@/components/ui/soft-badge";
 import {
@@ -28,7 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { DayCarousel } from "@/components/agenda/day-carousel";
 import { WarningNotebook } from "@/components/warning-notebook";
 
 interface CompanyPlansModalProps {
@@ -144,7 +138,12 @@ function SectionTitle({
       >
         {icon}
       </span>
-      <h3 className="font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">
+      <h3
+        className={cn(
+          "font-display text-sm font-bold uppercase tracking-widest text-muted-foreground",
+          title === "CAs" && "normal-case"
+        )}
+      >
         {title}
       </h3>
     </div>
@@ -184,7 +183,7 @@ function GroupsList({
         <section>
           <SectionTitle
             icon={<Users className="h-4 w-4" />}
-            title="Coord. Assistentes"
+            title="CAs"
             accent="bg-brand-magenta"
           />
           <GroupList groups={assistants} onSelect={onSelect} />
@@ -211,7 +210,7 @@ function GroupList({
           className="flex w-full items-center gap-2.5 rounded-2xl border border-border/60 p-3 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-cyan/25">
-            {group.subtitle.includes("Coord. Assistente") ? (
+            {group.subtitle.includes("CAs") ? (
               <UserRound className="h-4 w-4" />
             ) : (
               <Building2 className="h-4 w-4" />
@@ -223,7 +222,7 @@ function GroupList({
             </span>
             <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-normal text-muted-foreground">
               {group.subtitle
-                .filter((s) => s !== "Coord. Assistente")
+                .filter((s) => s !== "CAs")
                 .slice(0, 5)
                 .map((name) => (
                   <span key={name} className="inline-flex items-center gap-1">
@@ -244,7 +243,7 @@ function GroupList({
 }
 
 function GroupInfo({ group }: { group: PlanGroup }) {
-  const consultants = group.subtitle.filter((s) => s !== "Coord. Assistente");
+  const consultants = group.subtitle.filter((s) => s !== "CAs");
   const scripture = group.scripture?.trim();
 
   if (consultants.length === 0 && !scripture) return null;
@@ -307,37 +306,23 @@ function GroupItem({
     <div className="space-y-3 pb-2">
       <GroupInfo group={group} />
 
-      <Tabs value={activeDay} onValueChange={setActiveDay}>
-        <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1">
-          {dateKeys.map((k) => (
-            <TabsTrigger
-              key={k}
-              value={k}
-              className="min-h-[40px] flex-1 rounded-full sm:flex-none"
-            >
-              {formatDateShort(new Date(`${k}T12:00:00`))}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+      <DayCarousel days={dateKeys} value={activeDay} onChange={setActiveDay} />
 
-        <TabsContent value={activeDay} className="mt-3">
-          {dayEvents.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Nenhuma atividade neste dia.
-            </p>
-          ) : (
-            <div className="space-y-2">
-              {dayEvents.map((event) => (
-                <ActivityItem
-                  key={event.id}
-                  event={event}
-                  onClick={() => onSelectEvent(event)}
-                />
-              ))}
-            </div>
-          )}
-        </TabsContent>
-      </Tabs>
+      {dayEvents.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          Nenhuma atividade neste dia.
+        </p>
+      ) : (
+        <div className="space-y-2">
+          {dayEvents.map((event) => (
+            <ActivityItem
+              key={event.id}
+              event={event}
+              onClick={() => onSelectEvent(event)}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -353,10 +338,10 @@ function ActivityItem({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-2xl border border-border/60 bg-card p-3 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex w-full items-start gap-3 rounded-2xl border border-border/60 bg-card p-3 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span
-        className="h-9 w-1 shrink-0 rounded-full"
+        className="mt-0.5 h-9 w-1 shrink-0 rounded-full"
         style={{ backgroundColor: event.color_code }}
       />
       <span className="min-w-0 flex-1">
@@ -370,7 +355,7 @@ function ActivityItem({
           </span>
         </span>
       </span>
-      <span className="flex shrink-0 items-center gap-1.5">
+      <span className="mt-0.5 flex shrink-0 items-center gap-1.5">
         {event.planned ? (
           <NotebookPen className="h-4 w-4 text-brand-green" />
         ) : (

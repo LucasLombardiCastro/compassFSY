@@ -122,7 +122,9 @@ SESSION_SECRET=a-long-random-string
 > Already applied an older schema? Run
 > `supabase/migrations/0002_roles_and_activity_type.sql` to migrate roles and
 > `target_roles`, then `supabase/migrations/0003_event_requires_planning.sql` to
-> add the `requires_planning` column (existing events default to `true`).
+> add the `requires_planning` column (existing events default to `true`), and
+> finally `supabase/migrations/0004_agenda_diaria_fsy_2027.sql` to replace the
+> events with the official day-by-day agenda.
 
 ### Leadership accounts
 

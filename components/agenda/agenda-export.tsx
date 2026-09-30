@@ -9,16 +9,16 @@ import type { PlanGroup } from "@/lib/planning";
 import { activityTypeLabel, eventActivityType } from "@/lib/constants";
 import { formatDateLong, formatTime, toDateKey } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import miniTempleSrc from "@/img/miniTempleLogo.png";
+import loginLogoSrc from "@/img/loginLogo.png";
 
 interface AgendaExportProps {
   events: AgendaEventData[];
   consultants: string[];
   companies?: PlanGroup[];
   assistants?: PlanGroup[];
+  companyName?: string;
+  assistantNames?: string[];
 }
-
-const BRAND_STRIP = ["#7DE3F4", "#E10F54", "#6DB344", "#F68D2E"];
 
 interface PlanLine {
   name: string;
@@ -55,6 +55,8 @@ export function AgendaExport({
   consultants,
   companies = [],
   assistants = [],
+  companyName,
+  assistantNames = [],
 }: AgendaExportProps) {
   const [mounted, setMounted] = useState(false);
 
@@ -92,6 +94,8 @@ export function AgendaExport({
             consultants={consultants}
             companies={companies}
             assistants={assistants}
+            companyName={companyName}
+            assistantNames={assistantNames}
           />,
           document.body
         )}
@@ -110,7 +114,16 @@ function PrintableAgenda({
   consultants,
   companies,
   assistants,
-}: Required<AgendaExportProps>) {
+  companyName,
+  assistantNames,
+}: {
+  events: AgendaEventData[];
+  consultants: string[];
+  companies: PlanGroup[];
+  assistants: PlanGroup[];
+  companyName?: string;
+  assistantNames: string[];
+}) {
   const days = useMemo(() => {
     const keys = Array.from(
       new Set(events.map((e) => toDateKey(e.start_time)))
@@ -135,39 +148,52 @@ function PrintableAgenda({
               "radial-gradient(75% 70% at 85% 8%, rgba(125,227,244,0.55), transparent 60%), radial-gradient(60% 60% at 8% 92%, rgba(109,179,68,0.32), transparent 62%), radial-gradient(50% 50% at 45% 28%, rgba(1,182,209,0.16), transparent 60%)",
           }}
         >
-          <div className="flex items-center gap-4">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={typeof miniTempleSrc === "string" ? miniTempleSrc : miniTempleSrc.src}
-                alt="Compass FSY"
-                className="h-full w-full object-cover"
-              />
-            </span>
+          <div className="flex items-center gap-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={typeof loginLogoSrc === "string" ? loginLogoSrc : loginLogoSrc.src}
+              alt="FSY"
+              className="h-12 w-auto shrink-0"
+            />
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#01B6D1]">
-                Compass FSY · Campinas
+                FSY Sessão Campinas
               </p>
               <h1 className="mt-1.5 font-display text-3xl font-black leading-none tracking-tight text-brand-ink">
                 Agenda de Atividades
               </h1>
+              {companyName && (
+                <p className="mt-2 inline-flex items-center rounded-full bg-[#01B6D1]/12 px-3 py-1 font-display text-[13px] font-bold text-[#017A8C]">
+                  {companyName}
+                </p>
+              )}
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <p className="text-[12px] font-semibold text-[#3C4A52]">
-              FSY 2027 · 05 a 10 de fevereiro · Campinas, SP
-            </p>
-            <span className="flex gap-1.5">
-              {BRAND_STRIP.map((color) => (
-                <span
-                  key={color}
-                  className="h-1.5 w-8 rounded-full"
-                  style={{ backgroundColor: color }}
-                />
-              ))}
-            </span>
-          </div>
+          {(consultants.length > 0 || assistantNames.length > 0) && (
+            <div className="mt-6 flex flex-wrap gap-x-10 gap-y-3 border-t border-[#E6EFF2] pt-5">
+              {consultants.length > 0 && (
+                <div className="min-w-0">
+                  <p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#01B6D1]">
+                    Consultores
+                  </p>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-[#3C4A52]">
+                    {consultants.join(" · ")}
+                  </p>
+                </div>
+              )}
+              {assistantNames.length > 0 && (
+                <div className="min-w-0">
+                  <p className="text-[9.5px] font-bold normal-case tracking-[0.16em] text-[#E10F54]">
+                    CAs
+                  </p>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-[#3C4A52]">
+                    {assistantNames.join(" · ")}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
         </header>
 
         {days.map((day, dayIndex) => (

@@ -108,7 +108,7 @@ export function CompanyForm({ company, coordinators, onClose }: CompanyFormProps
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="coordM">Coord. Assistente (masculino)</Label>
+          <Label htmlFor="coordM">CA (masculino)</Label>
           <select
             id="coordM"
             name="assistantCoordinatorMaleId"
@@ -124,7 +124,7 @@ export function CompanyForm({ company, coordinators, onClose }: CompanyFormProps
           </select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="coordF">Coord. Assistente (feminino)</Label>
+          <Label htmlFor="coordF">CA (feminino)</Label>
           <select
             id="coordF"
             name="assistantCoordinatorFemaleId"

@@ -1,17 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CalendarCheck2, Lock, MapPin, NotebookPen, Users } from "lucide-react";
+import { CalendarCheck2, MapPin, NotebookPen } from "lucide-react";
 import type { AgendaEventData } from "@/app/agenda/page";
 import { cn, formatTime, initials } from "@/lib/utils";
-import {
-  activityTypeColor,
-  activityTypeLabel,
-  eventActivityType,
-  roleLabel,
-  ROLE_COLORS,
-} from "@/lib/constants";
-import { SoftBadge } from "@/components/ui/soft-badge";
 import { PlanEditor } from "@/components/agenda/plan-editor";
 import { WarningNotebook } from "@/components/warning-notebook";
 
@@ -24,7 +16,7 @@ export function NoPlanningNotice({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-4 py-3",
+        "flex items-center gap-3 rounded-2xl border border-dashed border-border bg-muted px-4 py-3",
         className
       )}
     >
@@ -70,10 +62,6 @@ export function NoPlanningSummary({
           </span>
         </p>
       </div>
-      <Lock
-        aria-hidden
-        className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground/40"
-      />
     </div>
   );
 }
@@ -154,8 +142,7 @@ export function EventSummary({
   className?: string;
 }) {
   const planned = isEventPlanned(event);
-  const type = eventActivityType(event);
-  const noPlanning = type === "NONE";
+  const noPlanning = event.requires_planning === false;
 
   return (
     <div className={cn("flex items-start justify-between gap-3", className)}>
@@ -163,24 +150,16 @@ export function EventSummary({
         <p className="font-display text-[15px] font-semibold leading-tight">
           {event.title}
         </p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {formatTime(event.start_time)} – {formatTime(event.end_time)}
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
+          <span>
+            {formatTime(event.start_time)} – {formatTime(event.end_time)}
+          </span>
+          <span className="select-none text-border">|</span>
+          <span className="inline-flex min-w-0 items-center gap-1">
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{event.location}</span>
+          </span>
         </p>
-        <p className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5 shrink-0" />
-          {event.location}
-        </p>
-
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-          <SoftBadge color={activityTypeColor(type)}>
-            {noPlanning && <CalendarCheck2 className="h-3 w-3" />}
-            {activityTypeLabel(type)}
-          </SoftBadge>
-          <SoftBadge color={ROLE_COLORS[event.target_roles[0]] ?? "#01B6D1"}>
-            <Users className="h-3 w-3" />
-            {event.target_roles.map(roleLabel).join(", ")}
-          </SoftBadge>
-        </div>
       </div>
 
       <div className="flex shrink-0 items-center">

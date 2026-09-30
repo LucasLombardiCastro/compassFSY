@@ -26,30 +26,30 @@ export const EVENT_COLORS = [
 ] as const;
 
 export const PROFILE_ROLES = [
-  { value: "DIRECTOR", label: "Casal Diretor" },
+  { value: "DIRECTOR", label: "Casal Dir." },
   { value: "COORDINATOR", label: "Coordenador" },
-  { value: "ASSISTANT_COORDINATOR", label: "Coord. Assistente" },
+  { value: "ASSISTANT_COORDINATOR", label: "CAs" },
 ] as const;
 
 export const TARGET_ROLES = [
   { value: "CONSULTANTS", label: "Consultores" },
-  { value: "ASSISTANT_COORDINATOR", label: "Coord. Assistentes" },
+  { value: "ASSISTANT_COORDINATOR", label: "CAs" },
   { value: "COORDINATOR", label: "Coordenadores" },
-  { value: "DIRECTOR", label: "Casal Diretor" },
+  { value: "DIRECTOR", label: "Casal Dir." },
 ] as const;
 
 export type ActivityTypeValue = "JOINT" | "SEPARATED" | "NONE";
 
 export const ACTIVITY_TYPES = [
-  { value: "JOINT", label: "Companhia Junta", description: "Um único planejamento para toda a companhia" },
-  { value: "SEPARATED", label: "Companhia Separada", description: "Planejamento individual por consultor" },
+  { value: "JOINT", label: "Junto", description: "Um único planejamento para toda a companhia" },
+  { value: "SEPARATED", label: "Separado", description: "Planejamento individual por consultor" },
   { value: "NONE", label: "Sem planejamento", description: "Só aparece na agenda (ex.: jantar, dormir)" },
 ] as const;
 
 export const ROLE_LABELS: Record<string, string> = {
-  DIRECTOR: "Casal Diretor",
+  DIRECTOR: "Casal Dir.",
   COORDINATOR: "Coordenador",
-  ASSISTANT_COORDINATOR: "Coord. Assistente",
+  ASSISTANT_COORDINATOR: "CAs",
   CONSULTANTS: "Consultores",
   COMPANY: "Consultores",
 };

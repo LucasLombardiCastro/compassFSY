@@ -52,7 +52,7 @@ export default async function AgendaPage() {
   const admin = createAdminClient();
 
   if (user.type === "COMPANY") {
-    const [eventsRes, consultantsRes, plansRes] = await Promise.all([
+    const [eventsRes, consultantsRes, plansRes, companyRes] = await Promise.all([
       admin.from("events").select("*").order("start_time"),
       admin
         .from("company_consultants")
@@ -63,6 +63,11 @@ export default async function AgendaPage() {
         .from("activity_plans")
         .select("*")
         .eq("company_id", user.companyId),
+      admin
+        .from("companies")
+        .select("assistant_coordinator_male_id, assistant_coordinator_female_id")
+        .eq("id", user.companyId)
+        .single(),
     ]);
 
     const events = (eventsRes.data ?? []).filter((e) =>
@@ -72,6 +77,19 @@ export default async function AgendaPage() {
       (c) => c.consultant_name
     );
     const plans = plansRes.data as ActivityPlan[];
+
+    const assistantIds = [
+      companyRes.data?.assistant_coordinator_male_id,
+      companyRes.data?.assistant_coordinator_female_id,
+    ].filter((id): id is string => Boolean(id));
+    let assistantNames: string[] = [];
+    if (assistantIds.length > 0) {
+      const { data: assistantProfiles } = await admin
+        .from("profiles")
+        .select("full_name")
+        .in("id", assistantIds);
+      assistantNames = (assistantProfiles ?? []).map((p) => p.full_name);
+    }
 
     const data: AgendaEventData[] = events.map((e) => ({
       id: e.id,
@@ -106,6 +124,8 @@ export default async function AgendaPage() {
           consultants={consultants}
           events={data}
           canEdit={true}
+          companyName={user.companyName}
+          assistantNames={assistantNames}
         />
       </AppShell>
     );
@@ -221,7 +241,6 @@ export default async function AgendaPage() {
         consultants={[]}
         events={ownData}
         canEdit={true}
-        title="Minhas atividades"
         companies={companyGroups}
         assistants={assistantGroups}
       />
