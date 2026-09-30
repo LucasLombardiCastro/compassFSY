@@ -1,11 +1,12 @@
 import { SignJWT, jwtVerify } from "jose";
+import { getServerEnv } from "@/lib/env";
 
 // Edge-safe company session helpers (no `next/headers` imports).
 // Safe to use from middleware.
 
-const secretKey = new TextEncoder().encode(
-  process.env.SESSION_SECRET ?? "dev-only-insecure-secret-change-me"
-);
+function secretKey() {
+  return new TextEncoder().encode(getServerEnv().SESSION_SECRET);
+}
 
 export interface CompanySessionPayload {
   sub: string;
@@ -22,14 +23,14 @@ export async function signCompanySession(payload: CompanySessionPayload) {
     .setSubject(payload.sub)
     .setIssuedAt()
     .setExpirationTime("30d")
-    .sign(secretKey);
+    .sign(secretKey());
 }
 
 export async function verifyCompanySession(
   token: string
 ): Promise<CompanySessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, secretKey);
+    const { payload } = await jwtVerify(token, secretKey());
     if (payload.role !== "COMPANY" || !payload.sub) return null;
     return {
       sub: payload.sub as string,
@@ -49,12 +50,12 @@ export async function signGuestSession() {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(secretKey);
+    .sign(secretKey());
 }
 
 export async function verifyGuestSession(token: string): Promise<boolean> {
   try {
-    const { payload } = await jwtVerify(token, secretKey);
+    const { payload } = await jwtVerify(token, secretKey());
     return payload.role === "GUEST";
   } catch {
     return false;

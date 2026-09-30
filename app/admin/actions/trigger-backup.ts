@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { isGuestUser, requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
+import { clientEnv, getServerEnv } from "@/lib/env";
 
 export interface TriggerBackupState {
   error?: string;
@@ -31,8 +32,8 @@ export async function triggerBackup(
   }
 
   const auth = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    clientEnv.NEXT_PUBLIC_SUPABASE_URL,
+    clientEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     { auth: { persistSession: false, autoRefreshToken: false } }
   );
   const { error: signInError } = await auth.auth.signInWithPassword({
@@ -41,8 +42,8 @@ export async function triggerBackup(
   });
   if (signInError) return { error: "Senha incorreta." };
 
-  const token = process.env.GITHUB_BACKUP_PAT;
-  const repo = process.env.GITHUB_BACKUP_REPO;
+  const token = getServerEnv().GITHUB_BACKUP_PAT;
+  const repo = getServerEnv().GITHUB_BACKUP_REPO;
   if (!token || !repo) {
     return {
       error:

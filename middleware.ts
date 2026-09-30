@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
 import { verifyCompanySession, verifyGuestSession } from "@/lib/session";
+import { clientEnv } from "@/lib/env";
 
 const PROTECTED_ROUTES = ["/dashboard", "/agenda", "/admin"];
 
@@ -13,8 +14,8 @@ export async function updateSession(request: NextRequest) {
   });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    clientEnv.NEXT_PUBLIC_SUPABASE_URL,
+    clientEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
       cookies: {
         getAll() {
