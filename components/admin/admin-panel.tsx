@@ -1,28 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { Building2, CalendarClock, Plus, Users } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Card, CardContent } from "@/components/ui/card";
+import { useMemo, useState } from "react";
+
+import type {
+  AdminCompany,
+  AdminCoordinator,
+  AdminEvent,
+} from "@/app/admin/page";
+import { BackupButton } from "@/components/admin/backup-button";
+import { CompaniesPanel } from "@/components/admin/companies-panel";
+import { EventsPanel } from "@/components/admin/events-panel";
+import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
+import { LeaderForm } from "@/components/admin/leader-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CompaniesPanel } from "@/components/admin/companies-panel";
-import { EventsPanel } from "@/components/admin/events-panel";
-import { BackupButton } from "@/components/admin/backup-button";
-import { LeaderForm } from "@/components/admin/leader-form";
-import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
+import { Tabs, TabsContent,TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ROLE_LABELS } from "@/lib/constants";
-import type {
-  AdminCompany,
-  AdminCoordinator,
-  AdminEvent,
-} from "@/app/admin/page";
 
 interface AdminPanelProps {
   companies: AdminCompany[];

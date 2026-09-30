@@ -1,16 +1,17 @@
 import { redirect } from "next/navigation";
-import { getSessionUser, requireAdmin } from "@/lib/auth";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { AppShell } from "@/components/app-shell";
+
 import { AdminPanel } from "@/components/admin/admin-panel";
-import { toDatetimeLocal } from "@/lib/utils";
-import type { Company, FsyEvent, Profile } from "@/lib/types";
+import { AppShell } from "@/components/app-shell";
+import { getSessionUser, requireAdmin } from "@/lib/auth";
 import {
   guestCompanies,
   guestConsultants,
   guestEvents,
   guestProfiles,
 } from "@/lib/guest-data";
+import { createAdminClient } from "@/lib/supabase/admin";
+import type { Company, FsyEvent, Profile } from "@/lib/types";
+import { toDatetimeLocal } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -11,11 +10,14 @@ import {
   Database,
   HelpCircle,
   LayoutDashboard,
+  type LucideIcon,
   Rocket,
   SkipForward,
   Sparkles,
-  type LucideIcon,
 } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+
+import { MiniTemple } from "@/components/brand-logos";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -23,7 +25,6 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { MiniTemple } from "@/components/brand-logos";
 import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "fsy_guest_welcome_seen_v1";

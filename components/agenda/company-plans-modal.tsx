@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   BookOpen,
@@ -12,18 +11,20 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import type { PlanEvent, PlanGroup } from "@/lib/planning";
-import { cn, formatTime, initials, toDateKey } from "@/lib/utils";
-import { activityTypeColor, activityTypeLabel } from "@/lib/constants";
-import { SoftBadge } from "@/components/ui/soft-badge";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { DayCarousel } from "@/components/agenda/day-carousel";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { DayCarousel } from "@/components/agenda/day-carousel";
+import { SoftBadge } from "@/components/ui/soft-badge";
 import { WarningNotebook } from "@/components/warning-notebook";
+import { activityTypeColor, activityTypeLabel } from "@/lib/constants";
+import type { PlanEvent, PlanGroup } from "@/lib/planning";
+import { cn, formatTime, initials, toDateKey } from "@/lib/utils";
 
 interface CompanyPlansModalProps {
   open: boolean;

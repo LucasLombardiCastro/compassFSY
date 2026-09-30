@@ -1,12 +1,13 @@
-import Link from "next/link";
 import { CalendarDays, UserRound } from "lucide-react";
-import { createAdminClient } from "@/lib/supabase/admin";
-import type { Company, ActivityPlan } from "@/lib/types";
-import { getFsyStartIso, toDateKey } from "@/lib/utils";
-import { ScriptureEditor } from "@/components/dashboard/scripture-editor";
-import { DayProgressCards } from "@/components/dashboard/day-progress-cards";
-import { FsyCountdown } from "@/components/fsy-countdown";
+import Link from "next/link";
+
 import { FullLogo } from "@/components/brand-logos";
+import { DayProgressCards } from "@/components/dashboard/day-progress-cards";
+import { ScriptureEditor } from "@/components/dashboard/scripture-editor";
+import { FsyCountdown } from "@/components/fsy-countdown";
+import { createAdminClient } from "@/lib/supabase/admin";
+import type { ActivityPlan,Company } from "@/lib/types";
+import { getFsyStartIso, toDateKey } from "@/lib/utils";
 
 interface CompanyDashboardProps {
   companyId: string;

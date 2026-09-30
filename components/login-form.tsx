@@ -1,11 +1,17 @@
 "use client";
 
-import { useActionState, useState } from "react";
 import { motion } from "framer-motion";
 import { Building2, Eye, ShieldCheck } from "lucide-react";
+import { useActionState, useState } from "react";
+
+import {
+  type ActionState,
+  loginAsGuest,
+  loginCompany,
+  loginLeadership,
+} from "@/app/actions/auth";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Card,
   CardContent,
@@ -13,6 +19,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -20,14 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  loginAsGuest,
-  loginCompany,
-  loginLeadership,
-  type ActionState,
-} from "@/app/actions/auth";
 import { cn } from "@/lib/utils";
-import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface LoginFormProps {
   companies: { id: string; name: string }[];

@@ -1,20 +1,7 @@
-import { getSessionUser, isAdminRole } from "@/lib/auth";
-import { createAdminClient } from "@/lib/supabase/admin";
 import { AppShell } from "@/components/app-shell";
 import { CompanyDashboard } from "@/components/dashboard/company-dashboard";
 import { LeadershipDashboard } from "@/components/dashboard/leadership-dashboard";
-import type {
-  ActivityPlan,
-  Company,
-  FsyEvent,
-  Profile,
-  ProfileRole,
-} from "@/lib/types";
-import {
-  buildAssistantCoordinatorGroups,
-  buildCompanyPlanGroups,
-} from "@/lib/planning";
-import { getFsyStartIso } from "@/lib/utils";
+import { getSessionUser, isAdminRole } from "@/lib/auth";
 import { GUEST_DISPLAY_NAME } from "@/lib/constants";
 import {
   guestCompanies,
@@ -23,6 +10,19 @@ import {
   guestPlans,
   guestProfiles,
 } from "@/lib/guest-data";
+import {
+  buildAssistantCoordinatorGroups,
+  buildCompanyPlanGroups,
+} from "@/lib/planning";
+import { createAdminClient } from "@/lib/supabase/admin";
+import type {
+  ActivityPlan,
+  Company,
+  FsyEvent,
+  Profile,
+  ProfileRole,
+} from "@/lib/types";
+import { getFsyStartIso } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 

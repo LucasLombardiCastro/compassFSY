@@ -1,9 +1,10 @@
-import { redirect } from "next/navigation";
 import { CalendarDays, Sparkles, Users2 } from "lucide-react";
+import { redirect } from "next/navigation";
+
+import { LoginLogo, MiniTemple } from "@/components/brand-logos";
+import { LoginForm } from "@/components/login-form";
 import { getSessionUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { LoginForm } from "@/components/login-form";
-import { LoginLogo, MiniTemple } from "@/components/brand-logos";
 
 export default async function LoginPage() {
   const user = await getSessionUser();

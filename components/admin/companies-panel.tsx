@@ -1,8 +1,12 @@
 "use client";
 
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+
+import { deleteCompany } from "@/app/actions/companies";
+import type { AdminCompany } from "@/app/admin/page";
+import { CompanyForm } from "@/components/admin/company-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -11,9 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CompanyForm } from "@/components/admin/company-form";
-import { deleteCompany } from "@/app/actions/companies";
-import type { AdminCompany } from "@/app/admin/page";
 
 interface CompaniesPanelProps {
   companies: AdminCompany[];

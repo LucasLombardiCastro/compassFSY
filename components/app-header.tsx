@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   CalendarDays,
@@ -9,9 +7,12 @@ import {
   LogOut,
   ShieldCheck,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import { MiniTemple } from "@/components/brand-logos";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface AppHeaderProps {
   displayName: string;

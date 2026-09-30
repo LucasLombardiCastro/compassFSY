@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CalendarDays,
@@ -10,11 +9,19 @@ import {
   MapPin,
   Users,
 } from "lucide-react";
+import { useMemo, useState } from "react";
+
 import type { AgendaEventData } from "@/app/agenda/page";
-import type { PlanGroup } from "@/lib/planning";
-import { cn, formatTime, toDateKey } from "@/lib/utils";
-import { Card, CardContent } from "@/components/ui/card";
+import { AgendaExport } from "@/components/agenda/agenda-export";
+import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
+import { DayCarousel } from "@/components/agenda/day-carousel";
+import {
+  EventPlanEditor,
+  EventSummary,
+  NoPlanningSummary,
+} from "@/components/agenda/event-plan-editor";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -22,14 +29,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  EventPlanEditor,
-  EventSummary,
-  NoPlanningSummary,
-} from "@/components/agenda/event-plan-editor";
-import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
-import { AgendaExport } from "@/components/agenda/agenda-export";
-import { DayCarousel } from "@/components/agenda/day-carousel";
+import type { PlanGroup } from "@/lib/planning";
+import { cn, formatTime, toDateKey } from "@/lib/utils";
 
 interface AgendaViewProps {
   userType: "company" | "profile";

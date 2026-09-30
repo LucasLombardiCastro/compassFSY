@@ -1,19 +1,6 @@
-import { getSessionUser } from "@/lib/auth";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { AppShell } from "@/components/app-shell";
 import { AgendaView } from "@/components/agenda/agenda-view";
-import type {
-  ActivityPlan,
-  Company,
-  FsyEvent,
-  Profile,
-  TargetRole,
-} from "@/lib/types";
-import {
-  buildAssistantCoordinatorGroups,
-  buildCompanyPlanGroups,
-  type PlanGroup,
-} from "@/lib/planning";
+import { AppShell } from "@/components/app-shell";
+import { getSessionUser } from "@/lib/auth";
 import {
   GUEST_PROFILE_ID,
   guestCompanies,
@@ -22,6 +9,19 @@ import {
   guestPlans,
   guestProfiles,
 } from "@/lib/guest-data";
+import {
+  buildAssistantCoordinatorGroups,
+  buildCompanyPlanGroups,
+  type PlanGroup,
+} from "@/lib/planning";
+import { createAdminClient } from "@/lib/supabase/admin";
+import type {
+  ActivityPlan,
+  Company,
+  FsyEvent,
+  Profile,
+  TargetRole,
+} from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 

@@ -1,11 +1,12 @@
 "use client";
 
+import { DatabaseBackup, Lock } from "lucide-react";
 import { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
-import { DatabaseBackup, Lock } from "lucide-react";
+
+import { triggerBackup } from "@/app/admin/actions/trigger-backup";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -13,8 +14,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { MiniTempleSpinner } from "@/components/brand-logos";
-import { triggerBackup } from "@/app/admin/actions/trigger-backup";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const COOLDOWN_SECONDS = 60;
 

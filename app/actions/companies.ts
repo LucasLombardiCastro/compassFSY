@@ -1,14 +1,15 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
+import { revalidatePath } from "next/cache";
+
 import { isGuestUser, requireAdmin } from "@/lib/auth";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
-  companyUpsertSchema,
   assignCoordinatorSchema,
+  companyUpsertSchema,
 } from "@/lib/validations";
-import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface CompanyActionState {
   error?: string;

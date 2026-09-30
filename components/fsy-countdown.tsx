@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { CalendarClock } from "lucide-react";
+import { useEffect, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
 interface FsyCountdownProps {

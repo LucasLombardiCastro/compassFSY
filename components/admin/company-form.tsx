@@ -1,17 +1,18 @@
 "use client";
 
+import { Plus, Trash2 } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Plus, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
 import {
-  upsertCompany,
   type CompanyActionState,
+  upsertCompany,
 } from "@/app/actions/companies";
 import type { AdminCompany } from "@/app/admin/page";
 import { MiniTempleSpinner } from "@/components/brand-logos";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface CoordinatorOption {
   id: string;

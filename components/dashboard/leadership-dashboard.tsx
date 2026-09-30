@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -10,20 +8,23 @@ import {
   ChevronDown,
   ChevronUp,
   ClipboardList,
-  Users,
   UserRound,
+  Users,
 } from "lucide-react";
-import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
-import type { PlanGroup } from "@/lib/planning";
-import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-import { ProgressRing, progressColor } from "@/components/progress-ring";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
+import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
+import { FullLogo } from "@/components/brand-logos";
+import { FsyCountdown } from "@/components/fsy-countdown";
+import { progressColor,ProgressRing } from "@/components/progress-ring";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SoftBadge } from "@/components/ui/soft-badge";
-import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
-import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
-import { FsyCountdown } from "@/components/fsy-countdown";
-import { FullLogo } from "@/components/brand-logos";
+import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
+import type { PlanGroup } from "@/lib/planning";
+import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface CoordinatorRow {
   id: string;

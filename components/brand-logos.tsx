@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { cn } from "@/lib/utils";
-import miniTempleSrc from "@/img/miniTempleLogo.png";
-import logoLettersSrc from "@/img/logoLetters.webp";
-import loginLogoSrc from "@/img/loginLogo.png";
+
 import fullLogoSrc from "@/img/fullLogo.jpg";
+import loginLogoSrc from "@/img/loginLogo.png";
+import logoLettersSrc from "@/img/logoLetters.webp";
+import miniTempleSrc from "@/img/miniTempleLogo.png";
+import { cn } from "@/lib/utils";
 
 export const APP_BRAND = "Compass FSY";
 export const APP_LOCATION = "Campinas";

@@ -1,8 +1,9 @@
+import { type CookieOptions,createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
-import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
-import { verifyCompanySession, verifyGuestSession } from "@/lib/session";
+
 import { clientEnv } from "@/lib/env";
+import { verifyCompanySession, verifyGuestSession } from "@/lib/session";
+import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
 
 const PROTECTED_ROUTES = ["/dashboard", "/agenda", "/admin"];
 

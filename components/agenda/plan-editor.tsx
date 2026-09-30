@@ -1,20 +1,21 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useActionState } from "react";
 import { toast } from "sonner";
-import { Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+
 import {
   savePlan,
-  toggleCompleted,
   type SavePlanState,
+  toggleCompleted,
 } from "@/app/actions/plans";
-import { cn } from "@/lib/utils";
 import { MiniTempleSpinner } from "@/components/brand-logos";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 const MAX_TEXTAREA_HEIGHT = 160;
 

@@ -2,10 +2,11 @@
 
 import { motion } from "framer-motion";
 import { CalendarCheck2, MapPin, NotebookPen } from "lucide-react";
+
 import type { AgendaEventData } from "@/app/agenda/page";
-import { cn, formatTime, initials } from "@/lib/utils";
 import { PlanEditor } from "@/components/agenda/plan-editor";
 import { WarningNotebook } from "@/components/warning-notebook";
+import { cn, formatTime, initials } from "@/lib/utils";
 
 interface EventPlanEditorProps {
   event: AgendaEventData;

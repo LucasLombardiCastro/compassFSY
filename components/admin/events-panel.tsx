@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { toast } from "sonner";
 import { Pencil, Plus, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState, useTransition } from "react";
+import { toast } from "sonner";
+
+import { deleteEvent } from "@/app/actions/events";
+import type { AdminEvent } from "@/app/admin/page";
+import { EventForm } from "@/components/admin/event-form";
+import { DayCarousel } from "@/components/agenda/day-carousel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SoftBadge } from "@/components/ui/soft-badge";
-import { EventForm } from "@/components/admin/event-form";
-import { DayCarousel } from "@/components/agenda/day-carousel";
-import { deleteEvent } from "@/app/actions/events";
-import { formatDateLong, formatTime, toDateKey } from "@/lib/utils";
 import {
   activityTypeColor,
   activityTypeLabel,
@@ -18,7 +19,7 @@ import {
   ROLE_COLORS,
   ROLE_LABELS,
 } from "@/lib/constants";
-import type { AdminEvent } from "@/app/admin/page";
+import { formatDateLong, formatTime, toDateKey } from "@/lib/utils";
 
 export function EventsPanel({ events }: { events: AdminEvent[] }) {
   const [formOpen, setFormOpen] = useState(false);

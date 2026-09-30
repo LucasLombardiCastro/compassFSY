@@ -1,15 +1,16 @@
 "use client";
 
+import { BookOpen, Check, Pencil, X } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { BookOpen, Check, Pencil, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+
 import {
   saveScripture,
   type SaveScriptureState,
 } from "@/app/actions/scripture";
 import { MiniTempleSpinner } from "@/components/brand-logos";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 
 interface ScriptureEditorProps {
   companyId: string;

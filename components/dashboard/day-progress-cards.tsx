@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+
 import { ProgressRing } from "@/components/progress-ring";
 
 export interface DayProgress {

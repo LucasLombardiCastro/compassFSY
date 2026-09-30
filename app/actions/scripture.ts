@@ -1,10 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
 import { getSessionUser, requireCompany } from "@/lib/auth";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { saveScriptureSchema } from "@/lib/validations";
-import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface SaveScriptureState {
   error?: string;

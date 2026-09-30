@@ -1,3 +1,4 @@
+import { AGENDA_LOCATION, AGENDA_SCHEDULE } from "@/lib/agenda-schedule";
 import type {
   ActivityPlan,
   Company,
@@ -6,7 +7,6 @@ import type {
   Profile,
   ProfileRole,
 } from "@/lib/types";
-import { AGENDA_LOCATION, AGENDA_SCHEDULE } from "@/lib/agenda-schedule";
 
 // ---------------------------------------------------------------------------
 // Guest-mode dataset

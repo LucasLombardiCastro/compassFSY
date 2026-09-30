@@ -2,15 +2,16 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import { upsertEvent, type EventActionState } from "@/app/actions/events";
-import { ACTIVITY_TYPES, EVENT_COLORS, TARGET_ROLES } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+
+import { type EventActionState,upsertEvent } from "@/app/actions/events";
 import type { AdminEvent } from "@/app/admin/page";
 import { MiniTempleSpinner } from "@/components/brand-logos";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ACTIVITY_TYPES, EVENT_COLORS, TARGET_ROLES } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 interface EventFormProps {
   event?: AdminEvent;

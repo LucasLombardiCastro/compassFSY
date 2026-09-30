@@ -1,11 +1,12 @@
 "use client";
 
+import { Pencil } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Pencil } from "lucide-react";
+
+import { type LeaderActionState,updateLeader } from "@/app/actions/leaders";
+import { MiniTempleSpinner } from "@/components/brand-logos";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -13,9 +14,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { PROFILE_ROLES } from "@/lib/constants";
-import { updateLeader, type LeaderActionState } from "@/app/actions/leaders";
-import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface LeaderEditDialogProps {
   leader: { id: string; full_name: string; role: string };

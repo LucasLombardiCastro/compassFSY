@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { getSessionUser, isAdminRole } from "@/lib/auth";
+
 import { logout } from "@/app/actions/auth";
 import { AppHeader } from "@/components/app-header";
 import { GuestBanner } from "@/components/guest/guest-banner";
 import { GuestWelcome } from "@/components/guest/guest-welcome";
+import { getSessionUser, isAdminRole } from "@/lib/auth";
 import { GUEST_DISPLAY_NAME } from "@/lib/constants";
 
 export async function AppShell({ children }: { children: ReactNode }) {
