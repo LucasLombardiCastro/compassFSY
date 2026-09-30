@@ -12,7 +12,10 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Compass FSY | Campinas",
+  title: {
+    default: "Compass FSY | Campinas",
+    template: "%s · Compass FSY",
+  },
   description: "Planejamento de atividades — Compass FSY | Campinas",
 };
 

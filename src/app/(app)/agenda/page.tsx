@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { AgendaView } from "@/features/agenda/components/agenda-view";
 import { getSessionUser } from "@/features/auth/session";
 import {
@@ -40,6 +42,8 @@ export interface AgendaEventData {
     isCompleted: boolean;
   }[];
 }
+
+export const metadata: Metadata = { title: "Agenda" };
 
 export default async function AgendaPage() {
   const user = await getSessionUser();

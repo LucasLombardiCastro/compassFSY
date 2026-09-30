@@ -1,10 +1,13 @@
 import { CalendarDays, Sparkles, Users2 } from "lucide-react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { LoginLogo, MiniTemple } from "@/components/shared/brand-logos";
 import { LoginForm } from "@/features/auth/components/login-form";
 import { getSessionUser } from "@/features/auth/session";
 import { createAdminClient } from "@/lib/supabase/admin";
+
+export const metadata: Metadata = { title: "Entrar" };
 
 export default async function LoginPage() {
   const user = await getSessionUser();

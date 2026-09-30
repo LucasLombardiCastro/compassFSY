@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { AdminPanel } from "@/features/admin/components/admin-panel";
@@ -42,6 +43,8 @@ export interface AdminCoordinator {
   full_name: string;
   role: string;
 }
+
+export const metadata: Metadata = { title: "Administração" };
 
 export default async function AdminPage() {
   const user = await getSessionUser();

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getSessionUser, isAdminRole } from "@/features/auth/session";
 import { CompanyDashboard } from "@/features/dashboard/components/company-dashboard";
 import { LeadershipDashboard } from "@/features/dashboard/components/leadership-dashboard";
@@ -24,6 +26,8 @@ import type {
 import { getFsyStartIso } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "Painel" };
 
 export default async function DashboardPage() {
   const user = await getSessionUser();

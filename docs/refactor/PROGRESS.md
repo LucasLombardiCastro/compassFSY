@@ -69,3 +69,9 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ (9 files/39 tests) · build ✅ · knip ✅
 - **Commit:** pending
 - **Risks / doubts:** `lib/types.ts` remains shared (page-local view types still imported from route files); not yet split per feature.
+
+### Phase 4 — code quality (shared action result, headers, metadata) — 2026-09-30
+- **Changed:** added `lib/action-result.ts` (`FormState`) and replaced the five duplicated `*ActionState` interfaces; added security headers + `poweredByHeader: false` to `next.config.mjs`; added a title template in the root layout and `metadata` on `/login`, `/dashboard`, `/agenda`, `/admin`.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
+- **Commit:** pending
+- **Risks / doubts:** build initially failed with "Cannot find module for page: /agenda" while a stale dev server held `.next`; a clean `.next` rebuild passed. A dev server was left running on :3000 by the owner.
