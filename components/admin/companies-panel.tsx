@@ -20,7 +20,10 @@ interface CompaniesPanelProps {
   assistantCoordinators: { id: string; full_name: string }[];
 }
 
-export function CompaniesPanel({ companies, assistantCoordinators }: CompaniesPanelProps) {
+export function CompaniesPanel({
+  companies,
+  assistantCoordinators,
+}: CompaniesPanelProps) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminCompany | undefined>();
   const [pending, startDelete] = useTransition();

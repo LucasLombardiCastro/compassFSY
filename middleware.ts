@@ -22,7 +22,11 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(
-          cookiesToSet: { name: string; value: string; options: CookieOptions }[]
+          cookiesToSet: {
+            name: string;
+            value: string;
+            options: CookieOptions;
+          }[]
         ) {
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
@@ -47,7 +51,9 @@ export async function updateSession(request: NextRequest) {
     : null;
 
   const guestToken = request.cookies.get(GUEST_COOKIE)?.value;
-  const guestSession = guestToken ? await verifyGuestSession(guestToken) : false;
+  const guestSession = guestToken
+    ? await verifyGuestSession(guestToken)
+    : false;
 
   const isAuthenticated =
     Boolean(user) || Boolean(companySession) || guestSession;
@@ -57,7 +63,10 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  if (PROTECTED_ROUTES.some((r) => pathname.startsWith(r)) && !isAuthenticated) {
+  if (
+    PROTECTED_ROUTES.some((r) => pathname.startsWith(r)) &&
+    !isAuthenticated
+  ) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 

@@ -24,7 +24,7 @@ export function DayProgressCards({ days }: { days: DayProgress[] }) {
             damping: 26,
             delay: i * 0.05,
           }}
-          className="flex items-center gap-2.5 rounded-2xl border border-border/60 bg-card p-3 shadow-soft transition-shadow duration-300 hover:shadow-pop sm:gap-3.5"
+          className="shadow-soft hover:shadow-pop flex items-center gap-2.5 rounded-2xl border border-border/60 bg-card p-3 transition-shadow duration-300 sm:gap-3.5"
         >
           <ProgressRing value={day.pct} size={50} stroke={5} />
           <div className="min-w-0">

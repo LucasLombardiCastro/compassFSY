@@ -34,7 +34,9 @@ function planLines(event: AgendaEventData, consultants: string[]): PlanLine[] {
       .slice()
       .sort((a, b) => a.consultantIndex - b.consultantIndex)
       .map((p) => ({
-        name: consultants[p.consultantIndex - 1] ?? `Consultor ${p.consultantIndex}`,
+        name:
+          consultants[p.consultantIndex - 1] ??
+          `Consultor ${p.consultantIndex}`,
         text: p.planningText,
         done: p.isCompleted,
       }));
@@ -105,7 +107,8 @@ export function AgendaExport({
 
 function statusColor(event: AgendaEventData) {
   if (event.requires_planning === false) return "#B6C2C9";
-  const done = event.plans.length > 0 && event.plans.every((p) => p.isCompleted);
+  const done =
+    event.plans.length > 0 && event.plans.every((p) => p.isCompleted);
   return done ? "#6DB344" : "#F68D2E";
 }
 
@@ -151,7 +154,11 @@ function PrintableAgenda({
           <div className="flex items-center gap-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={typeof loginLogoSrc === "string" ? loginLogoSrc : loginLogoSrc.src}
+              src={
+                typeof loginLogoSrc === "string"
+                  ? loginLogoSrc
+                  : loginLogoSrc.src
+              }
               alt="FSY"
               className="h-12 w-auto shrink-0"
             />
@@ -163,7 +170,7 @@ function PrintableAgenda({
                 Agenda de Atividades
               </h1>
               {companyName && (
-                <p className="mt-2 inline-flex items-center rounded-full bg-[#01B6D1]/12 px-3 py-1 font-display text-[13px] font-bold text-[#017A8C]">
+                <p className="bg-[#01B6D1]/12 mt-2 inline-flex items-center rounded-full px-3 py-1 font-display text-[13px] font-bold text-[#017A8C]">
                   {companyName}
                 </p>
               )}

@@ -5,7 +5,10 @@ import { toast } from "sonner";
 import { BookOpen, Check, Pencil, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { saveScripture, type SaveScriptureState } from "@/app/actions/scripture";
+import {
+  saveScripture,
+  type SaveScriptureState,
+} from "@/app/actions/scripture";
 import { MiniTempleSpinner } from "@/components/brand-logos";
 
 interface ScriptureEditorProps {

@@ -1,10 +1,7 @@
 export type ProfileRole = "DIRECTOR" | "COORDINATOR" | "ASSISTANT_COORDINATOR";
 
 export type TargetRole =
-  | "CONSULTANTS"
-  | "ASSISTANT_COORDINATOR"
-  | "COORDINATOR"
-  | "DIRECTOR";
+  "CONSULTANTS" | "ASSISTANT_COORDINATOR" | "COORDINATOR" | "DIRECTOR";
 
 export interface Profile {
   id: string;

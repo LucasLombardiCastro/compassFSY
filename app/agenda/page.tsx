@@ -46,29 +46,37 @@ export default async function AgendaPage() {
   const user = await getSessionUser();
 
   if (!user) {
-    return <AppShell><p className="text-muted-foreground">Sessão expirada.</p></AppShell>;
+    return (
+      <AppShell>
+        <p className="text-muted-foreground">Sessão expirada.</p>
+      </AppShell>
+    );
   }
 
   const admin = createAdminClient();
 
   if (user.type === "COMPANY") {
-    const [eventsRes, consultantsRes, plansRes, companyRes] = await Promise.all([
-      admin.from("events").select("*").order("start_time"),
-      admin
-        .from("company_consultants")
-        .select("*")
-        .eq("company_id", user.companyId)
-        .order("created_at"),
-      admin
-        .from("activity_plans")
-        .select("*")
-        .eq("company_id", user.companyId),
-      admin
-        .from("companies")
-        .select("assistant_coordinator_male_id, assistant_coordinator_female_id")
-        .eq("id", user.companyId)
-        .single(),
-    ]);
+    const [eventsRes, consultantsRes, plansRes, companyRes] = await Promise.all(
+      [
+        admin.from("events").select("*").order("start_time"),
+        admin
+          .from("company_consultants")
+          .select("*")
+          .eq("company_id", user.companyId)
+          .order("created_at"),
+        admin
+          .from("activity_plans")
+          .select("*")
+          .eq("company_id", user.companyId),
+        admin
+          .from("companies")
+          .select(
+            "assistant_coordinator_male_id, assistant_coordinator_female_id"
+          )
+          .eq("id", user.companyId)
+          .single(),
+      ]
+    );
 
     const events = (eventsRes.data ?? []).filter((e) =>
       e.target_roles.includes("CONSULTANTS")
@@ -175,7 +183,9 @@ export default async function AgendaPage() {
     profiles = (profilesRes.data ?? []) as Profile[];
   }
 
-  const ownEvents = allEvents.filter((e) => e.target_roles.includes(targetRole));
+  const ownEvents = allEvents.filter((e) =>
+    e.target_roles.includes(targetRole)
+  );
   const ownData: AgendaEventData[] = ownEvents.map((e) => {
     const plan = myPlans.find((p) => p.event_id === e.id);
     return {

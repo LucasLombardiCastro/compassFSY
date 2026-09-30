@@ -232,7 +232,9 @@ function GroupList({
                     </span>
                   ))}
                 {group.subtitle.filter((s) => s !== "CAs").length > 5 && (
-                  <span>+{group.subtitle.filter((s) => s !== "CAs").length - 5}</span>
+                  <span>
+                    +{group.subtitle.filter((s) => s !== "CAs").length - 5}
+                  </span>
                 )}
               </span>
             )}
@@ -388,7 +390,9 @@ function ActivityDetail({ event }: { event: PlanEvent }) {
           </span>
           <span className="text-border">•</span>
           <SoftBadge
-            color={activityTypeColor(event.is_separated ? "SEPARATED" : "JOINT")}
+            color={activityTypeColor(
+              event.is_separated ? "SEPARATED" : "JOINT"
+            )}
           >
             {activityTypeLabel(event.is_separated ? "SEPARATED" : "JOINT")}
           </SoftBadge>
@@ -402,7 +406,7 @@ function ActivityDetail({ event }: { event: PlanEvent }) {
             className="overflow-hidden rounded-2xl border border-border/60 bg-card"
           >
             <div className="flex items-center gap-2.5 border-b border-border/50 bg-muted/30 px-3.5 py-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full brand-gradient text-[11px] font-bold text-brand-ink">
+              <span className="brand-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-brand-ink">
                 {initials(plan.consultantName)}
               </span>
               <span className="min-w-0 flex-1 truncate text-sm font-semibold">

@@ -26,7 +26,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
-      <body className={`${jakarta.variable} font-sans min-h-dvh`}>
+      <body className={`${jakarta.variable} min-h-dvh font-sans`}>
         {children}
         <Toaster />
       </body>

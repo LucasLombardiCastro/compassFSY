@@ -39,10 +39,10 @@ export function AppHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="container max-w-5xl flex h-16 items-center justify-between">
+      <div className="container flex h-16 max-w-5xl items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl shadow-pop">
+            <span className="shadow-pop flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl">
               <MiniTemple className="h-full w-full rounded-xl object-cover" />
             </span>
             <span className="text-lg tracking-tight text-foreground">
@@ -52,7 +52,7 @@ export function AppHeader({
               </span>
             </span>
           </Link>
-          <nav className="hidden sm:flex items-center gap-1">
+          <nav className="hidden items-center gap-1 sm:flex">
             {links.map(({ href, label }) => {
               const active = pathname.startsWith(href);
               return (
@@ -71,7 +71,11 @@ export function AppHeader({
                     <motion.span
                       layoutId="nav-underline-desktop"
                       className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-cyanStrong"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 32,
+                      }}
                     />
                   )}
                 </Link>
@@ -87,7 +91,7 @@ export function AppHeader({
               <span className="sm:hidden">Visitante</span>
             </span>
           ) : (
-            <span className="hidden sm:block text-sm text-muted-foreground">
+            <span className="hidden text-sm text-muted-foreground sm:block">
               {displayName}
             </span>
           )}
@@ -104,7 +108,7 @@ export function AppHeader({
         </div>
       </div>
 
-      <nav className="sm:hidden flex items-center gap-1 overflow-x-auto px-4 pb-2">
+      <nav className="flex items-center gap-1 overflow-x-auto px-4 pb-2 sm:hidden">
         {links.map(({ href, label, icon: Icon }) => {
           const active = pathname.startsWith(href);
           return (
@@ -112,7 +116,7 @@ export function AppHeader({
               key={href}
               href={href}
               className={cn(
-                "relative flex items-center gap-1.5 px-3.5 py-2 text-sm whitespace-nowrap",
+                "relative flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 text-sm",
                 active
                   ? "font-semibold text-brand-cyanStrong"
                   : "text-muted-foreground"

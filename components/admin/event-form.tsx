@@ -120,7 +120,7 @@ export function EventForm({ event, onClose }: EventFormProps) {
               className={cn(
                 "h-9 w-9 rounded-full transition-transform hover:scale-110",
                 color === c.value &&
-                  "ring-2 ring-offset-2 ring-offset-background ring-foreground/40"
+                  "ring-2 ring-foreground/40 ring-offset-2 ring-offset-background"
               )}
               style={{ backgroundColor: c.value }}
             />
@@ -134,7 +134,7 @@ export function EventForm({ event, onClose }: EventFormProps) {
           {TARGET_ROLES.map((r) => (
             <label
               key={r.value}
-              className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/10"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary/10"
             >
               <Checkbox
                 name="targetRoles"

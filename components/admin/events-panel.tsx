@@ -90,7 +90,7 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
             transition={{ duration: 0.25, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <Card className="border-border/60 shadow-soft">
+            <Card className="shadow-soft border-border/60">
               <CardContent className="p-5">
                 <p className="mb-4 font-display text-sm font-bold uppercase tracking-widest text-brand-magenta">
                   {editing ? "Editar atividade" : "Nova atividade"}
@@ -141,7 +141,9 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
                           {ROLE_LABELS[r] ?? r}
                         </SoftBadge>
                       ))}
-                      <SoftBadge color={activityTypeColor(eventActivityType(event))}>
+                      <SoftBadge
+                        color={activityTypeColor(eventActivityType(event))}
+                      >
                         {activityTypeLabel(eventActivityType(event))}
                       </SoftBadge>
                     </div>

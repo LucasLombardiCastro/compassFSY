@@ -116,7 +116,7 @@ function StatTile({
   const inner = (
     <div
       className={cn(
-        "relative h-full overflow-hidden rounded-2xl border border-border/60 p-3 shadow-soft sm:p-5",
+        "shadow-soft relative h-full overflow-hidden rounded-2xl border border-border/60 p-3 sm:p-5",
         gradient
       )}
     >
@@ -183,7 +183,7 @@ function CompanyProgressRow({
         damping: 26,
         delay: index * 0.04,
       }}
-      className="flex w-full items-center gap-2.5 rounded-2xl border border-border/60 bg-card p-3 text-left shadow-soft transition-shadow duration-300 hover:shadow-pop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3.5 sm:p-3.5"
+      className="shadow-soft hover:shadow-pop flex w-full items-center gap-2.5 rounded-2xl border border-border/60 bg-card p-3 text-left transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-3.5 sm:p-3.5"
     >
       <ProgressRing value={pct} color={color} size={52} stroke={5} />
       <div className="min-w-0 flex-1">
@@ -239,7 +239,9 @@ function companyCompletion(
   const completedEventIds = new Set(
     companyPlans.filter((p) => p.is_completed).map((p) => p.event_id)
   );
-  const completed = companyEvents.filter((e) => completedEventIds.has(e.id)).length;
+  const completed = companyEvents.filter((e) =>
+    completedEventIds.has(e.id)
+  ).length;
   const total = companyEvents.length;
   return total === 0 ? 100 : Math.round((completed / total) * 100);
 }
@@ -270,9 +272,7 @@ export function LeadershipDashboard({
     (e) => e.target_roles.includes("CONSULTANTS") && e.requires_planning
   );
 
-  const coordinatorById = new Map(
-    coordinators.map((c) => [c.id, c.full_name])
-  );
+  const coordinatorById = new Map(coordinators.map((c) => [c.id, c.full_name]));
   const groupById = new Map(companyGroups.map((g) => [g.id, g]));
 
   const rows = companies.map((company) => {
@@ -299,8 +299,8 @@ export function LeadershipDashboard({
   const visibleRows = showAllCompanies ? sortedRows : sortedRows.slice(0, 5);
 
   return (
-    <div className="space-y-6 animate-fade-up">
-      <div className="relative overflow-hidden rounded-3xl border border-border/60 p-6 shadow-soft sm:p-7">
+    <div className="animate-fade-up space-y-6">
+      <div className="shadow-soft relative overflow-hidden rounded-3xl border border-border/60 p-6 sm:p-7">
         <div className="mesh-gradient animate-aurora absolute inset-0" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
@@ -394,7 +394,7 @@ export function LeadershipDashboard({
                 <button
                   type="button"
                   onClick={() => setShowAllCompanies((v) => !v)}
-                  className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card px-4 py-2 text-sm font-semibold text-muted-foreground shadow-soft transition-colors hover:text-foreground"
+                  className="shadow-soft flex items-center gap-1.5 rounded-full border border-border/60 bg-card px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {showAllCompanies ? (
                     <>

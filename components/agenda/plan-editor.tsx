@@ -8,7 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { savePlan, toggleCompleted, type SavePlanState } from "@/app/actions/plans";
+import {
+  savePlan,
+  toggleCompleted,
+  type SavePlanState,
+} from "@/app/actions/plans";
 import { cn } from "@/lib/utils";
 import { MiniTempleSpinner } from "@/components/brand-logos";
 
@@ -36,7 +40,10 @@ export function PlanEditor({
   const [value, setValue] = useState(initialText);
   const [baseline, setBaseline] = useState(initialText);
   const [checked, setChecked] = useState(initialCompleted);
-  const [state, action, pending] = useActionState(savePlan, {} as SavePlanState);
+  const [state, action, pending] = useActionState(
+    savePlan,
+    {} as SavePlanState
+  );
   const prev = useRef(state);
   const valueRef = useRef(value);
   valueRef.current = value;
@@ -97,7 +104,7 @@ export function PlanEditor({
           "Descreva o que os consultores irão fazer nessa atividade"
         }
         className={cn(
-          "min-h-[64px] max-h-[160px] w-full resize-none overflow-y-auto rounded-2xl border border-border/70 bg-background px-4 py-3.5 text-[15px] leading-relaxed",
+          "max-h-[160px] min-h-[64px] w-full resize-none overflow-y-auto rounded-2xl border border-border/70 bg-background px-4 py-3.5 text-[15px] leading-relaxed",
           "placeholder:text-muted-foreground/60",
           "focus-visible:border-brand-cyanStrong/50 focus-visible:ring-2 focus-visible:ring-brand-cyan/25 focus-visible:ring-offset-0",
           "transition-all duration-200"

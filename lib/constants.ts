@@ -41,9 +41,21 @@ export const TARGET_ROLES = [
 export type ActivityTypeValue = "JOINT" | "SEPARATED" | "NONE";
 
 export const ACTIVITY_TYPES = [
-  { value: "JOINT", label: "Junto", description: "Um único planejamento para toda a companhia" },
-  { value: "SEPARATED", label: "Separado", description: "Planejamento individual por consultor" },
-  { value: "NONE", label: "Sem planejamento", description: "Só aparece na agenda (ex.: jantar, dormir)" },
+  {
+    value: "JOINT",
+    label: "Junto",
+    description: "Um único planejamento para toda a companhia",
+  },
+  {
+    value: "SEPARATED",
+    label: "Separado",
+    description: "Planejamento individual por consultor",
+  },
+  {
+    value: "NONE",
+    label: "Sem planejamento",
+    description: "Só aparece na agenda (ex.: jantar, dormir)",
+  },
 ] as const;
 
 export const ROLE_LABELS: Record<string, string> = {
@@ -55,7 +67,10 @@ export const ROLE_LABELS: Record<string, string> = {
 };
 
 export function eventColorLabel(hex: string) {
-  return EVENT_COLORS.find((c) => c.value.toLowerCase() === hex.toLowerCase())?.label ?? hex;
+  return (
+    EVENT_COLORS.find((c) => c.value.toLowerCase() === hex.toLowerCase())
+      ?.label ?? hex
+  );
 }
 
 export function eventActivityType(event: {
@@ -89,5 +104,3 @@ export const ROLE_COLORS: Record<string, string> = {
   CONSULTANTS: "#01B6D1",
   COMPANY: "#01B6D1",
 };
-
-

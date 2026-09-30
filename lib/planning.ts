@@ -46,9 +46,7 @@ export function buildCompanyPlanGroups(
       subtitle: consultants,
       scripture: company.scripture,
       events: companyEvents.map((e) => {
-        const indices = e.is_separated
-          ? consultants.map((_, i) => i + 1)
-          : [0];
+        const indices = e.is_separated ? consultants.map((_, i) => i + 1) : [0];
         const slots: PlanSlot[] = indices.map((idx) => {
           const plan = companyPlans.find(
             (p) => p.event_id === e.id && p.consultant_index === idx
@@ -56,7 +54,9 @@ export function buildCompanyPlanGroups(
           return {
             consultantIndex: idx,
             consultantName:
-              idx === 0 ? company.name : consultants[idx - 1] ?? `Consultor ${idx}`,
+              idx === 0
+                ? company.name
+                : (consultants[idx - 1] ?? `Consultor ${idx}`),
             planningText: plan?.planning_text ?? "",
             isCompleted: plan?.is_completed ?? false,
           };
@@ -83,7 +83,8 @@ export function buildAssistantCoordinatorGroups(
   plans: ActivityPlan[]
 ): PlanGroup[] {
   const assistantEvents = events.filter(
-    (e) => e.target_roles.includes("ASSISTANT_COORDINATOR") && e.requires_planning
+    (e) =>
+      e.target_roles.includes("ASSISTANT_COORDINATOR") && e.requires_planning
   );
 
   return assistants.map((a) => {

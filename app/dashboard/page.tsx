@@ -30,7 +30,11 @@ export default async function DashboardPage() {
   const user = await getSessionUser();
 
   if (!user) {
-    return <AppShell><p className="text-muted-foreground">Sessão expirada.</p></AppShell>;
+    return (
+      <AppShell>
+        <p className="text-muted-foreground">Sessão expirada.</p>
+      </AppShell>
+    );
   }
 
   if (user.type === "COMPANY") {

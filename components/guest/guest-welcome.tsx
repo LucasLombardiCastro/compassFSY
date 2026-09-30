@@ -149,7 +149,7 @@ export function GuestWelcome() {
             exit={{ opacity: 0, scale: 0.8, y: 12 }}
             onClick={() => setOpen(true)}
             title="Rever o tour do modo visitante"
-            className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-ink text-white shadow-pop transition-transform hover:scale-105"
+            className="shadow-pop fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-ink text-white transition-transform hover:scale-105"
           >
             <HelpCircle className="h-6 w-6" />
           </motion.button>
@@ -163,7 +163,7 @@ export function GuestWelcome() {
           else setOpen(true);
         }}
       >
-        <DialogContent className="max-h-[92dvh] max-w-2xl gap-0 overflow-y-auto rounded-3xl border-0 p-0 shadow-pop sm:rounded-3xl">
+        <DialogContent className="shadow-pop max-h-[92dvh] max-w-2xl gap-0 overflow-y-auto rounded-3xl border-0 p-0 sm:rounded-3xl">
           <DialogTitle className="sr-only">Tour do Modo Visitante</DialogTitle>
           <DialogDescription className="sr-only">
             Um tour passo a passo pelas funcionalidades do Compass FSY. Todos os
@@ -174,11 +174,11 @@ export function GuestWelcome() {
             <div className="mesh-gradient animate-aurora absolute inset-0" />
             <div className="dot-grid absolute inset-0 opacity-10" />
             <div className="animate-float pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-brand-cyan/40 blur-3xl" />
-            <div className="animate-drift pointer-events-none absolute -left-12 -bottom-12 h-40 w-40 rounded-full bg-brand-magenta/30 blur-3xl" />
+            <div className="animate-drift pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-brand-magenta/30 blur-3xl" />
 
             <div className="relative flex items-center justify-between gap-3 px-6 pb-4 pr-12 pt-6 sm:px-8 sm:pr-14">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-pop">
+                <span className="shadow-pop flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white">
                   <MiniTemple className="h-full w-full rounded-2xl object-cover" />
                 </span>
                 <div>
@@ -190,14 +190,14 @@ export function GuestWelcome() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-brand-ink shadow-soft backdrop-blur">
+              <span className="shadow-soft inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-brand-ink backdrop-blur">
                 Modo Visitante
               </span>
             </div>
 
             <div className="relative h-1.5 w-full bg-white/40">
               <motion.div
-                className="h-full brand-gradient"
+                className="brand-gradient h-full"
                 initial={false}
                 animate={{
                   width: `${((step + 1) / STEPS.length) * 100}%`,
@@ -305,8 +305,13 @@ function StepBody({ step }: { step: Step }) {
       <motion.span
         initial={{ scale: 0.7, rotate: -8 }}
         animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.05 }}
-        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl shadow-soft"
+        transition={{
+          type: "spring",
+          stiffness: 260,
+          damping: 18,
+          delay: 0.05,
+        }}
+        className="shadow-soft flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl"
         style={{ backgroundColor: `${step.accent}22`, color: step.accent }}
       >
         <Icon className="h-8 w-8" />

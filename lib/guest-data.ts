@@ -61,7 +61,8 @@ const COMPANY_SEEDS: CompanySeed[] = [
   },
   {
     name: "Companhia Luz",
-    scripture: "Vós sois a luz do mundo; não se pode esconder uma cidade edificada sobre um monte.",
+    scripture:
+      "Vós sois a luz do mundo; não se pode esconder uma cidade edificada sobre um monte.",
     consultants: ["Felipe Gomes", "Larissa Cardoso", "Rafael Moreira"],
     male: 7,
     female: 6,
@@ -75,7 +76,8 @@ const COMPANY_SEEDS: CompanySeed[] = [
   },
   {
     name: "Companhia Esperança",
-    scripture: "Porque eu bem sei os pensamentos que tenho a vosso respeito, pensamentos de paz.",
+    scripture:
+      "Porque eu bem sei os pensamentos que tenho a vosso respeito, pensamentos de paz.",
     consultants: ["Bruno Carvalho", "Natália Santos", "Caio Mendes"],
     male: 7,
     female: 8,

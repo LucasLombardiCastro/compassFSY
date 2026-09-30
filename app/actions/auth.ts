@@ -38,7 +38,10 @@ export async function loginCompany(
     return { error: "Companhia não encontrada" };
   }
 
-  const valid = await bcrypt.compare(parsed.data.password, company.password_hash);
+  const valid = await bcrypt.compare(
+    parsed.data.password,
+    company.password_hash
+  );
   if (!valid) {
     return { error: "Senha incorreta" };
   }

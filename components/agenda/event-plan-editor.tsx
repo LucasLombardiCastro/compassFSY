@@ -85,7 +85,7 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
               transition={{ duration: 0.3, delay: i * 0.05 }}
             >
               <div className="mb-3 flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full brand-gradient text-xs font-bold text-brand-ink">
+                <span className="brand-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-brand-ink">
                   {initials(name)}
                 </span>
                 <div className="min-w-0">

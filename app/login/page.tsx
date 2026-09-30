@@ -16,8 +16,8 @@ export default async function LoginPage() {
     .order("name", { ascending: true });
 
   return (
-    <div className="min-h-dvh grid lg:grid-cols-[1.1fr_1fr]">
-      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-brand-ink p-12 text-white">
+    <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-brand-ink p-12 text-white lg:flex">
         <div className="brand-gradient absolute inset-0 opacity-90" />
         <div className="dot-grid absolute inset-0 opacity-20 mix-blend-overlay" />
         <div className="animate-float pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full bg-brand-cyan/30 blur-3xl" />
@@ -25,7 +25,7 @@ export default async function LoginPage() {
         <div className="animate-drift-slow pointer-events-none absolute right-10 top-10 h-24 w-24 rounded-full bg-brand-green/30 blur-xl" />
 
         <div className="relative flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-pop">
+          <span className="shadow-pop flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white">
             <MiniTemple className="h-full w-full rounded-2xl object-cover" />
           </span>
           <span>
@@ -39,12 +39,13 @@ export default async function LoginPage() {
         </div>
 
         <div className="relative max-w-md">
-          <h1 className="font-display text-4xl font-black leading-[1.08] text-balance">
+          <h1 className="text-balance font-display text-4xl font-black leading-[1.08]">
             Planeje seu dia a dia do{" "}
             <span className="font-medium italic">FSY Campinas 2027</span>.
           </h1>
           <p className="mt-4 text-white/80">
-            Organize sua agenda nos dias do evento e acompanhe o planejamento tudo em um único lugar.
+            Organize sua agenda nos dias do evento e acompanhe o planejamento
+            tudo em um único lugar.
           </p>
 
           <ul className="mt-8 space-y-3">
@@ -74,7 +75,10 @@ export default async function LoginPage() {
             <LoginLogo className="h-auto w-72 max-w-full sm:w-80" />
           </div>
           <LoginForm
-            companies={(companies ?? []).map((c) => ({ id: c.id, name: c.name }))}
+            companies={(companies ?? []).map((c) => ({
+              id: c.id,
+              name: c.name,
+            }))}
           />
         </div>
       </main>

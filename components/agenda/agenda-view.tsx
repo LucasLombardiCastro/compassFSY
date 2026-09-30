@@ -356,10 +356,7 @@ function DayCalendar({
 
   return (
     <div className="flex w-full">
-      <div
-        className="relative w-12 shrink-0"
-        style={{ height: totalHeight }}
-      >
+      <div className="relative w-12 shrink-0" style={{ height: totalHeight }}>
         {hourMarks.map((m) => (
           <div
             key={m}
@@ -403,7 +400,7 @@ function DayCalendar({
               type="button"
               onClick={() => onSelect(event)}
               title={event.title}
-              className="group absolute overflow-hidden border-l-[3px] px-2 py-1 text-left transition-all hover:z-20 hover:shadow-pop focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="hover:shadow-pop group absolute overflow-hidden border-l-[3px] px-2 py-1 text-left transition-all hover:z-20 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{
                 top: top + 1,
                 height: height - 2,
@@ -491,10 +488,10 @@ function EventCard({
         className={cn(
           "relative overflow-hidden transition-shadow",
           !needsPlanning
-            ? "border-border/60 shadow-soft"
+            ? "shadow-soft border-border/60"
             : open
-              ? "border-border/60 shadow-pop"
-              : "border-border/60 shadow-soft hover:shadow-pop"
+              ? "shadow-pop border-border/60"
+              : "shadow-soft hover:shadow-pop border-border/60"
         )}
       >
         <span
@@ -506,7 +503,11 @@ function EventCard({
         />
         <CardContent className="relative p-3.5 pl-4">
           {needsPlanning ? (
-            <button type="button" onClick={onToggle} className="w-full text-left">
+            <button
+              type="button"
+              onClick={onToggle}
+              className="w-full text-left"
+            >
               <EventSummary event={event} />
             </button>
           ) : (
@@ -526,7 +527,10 @@ function EventCard({
                 >
                   <div className="pt-4">
                     {canEdit ? (
-                      <EventPlanEditor event={event} consultants={consultants} />
+                      <EventPlanEditor
+                        event={event}
+                        consultants={consultants}
+                      />
                     ) : (
                       <p className="text-sm text-muted-foreground">
                         Somente visualização.

@@ -4,10 +4,7 @@ import { cn } from "@/lib/utils";
 export function WarningNotebook({ className }: { className?: string }) {
   return (
     <span
-      className={cn(
-        "relative inline-block shrink-0 text-amber-500",
-        className
-      )}
+      className={cn("relative inline-block shrink-0 text-amber-500", className)}
       title="Aguardando planejamento"
     >
       <NotebookText className="h-full w-full" />

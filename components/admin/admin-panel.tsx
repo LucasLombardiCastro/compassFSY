@@ -18,7 +18,11 @@ import { BackupButton } from "@/components/admin/backup-button";
 import { LeaderForm } from "@/components/admin/leader-form";
 import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
 import { ROLE_LABELS } from "@/lib/constants";
-import type { AdminCompany, AdminCoordinator, AdminEvent } from "@/app/admin/page";
+import type {
+  AdminCompany,
+  AdminCoordinator,
+  AdminEvent,
+} from "@/app/admin/page";
 
 interface AdminPanelProps {
   companies: AdminCompany[];
@@ -52,13 +56,15 @@ export function AdminPanel({
   }, [companies]);
 
   return (
-    <div className="space-y-6 animate-fade-up">
+    <div className="animate-fade-up space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
             Administração
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight">Painel Admin</h1>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight">
+            Painel Admin
+          </h1>
           <p className="text-muted-foreground">
             Gestão de companhias, eventos e coordenação
           </p>
@@ -67,16 +73,25 @@ export function AdminPanel({
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1 bg-muted">
-          <TabsTrigger value="companies" className="min-h-[44px] gap-2 rounded-full">
+        <TabsList className="h-auto w-full flex-wrap justify-start gap-1 bg-muted p-1">
+          <TabsTrigger
+            value="companies"
+            className="min-h-[44px] gap-2 rounded-full"
+          >
             <Building2 className="h-4 w-4" />
             Companhias
           </TabsTrigger>
-          <TabsTrigger value="events" className="min-h-[44px] gap-2 rounded-full">
+          <TabsTrigger
+            value="events"
+            className="min-h-[44px] gap-2 rounded-full"
+          >
             <CalendarClock className="h-4 w-4" />
             Eventos
           </TabsTrigger>
-          <TabsTrigger value="coordinators" className="min-h-[44px] gap-2 rounded-full">
+          <TabsTrigger
+            value="coordinators"
+            className="min-h-[44px] gap-2 rounded-full"
+          >
             <Users className="h-4 w-4" />
             Liderança
           </TabsTrigger>
@@ -98,7 +113,10 @@ export function AdminPanel({
             <p className="text-sm text-muted-foreground">
               {coordinators.length} liderança(s) cadastrada(s)
             </p>
-            <Button onClick={() => setLeaderOpen(true)} className="gap-2 rounded-full">
+            <Button
+              onClick={() => setLeaderOpen(true)}
+              className="gap-2 rounded-full"
+            >
               <Plus className="h-4 w-4" />
               Adicionar líder
             </Button>
@@ -116,14 +134,20 @@ export function AdminPanel({
                   <div>
                     <p className="font-medium">{c.full_name}</p>
                     <p className="text-sm text-muted-foreground">
-                      {assignment.get(c.id)?.length ?? 0} companhia(s) atribuída(s)
+                      {assignment.get(c.id)?.length ?? 0} companhia(s)
+                      atribuída(s)
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="flex flex-col items-end gap-1">
-                      <Badge variant="outline">{ROLE_LABELS[c.role] ?? c.role}</Badge>
+                      <Badge variant="outline">
+                        {ROLE_LABELS[c.role] ?? c.role}
+                      </Badge>
                       {(assignment.get(c.id) ?? []).map((name) => (
-                        <span key={name} className="text-xs text-muted-foreground">
+                        <span
+                          key={name}
+                          className="text-xs text-muted-foreground"
+                        >
                           {name}
                         </span>
                       ))}

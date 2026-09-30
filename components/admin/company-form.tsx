@@ -6,7 +6,10 @@ import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { upsertCompany, type CompanyActionState } from "@/app/actions/companies";
+import {
+  upsertCompany,
+  type CompanyActionState,
+} from "@/app/actions/companies";
 import type { AdminCompany } from "@/app/admin/page";
 import { MiniTempleSpinner } from "@/components/brand-logos";
 
@@ -21,7 +24,11 @@ interface CompanyFormProps {
   onClose: () => void;
 }
 
-export function CompanyForm({ company, coordinators, onClose }: CompanyFormProps) {
+export function CompanyForm({
+  company,
+  coordinators,
+  onClose,
+}: CompanyFormProps) {
   const [names, setNames] = useState<string[]>(
     company ? (company.consultants.length ? company.consultants : [""]) : [""]
   );
@@ -88,7 +95,9 @@ export function CompanyForm({ company, coordinators, onClose }: CompanyFormProps
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => setNames((prev) => prev.filter((_, idx) => idx !== i))}
+              onClick={() =>
+                setNames((prev) => prev.filter((_, idx) => idx !== i))
+              }
               disabled={names.length === 1}
             >
               <Trash2 className="h-4 w-4" />

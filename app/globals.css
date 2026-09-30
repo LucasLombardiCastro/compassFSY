@@ -55,7 +55,7 @@
       ),
       radial-gradient(
         900px 460px at -12% 108%,
-        hsl(var(--brand-magenta) / 0.10),
+        hsl(var(--brand-magenta) / 0.1),
         transparent 55%
       ),
       radial-gradient(
@@ -120,14 +120,15 @@
   }
   .dot-grid {
     background-image: radial-gradient(
-      hsl(var(--ink) / 0.10) 1px,
+      hsl(var(--ink) / 0.1) 1px,
       transparent 1px
     );
     background-size: 22px 22px;
   }
   .mesh-gradient {
     background-color: hsl(var(--background));
-    background-image: radial-gradient(
+    background-image:
+      radial-gradient(
         75% 70% at 85% 8%,
         hsl(var(--brand-cyan) / 0.6),
         transparent 60%

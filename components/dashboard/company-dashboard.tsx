@@ -81,8 +81,8 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
   const fsyStartIso = getFsyStartIso(companyEvents);
 
   return (
-    <div className="space-y-10 animate-fade-up">
-      <div className="relative overflow-hidden rounded-3xl border border-border/60 p-6 shadow-soft sm:p-8">
+    <div className="animate-fade-up space-y-10">
+      <div className="shadow-soft relative overflow-hidden rounded-3xl border border-border/60 p-6 sm:p-8">
         <div className="mesh-gradient animate-aurora absolute inset-0" />
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -129,7 +129,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
               {consultants.map((c) => (
                 <div
                   key={c.id}
-                  className="flex flex-col items-center gap-2 rounded-2xl border border-border/60 bg-card px-2 py-4 text-center shadow-soft"
+                  className="shadow-soft flex flex-col items-center gap-2 rounded-2xl border border-border/60 bg-card px-2 py-4 text-center"
                 >
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-cyan/25 text-brand-cyanStrong">
                     <UserRound className="h-7 w-7" />

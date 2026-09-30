@@ -25,7 +25,12 @@ export async function upsertEvent(
     .getAll("targetRoles")
     .map((v) => String(v))
     .filter((v) =>
-      ["CONSULTANTS", "ASSISTANT_COORDINATOR", "COORDINATOR", "DIRECTOR"].includes(v)
+      [
+        "CONSULTANTS",
+        "ASSISTANT_COORDINATOR",
+        "COORDINATOR",
+        "DIRECTOR",
+      ].includes(v)
     );
 
   const parsed = eventUpsertSchema.safeParse({

@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { isGuestUser, requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { companyUpsertSchema, assignCoordinatorSchema } from "@/lib/validations";
+import {
+  companyUpsertSchema,
+  assignCoordinatorSchema,
+} from "@/lib/validations";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 
 export interface CompanyActionState {
@@ -31,8 +34,10 @@ export async function upsertCompany(
     name: formData.get("name"),
     password: formData.get("password") || undefined,
     consultantNames,
-    assistantCoordinatorMaleId: formData.get("assistantCoordinatorMaleId") || null,
-    assistantCoordinatorFemaleId: formData.get("assistantCoordinatorFemaleId") || null,
+    assistantCoordinatorMaleId:
+      formData.get("assistantCoordinatorMaleId") || null,
+    assistantCoordinatorFemaleId:
+      formData.get("assistantCoordinatorFemaleId") || null,
   });
 
   if (!parsed.success) {
@@ -56,7 +61,8 @@ export async function upsertCompany(
 
     const { error } = await admin.from("companies").update(update).eq("id", id);
     if (error) {
-      if (error.code === "23505") return { error: "Já existe uma companhia com este nome." };
+      if (error.code === "23505")
+        return { error: "Já existe uma companhia com este nome." };
       return { error: "Não foi possível atualizar a companhia." };
     }
     companyId = id;
@@ -68,13 +74,15 @@ export async function upsertCompany(
         name: companyData.name,
         password_hash: await bcrypt.hash(password, 10),
         assistant_coordinator_male_id: companyData.assistantCoordinatorMaleId,
-        assistant_coordinator_female_id: companyData.assistantCoordinatorFemaleId,
+        assistant_coordinator_female_id:
+          companyData.assistantCoordinatorFemaleId,
       })
       .select("id")
       .single();
 
     if (error) {
-      if (error.code === "23505") return { error: "Já existe uma companhia com este nome." };
+      if (error.code === "23505")
+        return { error: "Já existe uma companhia com este nome." };
       return { error: "Não foi possível criar a companhia." };
     }
     companyId = created.id;
@@ -116,9 +124,11 @@ export async function updateConsultants(
 
   const admin = createAdminClient();
   await admin.from("company_consultants").delete().eq("company_id", companyId);
-  const { error } = await admin.from("company_consultants").insert(
-    names.map((name) => ({ company_id: companyId, consultant_name: name }))
-  );
+  const { error } = await admin
+    .from("company_consultants")
+    .insert(
+      names.map((name) => ({ company_id: companyId, consultant_name: name }))
+    );
 
   if (error) return { error: "Não foi possível salvar os consultores." };
 
@@ -152,8 +162,10 @@ export async function assignCoordinator(
 
   const parsed = assignCoordinatorSchema.safeParse({
     companyId: formData.get("companyId"),
-    assistantCoordinatorMaleId: formData.get("assistantCoordinatorMaleId") || null,
-    assistantCoordinatorFemaleId: formData.get("assistantCoordinatorFemaleId") || null,
+    assistantCoordinatorMaleId:
+      formData.get("assistantCoordinatorMaleId") || null,
+    assistantCoordinatorFemaleId:
+      formData.get("assistantCoordinatorFemaleId") || null,
   });
 
   if (!parsed.success) {

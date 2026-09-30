@@ -23,9 +23,8 @@ export async function triggerBackup(
 
   // Reautentica o usuário (e-mail + senha) antes de gastar minutos do GitHub Actions.
   const admin = createAdminClient();
-  const { data: userData, error: userError } = await admin.auth.admin.getUserById(
-    staff.profileId
-  );
+  const { data: userData, error: userError } =
+    await admin.auth.admin.getUserById(staff.profileId);
   const email = userData?.user?.email;
   if (userError || !email) {
     return { error: "Não foi possível identificar sua conta." };

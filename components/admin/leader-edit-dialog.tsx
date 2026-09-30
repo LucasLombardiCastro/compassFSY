@@ -90,7 +90,10 @@ export function LeaderEditDialog({ leader }: LeaderEditDialogProps) {
 
           <div className="space-y-2">
             <Label htmlFor="editPassword">
-              Nova senha <span className="font-normal text-muted-foreground">(opcional)</span>
+              Nova senha{" "}
+              <span className="font-normal text-muted-foreground">
+                (opcional)
+              </span>
             </Label>
             <Input
               id="editPassword"

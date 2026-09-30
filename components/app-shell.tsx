@@ -15,9 +15,10 @@ export async function AppShell({ children }: { children: ReactNode }) {
     ? GUEST_DISPLAY_NAME
     : user?.type === "COMPANY"
       ? user.companyName
-      : user?.fullName ?? "Liderança";
+      : (user?.fullName ?? "Liderança");
 
-  const isAdmin = isGuest || (user?.type === "PROFILE" && isAdminRole(user.role));
+  const isAdmin =
+    isGuest || (user?.type === "PROFILE" && isAdminRole(user.role));
 
   return (
     <div className="min-h-dvh">
