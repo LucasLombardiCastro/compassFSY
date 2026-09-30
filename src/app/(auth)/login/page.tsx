@@ -1,0 +1,91 @@
+import { CalendarDays, Sparkles, Users2 } from "lucide-react";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+
+import { LoginLogo, MiniTemple } from "@/components/shared/brand-logos";
+import { LoginForm } from "@/features/auth/components/login-form";
+import { getSessionUser } from "@/features/auth/session";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+export const metadata: Metadata = { title: "Entrar" };
+
+export default async function LoginPage() {
+  const user = await getSessionUser();
+  if (user) redirect("/dashboard");
+
+  const admin = createAdminClient();
+  const { data: companies } = await admin
+    .from("companies")
+    .select("id, name")
+    .order("name", { ascending: true });
+
+  return (
+    <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-brand-ink p-12 text-white lg:flex">
+        <div className="brand-gradient absolute inset-0 opacity-90" />
+        <div className="dot-grid absolute inset-0 opacity-20 mix-blend-overlay" />
+        <div className="animate-float pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full bg-brand-cyan/30 blur-3xl" />
+        <div className="animate-drift pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-brand-magenta/30 blur-3xl" />
+        <div className="animate-drift-slow pointer-events-none absolute right-10 top-10 h-24 w-24 rounded-full bg-brand-green/30 blur-xl" />
+
+        <div className="relative flex items-center gap-3">
+          <span className="shadow-pop flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white">
+            <MiniTemple className="h-full w-full rounded-2xl object-cover" />
+          </span>
+          <span>
+            <span className="block font-display text-xl font-bold leading-none">
+              Compass FSY
+            </span>
+            <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+              Campinas
+            </span>
+          </span>
+        </div>
+
+        <div className="relative max-w-md">
+          <h1 className="text-balance font-display text-4xl font-black leading-[1.08]">
+            Planeje seu dia a dia do{" "}
+            <span className="font-medium italic">FSY Campinas 2027</span>.
+          </h1>
+          <p className="mt-4 text-white/80">
+            Organize sua agenda nos dias do evento e acompanhe o planejamento
+            tudo em um único lugar.
+          </p>
+
+          <ul className="mt-8 space-y-3">
+            {[
+              { icon: CalendarDays, label: "05 à 10 de fevereiro" },
+              { icon: Users2, label: "Consultores e Coordenadores" },
+              { icon: Sparkles, label: "Acompanhamento em tempo real" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 text-sm">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
+                  <Icon className="h-4 w-4" />
+                </span>
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="relative text-xs text-white/60">
+          Compass FSY | Campinas · Planejamento de atividades
+        </p>
+      </aside>
+
+      <main className="flex items-center justify-center p-6">
+        <div className="w-full max-w-md animate-fade-up">
+          <div className="mb-8 flex justify-center">
+            <LoginLogo className="h-auto w-72 max-w-full sm:w-80" />
+          </div>
+          <LoginForm
+            companies={(companies ?? []).map((c) => ({
+              id: c.id,
+              name: c.name,
+            }))}
+          />
+        </div>
+      </main>
+    </div>
+  );
+}
