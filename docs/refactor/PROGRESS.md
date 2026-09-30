@@ -75,3 +75,9 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
 - **Commit:** pending
 - **Risks / doubts:** build initially failed with "Cannot find module for page: /agenda" while a stale dev server held `.next`; a clean `.next` rebuild passed. A dev server was left running on :3000 by the owner.
+
+### Phase 5 — database documentation & proposals — 2026-09-30
+- **Changed:** added `docs/database.md` (tables, relationships, roles, checks, RPCs, RLS, seed) and `docs/refactor/DB_PROPOSALS.md`; added the `db:types` script and documented `SUPABASE_PROJECT_ID` in `.env.example`; configured knip to ignore the `supabase` binary.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
+- **Commit:** pending
+- **Risks / doubts:** no SQL executed and no generated `Database` type shipped; the owner must run `npm run db:types` once. `schema.sql` vs migrations remains an owner decision.

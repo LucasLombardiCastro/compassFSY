@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "knip": "knip"
+    "knip": "knip",
+    "db:types": "supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" > src/types/database.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.1.3",
