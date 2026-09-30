@@ -10,7 +10,13 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    env: { TZ: "America/Sao_Paulo" },
+    env: {
+      TZ: "America/Sao_Paulo",
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "test-anon-key",
+      SUPABASE_SERVICE_ROLE_KEY: "test-service-role-key",
+      SESSION_SECRET: "test-session-secret",
+    },
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules", ".next", "coverage"],
     coverage: {

@@ -81,3 +81,9 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
 - **Commit:** pending
 - **Risks / doubts:** no SQL executed and no generated `Database` type shipped; the owner must run `npm run db:types` once. `schema.sql` vs migrations remains an owner decision.
+
+### Phase 6 — tests & CI — 2026-09-30
+- **Changed:** added `.github/workflows/ci.yml` (typecheck, lint, format:check, test, knip, build with placeholder env); `.github/pull_request_template.md`; test env vars in `vitest.config.mts`; server-action authorization tests for `savePlan`/`toggleCompleted` (unauthenticated + guest branches) with mocks.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ (10 files/42 tests) · build ✅ · knip ✅
+- **Commit:** pending
+- **Risks / doubts:** component (Testing Library) and broader action tests were not added (would need `jsdom`/Testing Library); documented as deferred. CI is unverified until pushed (no remote run here).
