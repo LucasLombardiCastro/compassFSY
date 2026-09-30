@@ -22,5 +22,18 @@
 ### Phase 1.2 — environment validation — 2026-09-30
 - **Changed:** added `lib/env.ts` (`clientEnv` eager + `getServerEnv()` lazy, zod); routed `middleware.ts`, `lib/session.ts`, `lib/supabase/{admin,server}.ts`, `app/admin/actions/trigger-backup.ts` through it; added `import "server-only"` to the admin client.
 - **Gates:** typecheck ✅ · lint ✅ · format n/a · test n/a · build ✅ · knip ⏳
-- **Commit:** pending
+- **Commit:** 9006e21 `chore: validate environment variables through a typed env module`
 - **Risks / doubts:** middleware bundle grew 98.3 kB → 111 kB because zod is pulled in via `lib/env.ts`. Page First Load JS unchanged. `.env.example` already lists every variable.
+
+### Phase 1.3–1.8 — tooling — 2026-09-30
+- **Changed:** pinned Node (`engines`, `.nvmrc 24.18.0`, `packageManager`); added Prettier + `prettier-plugin-tailwindcss` with `.prettierrc.json`, `.prettierignore`, `.editorconfig`; applied Prettier; extended ESLint (simple-import-sort, unused-imports, no-console, no-explicit-any, consistent-type-imports) and auto-fixed; enabled `noImplicitOverride`, `noFallthroughCasesInSwitch`, `forceConsistentCasingInFileNames`, `noUncheckedIndexedAccess` (fixed 8 errors); added lint/format scripts.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test n/a · build ✅ · knip n/a
+- **Commits:** a2c14a8, 3e2cbb7, 4914c6d, bb33a69, <strictness>, 5542a60, 3d461a4
+- **Risks / doubts:** middleware still 111 kB (zod). `noUncheckedIndexedAccess` fixes were made without casts.
+
+### Phase 1.9 — root cleanup — 2026-09-30
+- **Changed:** moved reference (`.numbers`, untracked PDF) to `docs/reference/`; personal doc to `docs/internal/`; this brief to `docs/refactor/`; deleted temporary `listFilesFolders.md`; created `docs/`.
+- **Evidence for deletions:** `listFilesFolders.md` is a 1.6 MB temporary directory listing (untracked), allowed by rule 6.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test n/a · build ✅ · knip n/a
+- **Commit:** pending
+- **Risks / doubts:** the reference PDF stays git-ignored (`*.pdf`); see OPEN_QUESTIONS.

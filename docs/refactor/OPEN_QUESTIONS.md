@@ -50,6 +50,6 @@ blocking Phase 1 except where noted.
 ## Non-blocking observations
 
 - `README.md` documents a Cloudflare R2 backup; the workflow exists. No action.
-- The committed `FSY Planner 2027 Website.pdf` is tracked even though `.gitignore`
-  ignores `*.pdf` (it was added before the rule). Moving it into `docs/reference/`
-  will keep it tracked under the new path.
+- `FSY Planner 2027 Website.pdf` was untracked (ignored by the `*.pdf` rule)
+  and moved to `docs/reference/`; it remains ignored. Decide whether reference
+  PDFs should be versioned (would require un-ignoring the specific path).

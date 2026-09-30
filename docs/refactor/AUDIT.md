@@ -324,10 +324,10 @@ in Phase 5.
 
 ## 9. Root clutter / non-code assets
 
-- Committed: PDF (ignored by `.gitignore` `*.pdf`? — it is **tracked anyway**),
-  `.numbers` (accented name), `FSY_Compass_Interview_Prep.md`,
+- Tracked: `.numbers` (accented name), `FSY_Compass_Interview_Prep.md`,
   `agent-instructions-compass-fsy.md`.
-- Untracked: `listFilesFolders.md` (1.6 MB temp — delete),
+- Untracked: `FSY Planner 2027 Website.pdf` (ignored by the `*.pdf` rule),
+  `listFilesFolders.md` (1.6 MB temp — delete),
   `refactor-instructions-fsy-compass.md` (move to `docs/refactor/`).
 - `next-env.d.ts` is **tracked** though generated.
 
