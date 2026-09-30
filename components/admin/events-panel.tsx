@@ -37,7 +37,7 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
 
   useEffect(() => {
     if (dateKeys.length > 0 && !dateKeys.includes(activeDay)) {
-      setActiveDay(dateKeys[0]);
+      setActiveDay(dateKeys[0] ?? "");
     }
   }, [dateKeys, activeDay]);
 

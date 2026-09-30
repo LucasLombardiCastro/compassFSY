@@ -278,7 +278,10 @@ function layoutDay(events: AgendaEventData[]): PositionedEvent[] {
       timeToMinutes(a.end_time) - timeToMinutes(b.end_time)
   );
 
-  const rangeStart = Math.floor(timeToMinutes(sorted[0].start_time) / 60) * 60;
+  const first = sorted[0];
+  if (!first) return [];
+
+  const rangeStart = Math.floor(timeToMinutes(first.start_time) / 60) * 60;
 
   const positioned: PositionedEvent[] = [];
   let cluster: AgendaEventData[] = [];

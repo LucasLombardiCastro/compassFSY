@@ -299,7 +299,9 @@ export function GuestWelcome() {
   );
 }
 
-function StepBody({ step }: { step: Step }) {
+function StepBody({ step }: { step: Step | undefined }) {
+  if (!step) return null;
+
   const Icon = step.icon;
   return (
     <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
