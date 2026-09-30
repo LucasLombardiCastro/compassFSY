@@ -4,7 +4,7 @@ import { Pencil } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import { type LeaderActionState,updateLeader } from "@/app/actions/leaders";
+import { type LeaderActionState, updateLeader } from "@/app/actions/leaders";
 import { MiniTempleSpinner } from "@/components/brand-logos";
 import { Button } from "@/components/ui/button";
 import {

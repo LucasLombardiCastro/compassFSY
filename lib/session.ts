@@ -1,4 +1,4 @@
-import { jwtVerify,SignJWT } from "jose";
+import { jwtVerify, SignJWT } from "jose";
 
 import { getServerEnv } from "@/lib/env";
 

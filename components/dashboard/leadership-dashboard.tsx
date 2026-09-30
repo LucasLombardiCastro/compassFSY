@@ -18,7 +18,7 @@ import { LeaderEditDialog } from "@/components/admin/leader-edit-dialog";
 import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
 import { FullLogo } from "@/components/brand-logos";
 import { FsyCountdown } from "@/components/fsy-countdown";
-import { progressColor,ProgressRing } from "@/components/progress-ring";
+import { progressColor, ProgressRing } from "@/components/progress-ring";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SoftBadge } from "@/components/ui/soft-badge";
 import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";

@@ -6,7 +6,7 @@ import { DayProgressCards } from "@/components/dashboard/day-progress-cards";
 import { ScriptureEditor } from "@/components/dashboard/scripture-editor";
 import { FsyCountdown } from "@/components/fsy-countdown";
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { ActivityPlan,Company } from "@/lib/types";
+import type { ActivityPlan, Company } from "@/lib/types";
 import { getFsyStartIso, toDateKey } from "@/lib/utils";
 
 interface CompanyDashboardProps {
