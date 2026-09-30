@@ -37,3 +37,10 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test n/a · build ✅ · knip n/a
 - **Commit:** pending
 - **Risks / doubts:** the reference PDF stays git-ignored (`*.pdf`); see OPEN_QUESTIONS.
+
+### Phase 1.10–1.11 — test runner & characterization tests — 2026-09-30
+- **Changed:** added Vitest + coverage v8 (`vitest.config.mts`, alias `@`, `TZ=America/Sao_Paulo`), `test`/`test:watch` scripts, and characterization tests for `lib/utils`, `lib/validations`, `lib/planning`, `lib/agenda-schedule` (42 tests).
+- **Evidence for deletions:** n/a.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip n/a
+- **Commit:** 3600b3a + <characterization>
+- **Risks / doubts:** `AGENDA_SCHEDULE` is **not** sorted by start time within a day (e.g. 2027-02-09 lists 14:00, 15:20, 14:00, 15:20); tests pin this as-is. `getFsyStartIso([])` returns the raw `FSY_START_ISO` string, not a normalized ISO; pinned as-is.
