@@ -7,7 +7,6 @@ import { toast } from "sonner";
 
 import type { AgendaEventData } from "@/app/agenda/page";
 import { Button } from "@/components/ui/button";
-import loginLogoSrc from "@/img/loginLogo.png";
 import { activityTypeLabel, eventActivityType } from "@/lib/constants";
 import type { PlanGroup } from "@/lib/planning";
 import { formatDateLong, formatTime, toDateKey } from "@/lib/utils";
@@ -153,13 +152,10 @@ function PrintableAgenda({
           }}
         >
           <div className="flex items-center gap-5">
+            {/* Raw <img>: the print portal is hidden and never optimized. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={
-                typeof loginLogoSrc === "string"
-                  ? loginLogoSrc
-                  : loginLogoSrc.src
-              }
+              src="/images/brand/login-logo.png"
               alt="FSY"
               className="h-12 w-auto shrink-0"
             />

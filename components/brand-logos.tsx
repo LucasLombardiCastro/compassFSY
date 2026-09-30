@@ -1,8 +1,5 @@
 import Image from "next/image";
 
-import fullLogoSrc from "@/img/fullLogo.jpg";
-import loginLogoSrc from "@/img/loginLogo.png";
-import miniTempleSrc from "@/img/miniTempleLogo.png";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -12,7 +9,7 @@ interface LogoProps {
 export function MiniTemple({ className }: LogoProps) {
   return (
     <Image
-      src={miniTempleSrc}
+      src="/images/brand/mini-temple-logo.png"
       alt="Compass FSY"
       width={900}
       height={900}
@@ -24,7 +21,7 @@ export function MiniTemple({ className }: LogoProps) {
 export function LoginLogo({ className }: LogoProps) {
   return (
     <Image
-      src={loginLogoSrc}
+      src="/images/brand/login-logo.png"
       alt="Compass FSY"
       width={1618}
       height={974}
@@ -36,7 +33,7 @@ export function LoginLogo({ className }: LogoProps) {
 export function FullLogo({ className }: LogoProps) {
   return (
     <Image
-      src={fullLogoSrc}
+      src="/images/brand/full-logo.jpg"
       alt="Compass FSY | Campinas"
       width={1024}
       height={1024}
@@ -55,7 +52,7 @@ export function MiniTempleSpinner({ className }: LogoProps) {
       aria-hidden
     >
       <Image
-        src={miniTempleSrc}
+        src="/images/brand/mini-temple-logo.png"
         alt=""
         width={900}
         height={900}

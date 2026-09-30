@@ -10,6 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    env: { TZ: "America/Sao_Paulo" },
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules", ".next", "coverage"],
     coverage: {
