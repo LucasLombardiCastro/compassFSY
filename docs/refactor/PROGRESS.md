@@ -93,3 +93,9 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
 - **Commit:** pending
 - **Risks / doubts:** none.
+
+### Phase 8 — final verification — 2026-09-30
+- **Changed:** fresh-clone simulation (`rm -rf node_modules .next && npm ci`) with all gates green; HTTP smoke test; new `docs/refactor/FINAL_REPORT.md`; moved the root redirect page back out of `(app)` to keep the instant 307 (it streamed a meta-refresh redirect inside the async layout).
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ (10/42) · build ✅ · knip ✅
+- **Commits:** c2395f3 + <final report>
+- **Risks / doubts:** no interactive browser pass was possible in this environment; see FINAL_REPORT open findings.
