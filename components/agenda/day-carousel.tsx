@@ -37,7 +37,7 @@ export function DayCarousel({
       role="group"
       aria-label="Selecionar dia"
       className={cn(
-        "flex w-full items-stretch gap-1 overflow-x-auto rounded-2xl border border-border/60 bg-white/80 p-1 shadow-soft backdrop-blur",
+        "flex w-full min-w-0 items-stretch gap-1 overflow-x-auto rounded-2xl border border-border/60 bg-white/80 p-1 shadow-soft backdrop-blur",
         "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className
       )}

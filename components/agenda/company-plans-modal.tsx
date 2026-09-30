@@ -101,7 +101,7 @@ export function CompanyPlansModal({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="max-h-[72vh] overflow-y-auto p-4 sm:p-5">
+        <div className="max-h-[72dvh] min-w-0 overflow-y-auto p-4 sm:p-5">
           {event && group ? (
             <ActivityDetail event={event} />
           ) : group ? (
@@ -220,20 +220,22 @@ function GroupList({
             <span className="block font-display font-semibold">
               {group.name}
             </span>
-            <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-normal text-muted-foreground">
-              {group.subtitle
-                .filter((s) => s !== "CAs")
-                .slice(0, 5)
-                .map((name) => (
-                  <span key={name} className="inline-flex items-center gap-1">
-                    <UserRound className="h-3 w-3" />
-                    {name}
-                  </span>
-                ))}
-              {group.subtitle.length > 5 && (
-                <span>+{group.subtitle.length - 5}</span>
-              )}
-            </span>
+            {group.subtitle.filter((s) => s !== "CAs").length > 0 && (
+              <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-normal text-muted-foreground">
+                {group.subtitle
+                  .filter((s) => s !== "CAs")
+                  .slice(0, 5)
+                  .map((name) => (
+                    <span key={name} className="inline-flex items-center gap-1">
+                      <UserRound className="h-3 w-3" />
+                      {name}
+                    </span>
+                  ))}
+                {group.subtitle.filter((s) => s !== "CAs").length > 5 && (
+                  <span>+{group.subtitle.filter((s) => s !== "CAs").length - 5}</span>
+                )}
+              </span>
+            )}
           </span>
           <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60" />
         </button>

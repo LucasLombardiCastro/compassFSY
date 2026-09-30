@@ -215,7 +215,10 @@ function EventDetailDialog({
         if (!v) onOpenChange(null);
       }}
     >
-      <DialogContent className="max-h-[85dvh] max-w-md gap-0 overflow-y-auto p-0 sm:rounded-3xl">
+      <DialogContent
+        className="max-h-[85dvh] max-w-md gap-0 overflow-y-auto p-0 sm:rounded-3xl"
+        onOpenAutoFocus={(e) => e.preventDefault()}
+      >
         {event && (
           <>
             <DialogHeader className="border-b border-border/60 px-5 py-4 pr-12 text-left">
@@ -236,7 +239,7 @@ function EventDetailDialog({
                 </span>
               </p>
             </DialogHeader>
-            <div className="px-5 py-4">
+            <div className="px-5 pb-4 pt-2">
               {canEdit ? (
                 <EventPlanEditor event={event} consultants={consultants} />
               ) : (
