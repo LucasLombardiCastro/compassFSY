@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { CalendarCheck2, MapPin, NotebookPen } from "lucide-react";
 
-import type { AgendaEventData } from "@/app/agenda/page";
+import type { AgendaEventData } from "@/app/(app)/agenda/page";
 import { WarningNotebook } from "@/components/shared/warning-notebook";
 import { PlanEditor } from "@/features/planning/components/plan-editor";
 import { cn, formatTime, initials } from "@/lib/utils";

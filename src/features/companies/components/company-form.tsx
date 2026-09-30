@@ -4,7 +4,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { AdminCompany } from "@/app/admin/page";
+import type { AdminCompany } from "@/app/(app)/admin/page";
 import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

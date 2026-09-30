@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { AdminEvent } from "@/app/admin/page";
+import type { AdminEvent } from "@/app/(app)/admin/page";
 import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";

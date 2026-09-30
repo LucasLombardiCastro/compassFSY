@@ -57,3 +57,9 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
 - **Commit:** pending
 - **Risks / doubts:** routes and bundle sizes unchanged; `/` route still first in the table but was truncated in the tail output.
+
+### Phase 3.2 — feature modules, route groups and error boundaries — 2026-09-30
+- **Changed:** moved domain files into `src/features/{auth,planning,agenda,dashboard,companies,leaders,events,scripture,admin,guest}`; generic components into `src/components/{layout,shared}`; rewrote all `@/` import specifiers; moved pages into `(auth)` and `(app)` route groups; added `(app)/layout.tsx` rendering `AppShell` and stripped per-page shell wrappers; added `(app)/error.tsx`, `global-error.tsx`, `not-found.tsx`; moved global loading into `(app)/loading.tsx`.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
+- **Commit:** pending
+- **Risks / doubts:** `/` became dynamic (`ƒ`) because the `(app)` layout resolves the session; it still redirects to `/dashboard`. First Load JS dropped on all app routes (197 kB admin vs 206 kB baseline). Feature components still import page-local types from `@/app/(app)/.../page`; extracting those to `features/*/types.ts` remains.

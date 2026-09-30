@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 
-import type { AgendaEventData } from "@/app/agenda/page";
+import type { AgendaEventData } from "@/app/(app)/agenda/page";
 import { Button } from "@/components/ui/button";
 import type { PlanGroup } from "@/features/planning/planning";
 import { activityTypeLabel, eventActivityType } from "@/lib/constants";

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import type { AgendaEventData } from "@/app/agenda/page";
+import type { AgendaEventData } from "@/app/(app)/agenda/page";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {

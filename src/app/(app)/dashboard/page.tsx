@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/layout/app-shell";
 import { getSessionUser, isAdminRole } from "@/features/auth/session";
 import { CompanyDashboard } from "@/features/dashboard/components/company-dashboard";
 import { LeadershipDashboard } from "@/features/dashboard/components/leadership-dashboard";
@@ -31,17 +30,17 @@ export default async function DashboardPage() {
 
   if (!user) {
     return (
-      <AppShell>
+      <>
         <p className="text-muted-foreground">Sessão expirada.</p>
-      </AppShell>
+      </>
     );
   }
 
   if (user.type === "COMPANY") {
     return (
-      <AppShell>
+      <>
         <CompanyDashboard companyId={user.companyId} />
-      </AppShell>
+      </>
     );
   }
 
@@ -121,7 +120,7 @@ export default async function DashboardPage() {
   }));
 
   return (
-    <AppShell>
+    <>
       <LeadershipDashboard
         role={effectiveRole}
         displayName={effectiveName}
@@ -134,6 +133,6 @@ export default async function DashboardPage() {
         assistants={assistantGroups}
         isAdmin={isGuest || isAdminRole(effectiveRole)}
       />
-    </AppShell>
+    </>
   );
 }

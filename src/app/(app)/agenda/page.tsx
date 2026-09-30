@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/layout/app-shell";
 import { AgendaView } from "@/features/agenda/components/agenda-view";
 import { getSessionUser } from "@/features/auth/session";
 import {
@@ -47,9 +46,9 @@ export default async function AgendaPage() {
 
   if (!user) {
     return (
-      <AppShell>
+      <>
         <p className="text-muted-foreground">Sessão expirada.</p>
-      </AppShell>
+      </>
     );
   }
 
@@ -126,7 +125,7 @@ export default async function AgendaPage() {
     }));
 
     return (
-      <AppShell>
+      <>
         <AgendaView
           userType="company"
           consultants={consultants}
@@ -135,7 +134,7 @@ export default async function AgendaPage() {
           companyName={user.companyName}
           assistantNames={assistantNames}
         />
-      </AppShell>
+      </>
     );
   }
 
@@ -245,7 +244,7 @@ export default async function AgendaPage() {
   );
 
   return (
-    <AppShell>
+    <>
       <AgendaView
         userType="profile"
         consultants={[]}
@@ -254,6 +253,6 @@ export default async function AgendaPage() {
         companies={companyGroups}
         assistants={assistantGroups}
       />
-    </AppShell>
+    </>
   );
 }

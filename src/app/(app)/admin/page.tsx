@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 
-import { AppShell } from "@/components/layout/app-shell";
 import { AdminPanel } from "@/features/admin/components/admin-panel";
 import { getSessionUser, requireAdmin } from "@/features/auth/session";
 import {
@@ -120,13 +119,13 @@ export default async function AdminPage() {
   );
 
   return (
-    <AppShell>
+    <>
       <AdminPanel
         companies={adminCompanies}
         events={adminEvents}
         coordinators={coordinators}
         assistantCoordinators={assistantCoordinators}
       />
-    </AppShell>
+    </>
   );
 }
