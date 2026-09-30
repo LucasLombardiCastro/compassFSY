@@ -49,5 +49,11 @@
 - **Changed:** merged `soft-badge` into `Badge` (`color` prop + `soft` variant); removed unused shadcn primitives (`accordion`, `separator`, `switch`); removed unused actions (`updateConsultants`, `assignCoordinator`) and schema; removed unused constants/helpers (`APP_NAME`, `BRAND_COLORS`, `eventColorLabel`, `roleLabel`, `formatDateShort`, `formatMonthShort`, `isSameDay`, `LogoLetters`, `APP_BRAND`, `APP_LOCATION`) and unused re-exports in `lib/auth.ts`; moved brand assets to `public/images/brand`, archived unused images; deleted unused browser client `lib/supabase/client.ts`; added `server-only` dependency + `import "server-only"`; added knip config + script.
 - **Evidence for deletions:** knip (`npx knip`) + `git grep` with no references + successful build for every removal.
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
-- **Commits:** b06fee0, a669037, 5ad431f, db4fb32, <knip>
+- **Commits:** b06fee0, a669037, 5ad431f, db4fb32, 0085479
 - **Risks / doubts:** `components/ui/**` is excluded from knip (vendored shadcn surface). Removed 3 characterization tests together with their dead functions.
+
+### Phase 3.1 — move source into `src/` — 2026-09-30
+- **Changed:** `git mv app|components|lib src/` + `middleware.ts` → `src/middleware.ts`; updated `tsconfig` paths (`@/*` → `./src/*`), Tailwind content globs, `components.json` css path, Vitest alias, knip ignore. No import specifiers changed (the `@/` alias absorbed the move).
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
+- **Commit:** pending
+- **Risks / doubts:** routes and bundle sizes unchanged; `/` route still first in the table but was truncated in the tail output.
