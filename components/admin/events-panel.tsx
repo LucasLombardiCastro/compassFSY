@@ -9,9 +9,9 @@ import { deleteEvent } from "@/app/actions/events";
 import type { AdminEvent } from "@/app/admin/page";
 import { EventForm } from "@/components/admin/event-form";
 import { DayCarousel } from "@/components/agenda/day-carousel";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { SoftBadge } from "@/components/ui/soft-badge";
 import {
   activityTypeColor,
   activityTypeLabel,
@@ -138,15 +138,15 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
                     </p>
                     <div className="mt-1 flex flex-wrap gap-1">
                       {event.target_roles.map((r) => (
-                        <SoftBadge key={r} color={ROLE_COLORS[r] ?? "#01B6D1"}>
+                        <Badge key={r} color={ROLE_COLORS[r] ?? "#01B6D1"}>
                           {ROLE_LABELS[r] ?? r}
-                        </SoftBadge>
+                        </Badge>
                       ))}
-                      <SoftBadge
+                      <Badge
                         color={activityTypeColor(eventActivityType(event))}
                       >
                         {activityTypeLabel(eventActivityType(event))}
-                      </SoftBadge>
+                      </Badge>
                     </div>
                   </div>
                   <div className="flex items-center gap-1">

@@ -14,13 +14,13 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DayCarousel } from "@/components/agenda/day-carousel";
+import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { SoftBadge } from "@/components/ui/soft-badge";
 import { WarningNotebook } from "@/components/warning-notebook";
 import { activityTypeColor, activityTypeLabel } from "@/lib/constants";
 import type { PlanEvent, PlanGroup } from "@/lib/planning";
@@ -390,13 +390,13 @@ function ActivityDetail({ event }: { event: PlanEvent }) {
             {event.location}
           </span>
           <span className="text-border">•</span>
-          <SoftBadge
+          <Badge
             color={activityTypeColor(
               event.is_separated ? "SEPARATED" : "JOINT"
             )}
           >
             {activityTypeLabel(event.is_separated ? "SEPARATED" : "JOINT")}
-          </SoftBadge>
+          </Badge>
         </div>
       </div>
 

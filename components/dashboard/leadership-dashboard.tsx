@@ -19,8 +19,8 @@ import { CompanyPlansModal } from "@/components/agenda/company-plans-modal";
 import { FullLogo } from "@/components/brand-logos";
 import { FsyCountdown } from "@/components/fsy-countdown";
 import { progressColor, ProgressRing } from "@/components/progress-ring";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SoftBadge } from "@/components/ui/soft-badge";
 import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
 import type { PlanGroup } from "@/lib/planning";
 import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
@@ -444,9 +444,9 @@ export function LeadershipDashboard({
               >
                 <span className="truncate">{c.full_name}</span>
                 <span className="flex shrink-0 items-center gap-1.5">
-                  <SoftBadge color={ROLE_COLORS[c.role] ?? "#01B6D1"}>
+                  <Badge color={ROLE_COLORS[c.role] ?? "#01B6D1"}>
                     {ROLE_LABELS[c.role] ?? c.role}
-                  </SoftBadge>
+                  </Badge>
                   {isAdmin && <LeaderEditDialog leader={c} />}
                 </span>
               </div>
