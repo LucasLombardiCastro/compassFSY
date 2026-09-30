@@ -87,3 +87,9 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ (10 files/42 tests) · build ✅ · knip ✅
 - **Commit:** pending
 - **Risks / doubts:** component (Testing Library) and broader action tests were not added (would need `jsdom`/Testing Library); documented as deferred. CI is unverified until pushed (no remote run here).
+
+### Phase 7 — documentation — 2026-09-30
+- **Changed:** rewrote `README.md`; added `docs/architecture.md`; added `AGENTS.md` (merging the old agent notes); added five ADRs under `docs/decisions/`; removed `agent-instructions-compass-fsy.md`.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
+- **Commit:** pending
+- **Risks / doubts:** none.
