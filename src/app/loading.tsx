@@ -1,4 +1,4 @@
-import { MiniTemple } from "@/components/brand-logos";
+import { MiniTemple } from "@/components/shared/brand-logos";
 
 export default function Loading() {
   return (

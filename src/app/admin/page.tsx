@@ -1,14 +1,14 @@
 import { redirect } from "next/navigation";
 
-import { AdminPanel } from "@/components/admin/admin-panel";
-import { AppShell } from "@/components/app-shell";
-import { getSessionUser, requireAdmin } from "@/lib/auth";
+import { AppShell } from "@/components/layout/app-shell";
+import { AdminPanel } from "@/features/admin/components/admin-panel";
+import { getSessionUser, requireAdmin } from "@/features/auth/session";
 import {
   guestCompanies,
   guestConsultants,
   guestEvents,
   guestProfiles,
-} from "@/lib/guest-data";
+} from "@/features/guest/guest-data";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Company, FsyEvent, Profile } from "@/lib/types";
 import { toDatetimeLocal } from "@/lib/utils";

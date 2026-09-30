@@ -1,6 +1,6 @@
-import { AgendaView } from "@/components/agenda/agenda-view";
-import { AppShell } from "@/components/app-shell";
-import { getSessionUser } from "@/lib/auth";
+import { AppShell } from "@/components/layout/app-shell";
+import { AgendaView } from "@/features/agenda/components/agenda-view";
+import { getSessionUser } from "@/features/auth/session";
 import {
   GUEST_PROFILE_ID,
   guestCompanies,
@@ -8,12 +8,12 @@ import {
   guestEvents,
   guestPlans,
   guestProfiles,
-} from "@/lib/guest-data";
+} from "@/features/guest/guest-data";
 import {
   buildAssistantCoordinatorGroups,
   buildCompanyPlanGroups,
   type PlanGroup,
-} from "@/lib/planning";
+} from "@/features/planning/planning";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ActivityPlan,

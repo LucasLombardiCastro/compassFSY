@@ -1,19 +1,19 @@
-import { AppShell } from "@/components/app-shell";
-import { CompanyDashboard } from "@/components/dashboard/company-dashboard";
-import { LeadershipDashboard } from "@/components/dashboard/leadership-dashboard";
-import { getSessionUser, isAdminRole } from "@/lib/auth";
-import { GUEST_DISPLAY_NAME } from "@/lib/constants";
+import { AppShell } from "@/components/layout/app-shell";
+import { getSessionUser, isAdminRole } from "@/features/auth/session";
+import { CompanyDashboard } from "@/features/dashboard/components/company-dashboard";
+import { LeadershipDashboard } from "@/features/dashboard/components/leadership-dashboard";
 import {
   guestCompanies,
   guestConsultants,
   guestEvents,
   guestPlans,
   guestProfiles,
-} from "@/lib/guest-data";
+} from "@/features/guest/guest-data";
 import {
   buildAssistantCoordinatorGroups,
   buildCompanyPlanGroups,
-} from "@/lib/planning";
+} from "@/features/planning/planning";
+import { GUEST_DISPLAY_NAME } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ActivityPlan,
