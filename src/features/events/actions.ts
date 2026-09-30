@@ -3,10 +3,10 @@
 import { revalidatePath } from "next/cache";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
+import { eventUpsertSchema } from "@/features/events/schemas";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { localToIso } from "@/lib/utils";
-import { eventUpsertSchema } from "@/lib/validations";
 
 export interface EventActionState {
   error?: string;

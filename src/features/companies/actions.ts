@@ -4,9 +4,9 @@ import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
+import { companyUpsertSchema } from "@/features/companies/schemas";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { companyUpsertSchema } from "@/lib/validations";
 
 export interface CompanyActionState {
   error?: string;

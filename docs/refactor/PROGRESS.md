@@ -63,3 +63,9 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
 - **Commit:** pending
 - **Risks / doubts:** `/` became dynamic (`ƒ`) because the `(app)` layout resolves the session; it still redirects to `/dashboard`. First Load JS dropped on all app routes (197 kB admin vs 206 kB baseline). Feature components still import page-local types from `@/app/(app)/.../page`; extracting those to `features/*/types.ts` remains.
+
+### Phase 3.3 — per-feature Zod schemas — 2026-09-30
+- **Changed:** split `lib/validations.ts` into `features/{auth,planning,scripture,companies,events,leaders}/schemas.ts`; updated action imports; split the validation test file into six co-located `schemas.test.ts`; deleted `lib/validations.ts` and its test.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ (9 files/39 tests) · build ✅ · knip ✅
+- **Commit:** pending
+- **Risks / doubts:** `lib/types.ts` remains shared (page-local view types still imported from route files); not yet split per feature.

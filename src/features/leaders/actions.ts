@@ -3,9 +3,12 @@
 import { revalidatePath } from "next/cache";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
+import {
+  leaderCreateSchema,
+  leaderUpdateSchema,
+} from "@/features/leaders/schemas";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { leaderCreateSchema, leaderUpdateSchema } from "@/lib/validations";
 
 export interface LeaderActionState {
   error?: string;

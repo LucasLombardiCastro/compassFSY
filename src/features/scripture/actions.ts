@@ -3,9 +3,9 @@
 import { revalidatePath } from "next/cache";
 
 import { getSessionUser, requireCompany } from "@/features/auth/session";
+import { saveScriptureSchema } from "@/features/scripture/schemas";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { saveScriptureSchema } from "@/lib/validations";
 
 export interface SaveScriptureState {
   error?: string;
