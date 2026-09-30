@@ -12,19 +12,15 @@ import {
   signCompanySession,
   signGuestSession,
 } from "@/features/auth/session-token";
+import type { FormState } from "@/lib/action-result";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
 
-export interface ActionState {
-  error?: string;
-  success?: string;
-}
-
 export async function loginCompany(
-  _prev: ActionState,
+  _prev: FormState,
   formData: FormData
-): Promise<ActionState> {
+): Promise<FormState> {
   const parsed = companyLoginSchema.safeParse({
     companyId: formData.get("companyId"),
     password: formData.get("password"),
@@ -73,9 +69,9 @@ export async function loginCompany(
 }
 
 export async function loginLeadership(
-  _prev: ActionState,
+  _prev: FormState,
   formData: FormData
-): Promise<ActionState> {
+): Promise<FormState> {
   const parsed = leadershipLoginSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),

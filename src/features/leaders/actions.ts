@@ -7,18 +7,14 @@ import {
   leaderCreateSchema,
   leaderUpdateSchema,
 } from "@/features/leaders/schemas";
+import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export interface LeaderActionState {
-  error?: string;
-  success?: string;
-}
-
 export async function createLeader(
-  _prev: LeaderActionState,
+  _prev: FormState,
   formData: FormData
-): Promise<LeaderActionState> {
+): Promise<FormState> {
   if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
 
   const adminUser = await requireAdmin();
@@ -73,9 +69,9 @@ export async function createLeader(
 }
 
 export async function updateLeader(
-  _prev: LeaderActionState,
+  _prev: FormState,
   formData: FormData
-): Promise<LeaderActionState> {
+): Promise<FormState> {
   if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
 
   const adminUser = await requireAdmin();

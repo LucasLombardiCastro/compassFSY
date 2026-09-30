@@ -4,14 +4,10 @@ import { revalidatePath } from "next/cache";
 
 import { getSessionUser } from "@/features/auth/session";
 import { savePlanSchema } from "@/features/planning/schemas";
+import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { TargetRole } from "@/lib/types";
-
-export interface SavePlanState {
-  error?: string;
-  success?: string;
-}
 
 const roleToTarget: Record<string, TargetRole> = {
   COMPANY: "CONSULTANTS",
@@ -21,9 +17,9 @@ const roleToTarget: Record<string, TargetRole> = {
 };
 
 export async function savePlan(
-  _prev: SavePlanState,
+  _prev: FormState,
   formData: FormData
-): Promise<SavePlanState> {
+): Promise<FormState> {
   const user = await getSessionUser();
   if (!user) return { error: "Sessão expirada. Faça login novamente." };
   if (user.type === "GUEST") return { success: GUEST_MODE_MESSAGE };
@@ -81,7 +77,7 @@ export async function toggleCompleted(
   eventId: string,
   isCompleted: boolean,
   consultantIndex = 0
-): Promise<SavePlanState> {
+): Promise<FormState> {
   const user = await getSessionUser();
   if (!user) return { error: "Sessão expirada. Faça login novamente." };
   if (user.type === "GUEST") return { success: GUEST_MODE_MESSAGE };

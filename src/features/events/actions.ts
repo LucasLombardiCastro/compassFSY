@@ -4,19 +4,15 @@ import { revalidatePath } from "next/cache";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
 import { eventUpsertSchema } from "@/features/events/schemas";
+import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { localToIso } from "@/lib/utils";
 
-export interface EventActionState {
-  error?: string;
-  success?: string;
-}
-
 export async function upsertEvent(
-  _prev: EventActionState,
+  _prev: FormState,
   formData: FormData
-): Promise<EventActionState> {
+): Promise<FormState> {
   if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
 
   const staff = await requireAdmin();
@@ -79,7 +75,7 @@ export async function upsertEvent(
   return { success: id ? "Evento atualizado!" : "Evento criado!" };
 }
 
-export async function deleteEvent(id: string): Promise<EventActionState> {
+export async function deleteEvent(id: string): Promise<FormState> {
   if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
 
   const staff = await requireAdmin();

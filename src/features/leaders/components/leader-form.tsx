@@ -7,10 +7,8 @@ import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  createLeader,
-  type LeaderActionState,
-} from "@/features/leaders/actions";
+import { createLeader } from "@/features/leaders/actions";
+import type { FormState } from "@/lib/action-result";
 import { PROFILE_ROLES } from "@/lib/constants";
 
 interface LeaderFormProps {
@@ -20,7 +18,7 @@ interface LeaderFormProps {
 export function LeaderForm({ onClose }: LeaderFormProps) {
   const [state, action, pending] = useActionState(
     createLeader,
-    {} as LeaderActionState
+    {} as FormState
   );
   const prev = useRef(state);
 

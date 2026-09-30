@@ -15,10 +15,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  type LeaderActionState,
-  updateLeader,
-} from "@/features/leaders/actions";
+import { updateLeader } from "@/features/leaders/actions";
+import type { FormState } from "@/lib/action-result";
 import { PROFILE_ROLES } from "@/lib/constants";
 
 interface LeaderEditDialogProps {
@@ -29,7 +27,7 @@ export function LeaderEditDialog({ leader }: LeaderEditDialogProps) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(
     updateLeader,
-    {} as LeaderActionState
+    {} as FormState
   );
   const prev = useRef(state);
 

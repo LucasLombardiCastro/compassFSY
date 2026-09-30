@@ -23,11 +23,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  type ActionState,
   loginAsGuest,
   loginCompany,
   loginLeadership,
 } from "@/features/auth/actions";
+import type { FormState } from "@/lib/action-result";
 import { cn } from "@/lib/utils";
 
 interface LoginFormProps {
@@ -40,11 +40,11 @@ export function LoginForm({ companies }: LoginFormProps) {
   const [mode, setMode] = useState<Mode>("company");
   const [companyState, companyAction, companyPending] = useActionState(
     loginCompany,
-    {} as ActionState
+    {} as FormState
   );
   const [leadershipState, leadershipAction, leadershipPending] = useActionState(
     loginLeadership,
-    {} as ActionState
+    {} as FormState
   );
 
   const state = mode === "company" ? companyState : leadershipState;

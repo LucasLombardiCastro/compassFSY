@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { type EventActionState, upsertEvent } from "@/features/events/actions";
+import { upsertEvent } from "@/features/events/actions";
+import type { FormState } from "@/lib/action-result";
 import { ACTIVITY_TYPES, EVENT_COLORS, TARGET_ROLES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -19,10 +20,7 @@ interface EventFormProps {
 }
 
 export function EventForm({ event, onClose }: EventFormProps) {
-  const [state, action, pending] = useActionState(
-    upsertEvent,
-    {} as EventActionState
-  );
+  const [state, action, pending] = useActionState(upsertEvent, {} as FormState);
   const [color, setColor] = useState(event?.color_code ?? "#7DE3F4");
   const [activityType, setActivityType] = useState<
     "JOINT" | "SEPARATED" | "NONE"

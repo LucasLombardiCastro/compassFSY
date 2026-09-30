@@ -4,18 +4,14 @@ import { revalidatePath } from "next/cache";
 
 import { getSessionUser, requireCompany } from "@/features/auth/session";
 import { saveScriptureSchema } from "@/features/scripture/schemas";
+import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export interface SaveScriptureState {
-  error?: string;
-  success?: string;
-}
-
 export async function saveScripture(
-  _prev: SaveScriptureState,
+  _prev: FormState,
   formData: FormData
-): Promise<SaveScriptureState> {
+): Promise<FormState> {
   const user = await getSessionUser();
   if (user?.type === "GUEST") return { success: GUEST_MODE_MESSAGE };
 

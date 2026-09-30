@@ -9,10 +9,8 @@ import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  type CompanyActionState,
-  upsertCompany,
-} from "@/features/companies/actions";
+import { upsertCompany } from "@/features/companies/actions";
+import type { FormState } from "@/lib/action-result";
 
 interface CoordinatorOption {
   id: string;
@@ -35,7 +33,7 @@ export function CompanyForm({
   );
   const [state, action, pending] = useActionState(
     upsertCompany,
-    {} as CompanyActionState
+    {} as FormState
   );
   const prev = useRef(state);
 

@@ -10,11 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  savePlan,
-  type SavePlanState,
-  toggleCompleted,
-} from "@/features/planning/actions";
+import { savePlan, toggleCompleted } from "@/features/planning/actions";
+import type { FormState } from "@/lib/action-result";
 import { cn } from "@/lib/utils";
 
 const MAX_TEXTAREA_HEIGHT = 160;
@@ -41,10 +38,7 @@ export function PlanEditor({
   const [value, setValue] = useState(initialText);
   const [baseline, setBaseline] = useState(initialText);
   const [checked, setChecked] = useState(initialCompleted);
-  const [state, action, pending] = useActionState(
-    savePlan,
-    {} as SavePlanState
-  );
+  const [state, action, pending] = useActionState(savePlan, {} as FormState);
   const prev = useRef(state);
   const valueRef = useRef(value);
   valueRef.current = value;

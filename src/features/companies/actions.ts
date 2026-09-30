@@ -5,18 +5,14 @@ import { revalidatePath } from "next/cache";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
 import { companyUpsertSchema } from "@/features/companies/schemas";
+import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export interface CompanyActionState {
-  error?: string;
-  success?: string;
-}
-
 export async function upsertCompany(
-  _prev: CompanyActionState,
+  _prev: FormState,
   formData: FormData
-): Promise<CompanyActionState> {
+): Promise<FormState> {
   if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
 
   const staff = await requireAdmin();
@@ -101,7 +97,7 @@ export async function upsertCompany(
   return { success: id ? "Companhia atualizada!" : "Companhia criada!" };
 }
 
-export async function deleteCompany(id: string): Promise<CompanyActionState> {
+export async function deleteCompany(id: string): Promise<FormState> {
   if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
 
   const staff = await requireAdmin();

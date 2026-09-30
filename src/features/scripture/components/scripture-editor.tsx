@@ -7,10 +7,8 @@ import { toast } from "sonner";
 import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  saveScripture,
-  type SaveScriptureState,
-} from "@/features/scripture/actions";
+import { saveScripture } from "@/features/scripture/actions";
+import type { FormState } from "@/lib/action-result";
 
 interface ScriptureEditorProps {
   companyId: string;
@@ -25,7 +23,7 @@ export function ScriptureEditor({
   const [value, setValue] = useState(initialScripture);
   const [state, action, pending] = useActionState(
     saveScripture,
-    {} as SaveScriptureState
+    {} as FormState
   );
   const prev = useRef(state);
 

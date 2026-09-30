@@ -3,18 +3,12 @@
 import { createClient } from "@supabase/supabase-js";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
+import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { clientEnv, getServerEnv } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export interface TriggerBackupState {
-  error?: string;
-  success?: string;
-}
-
-export async function triggerBackup(
-  password: string
-): Promise<TriggerBackupState> {
+export async function triggerBackup(password: string): Promise<FormState> {
   if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
 
   const staff = await requireAdmin();
