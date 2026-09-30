@@ -1,6 +1,6 @@
 import type { ActivityPlan, Company, FsyEvent } from "@/lib/types";
 
-export interface PlanSlot {
+interface PlanSlot {
   consultantIndex: number;
   consultantName: string;
   planningText: string;

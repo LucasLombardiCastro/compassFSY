@@ -2,12 +2,8 @@ import Image from "next/image";
 
 import fullLogoSrc from "@/img/fullLogo.jpg";
 import loginLogoSrc from "@/img/loginLogo.png";
-import logoLettersSrc from "@/img/logoLetters.webp";
 import miniTempleSrc from "@/img/miniTempleLogo.png";
 import { cn } from "@/lib/utils";
-
-export const APP_BRAND = "Compass FSY";
-export const APP_LOCATION = "Campinas";
 
 interface LogoProps {
   className?: string;
@@ -20,18 +16,6 @@ export function MiniTemple({ className }: LogoProps) {
       alt="Compass FSY"
       width={900}
       height={900}
-      className={cn("object-contain", className)}
-    />
-  );
-}
-
-export function LogoLetters({ className }: LogoProps) {
-  return (
-    <Image
-      src={logoLettersSrc}
-      alt="Compass FSY"
-      width={1396}
-      height={786}
       className={cn("object-contain", className)}
     />
   );

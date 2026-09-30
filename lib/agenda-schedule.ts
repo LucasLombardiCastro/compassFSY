@@ -1,7 +1,7 @@
 // FSY Campinas 2027 — agenda diária oficial (fonte: planilha "Agenda de Atividades Diárias").
 // Fonte única de verdade usada pelo modo visitante e para gerar a migração do banco.
 
-export type ScheduleRole =
+type ScheduleRole =
   "CONSULTANTS" | "ASSISTANT_COORDINATOR" | "COORDINATOR" | "DIRECTOR";
 
 export interface ScheduleEvent {

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  assignCoordinatorSchema,
   companyLoginSchema,
   companyUpsertSchema,
   eventUpsertSchema,
@@ -162,18 +161,6 @@ describe("leader schemas", () => {
         id: UUID,
         fullName: "Maria Silva",
         role: "DIRECTOR",
-      }).success
-    ).toBe(true);
-  });
-});
-
-describe("assignCoordinatorSchema", () => {
-  it("accepts null coordinators", () => {
-    expect(
-      assignCoordinatorSchema.safeParse({
-        companyId: UUID,
-        assistantCoordinatorMaleId: null,
-        assistantCoordinatorFemaleId: null,
       }).success
     ).toBe(true);
   });

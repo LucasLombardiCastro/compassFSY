@@ -13,7 +13,7 @@ interface EventPlanEditorProps {
   consultants: string[];
 }
 
-export function NoPlanningNotice({ className }: { className?: string }) {
+function NoPlanningNotice({ className }: { className?: string }) {
   return (
     <div
       className={cn(

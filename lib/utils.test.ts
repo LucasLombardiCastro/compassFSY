@@ -2,13 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   cn,
-  formatMonthShort,
   formatTime,
   formatWeekday,
   formatWeekdayShort,
   getFsyStartIso,
   initials,
-  isSameDay,
   localToIso,
   toDateKey,
   toDatetimeLocal,
@@ -48,17 +46,8 @@ describe("date and time formatting", () => {
     expect(formatWeekdayShort(friday)).toBe("Sex");
   });
 
-  it("formats the abbreviated month", () => {
-    expect(formatMonthShort(friday)).toBe("Fev");
-  });
-
   it("derives the local date key", () => {
     expect(toDateKey(friday)).toBe("2027-02-05");
-  });
-
-  it("detects the same calendar day", () => {
-    expect(isSameDay(friday, new Date(2027, 1, 5, 23))).toBe(true);
-    expect(isSameDay(friday, new Date(2027, 1, 6))).toBe(false);
   });
 });
 

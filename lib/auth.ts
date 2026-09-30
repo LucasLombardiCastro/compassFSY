@@ -10,13 +10,6 @@ import {
   type SessionUser,
 } from "@/lib/types";
 
-export {
-  signCompanySession,
-  signGuestSession,
-  verifyCompanySession,
-  verifyGuestSession,
-} from "@/lib/session";
-
 async function getCompanyUser(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(COMPANY_COOKIE)?.value;
@@ -109,14 +102,4 @@ export async function requireCompany(): Promise<{
   const user = await getSessionUser();
   if (user?.type === "COMPANY") return user;
   return null;
-}
-
-export async function clearCompanySession() {
-  const cookieStore = await cookies();
-  cookieStore.delete(COMPANY_COOKIE);
-}
-
-export async function clearGuestSession() {
-  const cookieStore = await cookies();
-  cookieStore.delete(GUEST_COOKIE);
 }

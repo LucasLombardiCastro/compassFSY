@@ -75,9 +75,3 @@ export const leaderUpdateSchema = z.object({
     .min(6, "Senha deve ter ao menos 6 caracteres")
     .optional(),
 });
-
-export const assignCoordinatorSchema = z.object({
-  companyId: z.string().uuid(),
-  assistantCoordinatorMaleId: z.string().uuid().nullable(),
-  assistantCoordinatorFemaleId: z.string().uuid().nullable(),
-});

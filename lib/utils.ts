@@ -32,13 +32,6 @@ export function formatDateLong(date: string | Date) {
   }).format(new Date(date));
 }
 
-export function formatDateShort(date: string | Date) {
-  return new Intl.DateTimeFormat("pt-BR", {
-    day: "2-digit",
-    month: "short",
-  }).format(new Date(date));
-}
-
 export function formatWeekday(date: string | Date) {
   const label = new Intl.DateTimeFormat("pt-BR", {
     weekday: "long",
@@ -53,23 +46,6 @@ export function formatWeekdayShort(date: string | Date) {
     .format(new Date(date))
     .replace(".", "");
   return label.charAt(0).toUpperCase() + label.slice(1);
-}
-
-export function formatMonthShort(date: string | Date) {
-  const label = new Intl.DateTimeFormat("pt-BR", {
-    month: "short",
-  })
-    .format(new Date(date))
-    .replace(".", "");
-  return label.charAt(0).toUpperCase() + label.slice(1);
-}
-
-export function isSameDay(a: Date, b: Date) {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
 }
 
 // Event times are interpreted in America/Sao_Paulo (UTC-3, no DST).
