@@ -44,3 +44,10 @@
 - **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip n/a
 - **Commit:** 3600b3a + <characterization>
 - **Risks / doubts:** `AGENDA_SCHEDULE` is **not** sorted by start time within a day (e.g. 2027-02-09 lists 14:00, 15:20, 14:00, 15:20); tests pin this as-is. `getFsyStartIso([])` returns the raw `FSY_START_ISO` string, not a normalized ISO; pinned as-is.
+
+### Phase 2 — dead code & duplication — 2026-09-30
+- **Changed:** merged `soft-badge` into `Badge` (`color` prop + `soft` variant); removed unused shadcn primitives (`accordion`, `separator`, `switch`); removed unused actions (`updateConsultants`, `assignCoordinator`) and schema; removed unused constants/helpers (`APP_NAME`, `BRAND_COLORS`, `eventColorLabel`, `roleLabel`, `formatDateShort`, `formatMonthShort`, `isSameDay`, `LogoLetters`, `APP_BRAND`, `APP_LOCATION`) and unused re-exports in `lib/auth.ts`; moved brand assets to `public/images/brand`, archived unused images; deleted unused browser client `lib/supabase/client.ts`; added `server-only` dependency + `import "server-only"`; added knip config + script.
+- **Evidence for deletions:** knip (`npx knip`) + `git grep` with no references + successful build for every removal.
+- **Gates:** typecheck ✅ · lint ✅ · format ✅ · test ✅ · build ✅ · knip ✅
+- **Commits:** b06fee0, a669037, 5ad431f, db4fb32, <knip>
+- **Risks / doubts:** `components/ui/**` is excluded from knip (vendored shadcn surface). Removed 3 characterization tests together with their dead functions.
