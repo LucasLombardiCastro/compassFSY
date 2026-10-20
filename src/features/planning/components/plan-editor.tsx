@@ -100,7 +100,7 @@ export function PlanEditor({
   };
 
   return (
-    <form action={action} className="space-y-3">
+    <form action={action} className="min-w-0 space-y-3">
       <input type="hidden" name="eventId" value={eventId} />
       <input type="hidden" name="consultantIndex" value={consultantIndex} />
       <input type="hidden" name="isCompleted" value={checked ? "1" : "0"} />
@@ -124,7 +124,7 @@ export function PlanEditor({
           "Descreva o que os consultores irão fazer nessa atividade"
         }
         className={cn(
-          "max-h-[320px] min-h-[140px] w-full resize-none overflow-y-auto rounded-2xl border border-border/70 bg-background px-4 py-3.5 text-[15px] leading-relaxed",
+          "max-h-[320px] min-h-[140px] w-full min-w-0 resize-none overflow-y-auto rounded-2xl border border-border/70 bg-background px-4 py-3.5 text-[15px] leading-relaxed",
           "placeholder:text-muted-foreground/60",
           "focus-visible:border-brand-cyanStrong/50 focus-visible:ring-2 focus-visible:ring-brand-cyan/25 focus-visible:ring-offset-0",
           "transition-all duration-200"

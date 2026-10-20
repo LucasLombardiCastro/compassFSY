@@ -60,7 +60,7 @@ export function NoPlanningSummary({
           <span className="select-none text-border">|</span>
           <span className="inline-flex min-w-0 items-center gap-1">
             <MapPin className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">{event.location}</span>
+            <span className="break-words">{event.location}</span>
           </span>
         </p>
       </div>
@@ -106,7 +106,7 @@ function SeparatedPlanEditors({
     : 1;
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <PersonCarousel
         people={consultants.map((name, i) => {
           const idx = i + 1;
@@ -176,7 +176,7 @@ export function EventSummary({
           <span className="select-none text-border">|</span>
           <span className="inline-flex min-w-0 items-center gap-1">
             <MapPin className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">{event.location}</span>
+            <span className="break-words">{event.location}</span>
           </span>
         </p>
       </div>

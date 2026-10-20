@@ -111,7 +111,7 @@ export function CompanyPlansModal({
               <ArrowLeft className="h-5 w-5" />
             </button>
           ) : null}
-          <DialogTitle className="min-w-0 flex-1 truncate font-display text-lg">
+          <DialogTitle className="min-w-0 flex-1 break-words font-display text-lg">
             {title}
           </DialogTitle>
           <div className="flex shrink-0 items-center gap-1">
@@ -378,12 +378,12 @@ function ActivityItem({
         style={{ backgroundColor: event.color_code }}
       />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold leading-tight">
+        <span className="block break-words text-sm font-semibold leading-tight">
           {event.title}
         </span>
         <span className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
           <MapPin className="h-3 w-3 shrink-0" />
-          <span className="truncate">
+          <span className="min-w-0 break-words">
             {formatTime(event.start_time)} · {event.location}
           </span>
         </span>
@@ -462,7 +462,7 @@ function ActivityDetail({ event }: { event: PlanEvent }) {
               <span className="brand-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-brand-ink">
                 {initials(plan.consultantName)}
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+              <span className="min-w-0 flex-1 break-words text-sm font-semibold">
                 {plan.consultantName}
               </span>
               {plan.isCompleted ? (

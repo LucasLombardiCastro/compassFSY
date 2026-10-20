@@ -61,20 +61,25 @@ export function ScriptureEditor({
       return;
     }
 
-    let index = 0;
+    const duration = 2000;
+    const start = performance.now();
     setTyped("");
     setIsTyping(true);
 
-    const timer = window.setInterval(() => {
-      index += 1;
-      setTyped(scripture.slice(0, index));
-      if (index >= scripture.length) {
-        window.clearInterval(timer);
+    let frame = 0;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const count = Math.ceil(scripture.length * progress);
+      setTyped(scripture.slice(0, count));
+      if (progress < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
         setIsTyping(false);
       }
-    }, 24);
+    };
 
-    return () => window.clearInterval(timer);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [scripture, editing, reduceMotion]);
 
   if (editing) {

@@ -127,16 +127,16 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
               Nenhum consultor cadastrado.
             </p>
           ) : (
-            <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
+            <div className="mt-3 flex flex-nowrap gap-1.5 sm:gap-2.5">
               {consultants.map((c) => (
                 <div
                   key={c.id}
-                  className="shadow-soft flex flex-col items-center gap-2 rounded-2xl border border-border/60 bg-card px-2 py-4 text-center"
+                  className="shadow-soft flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-xl border border-border/60 bg-card px-1 py-2.5 text-center sm:gap-2 sm:rounded-2xl sm:px-2 sm:py-4"
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-cyan/25 text-brand-cyanStrong">
-                    <UserRound className="h-7 w-7" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-cyan/25 text-brand-cyanStrong sm:h-14 sm:w-14">
+                    <UserRound className="h-4 w-4 sm:h-7 sm:w-7" />
                   </span>
-                  <span className="w-full break-words text-sm font-medium leading-tight text-foreground">
+                  <span className="w-full break-words text-[10px] font-medium leading-tight text-foreground sm:text-sm">
                     {c.consultant_name}
                   </span>
                 </div>

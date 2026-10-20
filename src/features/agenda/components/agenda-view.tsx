@@ -240,7 +240,7 @@ function EventDetailDialog({
     >
       <DialogContent
         showCloseButton={false}
-        className="max-h-[85dvh] max-w-md gap-0 overflow-y-auto p-0 sm:rounded-3xl"
+        className="max-h-[85dvh] max-w-md gap-0 overflow-y-auto overflow-x-hidden p-0 sm:rounded-3xl"
         onOpenAutoFocus={(e) => e.preventDefault()}
       >
         {event && (
@@ -261,7 +261,7 @@ function EventDetailDialog({
                   <span className="select-none text-border">|</span>
                   <span className="inline-flex min-w-0 items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{event.location}</span>
+                    <span className="break-words">{event.location}</span>
                   </span>
                 </p>
               </div>
@@ -280,7 +280,7 @@ function EventDetailDialog({
                 </DialogClose>
               </div>
             </DialogHeader>
-            <div className="px-5 pb-4 pt-2">
+            <div className="min-w-0 px-5 pb-4 pt-2">
               {canEdit ? (
                 <EventPlanEditor event={event} consultants={consultants} />
               ) : (
@@ -513,11 +513,11 @@ function DayCalendar({
               type="button"
               onClick={() => onSelect(event)}
               title={event.title}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -32 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{
-                duration: 0.3,
-                delay: Math.min(index * 0.05, 0.45),
+                duration: 0.18,
+                delay: Math.min(index * 0.035, 0.3),
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={cn(
@@ -624,11 +624,11 @@ function EventCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, x: -36 }}
+      animate={{ opacity: 1, x: 0 }}
       transition={{
-        duration: 0.32,
-        delay: Math.min(index * 0.06, 0.5),
+        duration: 0.2,
+        delay: Math.min(index * 0.04, 0.28),
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={{ y: -2, transition: { duration: 0.2 } }}
