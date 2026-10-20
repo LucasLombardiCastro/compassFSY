@@ -1,7 +1,7 @@
 # Compass FSY | Campinas — Activity Planner
 
 Web app to plan the activities of **FSY 2027 (Campinas, Brazil)** — an event with
-100+ volunteers and 600+ participants. Consultants (who lead a group of youth
+100+ volunteers and 650+ participants. Consultants (who lead a group of youth
 called a *companhia*) and leadership write the plan for the activities they own,
 and leadership follows every company's progress in real time.
 
@@ -114,8 +114,26 @@ Layering, request flow and how to add a feature: see
 Push to GitHub and import into Vercel with the same environment variables. The
 `.github/workflows/backup.yml` workflow dumps the database daily to Cloudflare R2
 and can be triggered from `/admin`. `.github/workflows/keep-alive.yml` prevents the
-Supabase free-tier inactivity pause. See the workflow files for the required
-repository secrets.
+Supabase free-tier inactivity pause.
+
+Configure the workflows under **Settings → Secrets and variables → Actions**:
+
+| Name | Type | Value |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Variable | `https://<project-ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Variable | Project anon key |
+| `SUPABASE_DB_HOST` | Secret | **Session pooler** host from Dashboard → Connect (`aws-0-<region>.pooler.supabase.com`). Do **not** use `db.<project-ref>.supabase.co`: it is IPv6-only and unreachable from GitHub runners. |
+| `SUPABASE_DB_USER` | Secret | `postgres.<project-ref>` |
+| `SUPABASE_DB_PASSWORD` | Secret | Database password |
+| `R2_BUCKET` | Secret | Optional: Cloudflare R2 bucket name (otherwise only the 7-day workflow artifact is kept) |
+| `R2_ENDPOINT_URL` | Secret | Optional: `https://<account-id>.r2.cloudflarestorage.com` |
+| `R2_ACCESS_KEY_ID` | Secret | Optional: R2 access key |
+| `R2_SECRET_ACCESS_KEY` | Secret | Optional: R2 secret key |
+
+`keep-alive.yml` accepts the two `NEXT_PUBLIC_*` values as secrets as well, but
+variables are preferred because the values are already public. Both workflows
+validate their configuration and fail with an explicit message naming the missing
+secret/variable or a direct (IPv6-only) database host.
 
 ## Testing
 

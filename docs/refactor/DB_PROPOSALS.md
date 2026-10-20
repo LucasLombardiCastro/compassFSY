@@ -58,3 +58,39 @@ would be worse than none); typing is deferred until the file can be generated.
 callable by any role that can reach the Data API. They are only invoked with the
 service role today. Consider `revoke execute ... from anon, authenticated;` in a
 future migration to make that explicit.
+
+## 5. Real-time "who is typing" for plan text (not applied)
+
+**Today:** two people on the same account (different devices) can edit different
+slots of the same activity plan. The save path already shows the result on the
+acting device; a manual refresh button on the planning modals pulls the other
+device's saved text. There is no live feedback while someone is typing.
+
+**Goal:** show a subtle "X está digitando…" indicator (and optionally the draft
+text) inside the plan text boxes.
+
+**Option A — Supabase Realtime Broadcast (recommended if live typing is wanted).**
+Join a channel keyed by `eventId` (+ `companyId`/`profileId` + `consultant_index`),
+send the draft on a throttle (~300 ms). Ephemeral: no table changes; the saved
+text still goes through `save_activity_plan`. Requires:
+- a new browser Supabase client (`lib/supabase/client.ts`) with the public anon
+  key, which breaks the current "no browser-side Data API access" rule from
+  [decision 3](../decisions/0003-supabase-access-layers.md);
+- private channels and an RLS policy on `realtime.messages`, plus a way to derive
+  channel authorization for COMPANY/GUEST cookies (Supabase RLS only understands
+  `auth.uid()`, not our company/guest JWTs).
+This is the only option with true low latency, but it is an architecture change
+that needs an ADR.
+
+**Option B — Polling drafts (simplest, serverless-safe).** Store each in-progress
+draft server-side (a small `activity_plan_drafts` table, or a `draft_text` /
+`draft_updated_at` pair on `activity_plans`) and have the modal poll a Server
+Action or Route Handler every 2–4 s while open, showing the draft and when it was
+last updated. Keeps the service-role posture; adds a table and writes.
+
+**Option C — CRDT (Yjs + Liveblocks/PartyKit).** Real collaborative editing with
+merged text. Heaviest dependency and cost; only worth it if simultaneous editing
+of the *same* box becomes common.
+
+Decision needed from the owner before any of these is implemented.
+

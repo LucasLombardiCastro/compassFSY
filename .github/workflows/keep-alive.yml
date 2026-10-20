@@ -6,13 +6,79 @@ on:
     - cron: "0 12 * * *"
   workflow_dispatch: {}
 
+permissions: {}
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: false
+
 jobs:
   ping:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      # These values are public (they already ship to the browser), so they can
+      # live as repository variables. Secrets are accepted as a fallback.
+      SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
     steps:
+      - name: Validate configuration
+        run: |
+          set -euo pipefail
+
+          missing=0
+          if [ -z "${SUPABASE_URL:-}" ]; then
+            echo "::error::NEXT_PUBLIC_SUPABASE_URL is not set."
+            missing=1
+          fi
+          if [ -z "${SUPABASE_ANON_KEY:-}" ]; then
+            echo "::error::NEXT_PUBLIC_SUPABASE_ANON_KEY is not set."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Add both as repository variables under Settings > Secrets and variables > Actions > Variables (or as secrets)."
+            exit 1
+          fi
+
+          case "$SUPABASE_URL" in
+            https://*) ;;
+            *)
+              echo "::error::NEXT_PUBLIC_SUPABASE_URL must start with https:// (got '$SUPABASE_URL')."
+              exit 1
+              ;;
+          esac
+
       - name: Ping Supabase (trivial SELECT via Data API)
         run: |
-          curl -s -o /dev/null -w "%{http_code}" \
-            "${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}/rest/v1/events?select=id&limit=1" \
-            -H "apikey: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}"
+          set -euo pipefail
+
+          url="${SUPABASE_URL%/}/rest/v1/events?select=id&limit=1"
+          body="$RUNNER_TEMP/keep-alive-response.json"
+
+          if ! http_code=$(curl \
+            --silent --show-error \
+            --connect-timeout 10 \
+            --max-time 30 \
+            --retry 3 \
+            --retry-delay 5 \
+            --retry-connrefused \
+            --output "$body" \
+            --write-out '%{http_code}' \
+            "$url" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY"); then
+            echo "::error::Request to Supabase failed (network, DNS or TLS error)."
+            exit 1
+          fi
+
+          echo "HTTP $http_code"
+          case "$http_code" in
+            2??)
+              echo "::notice::Supabase answered with HTTP $http_code; the project is active."
+              ;;
+            *)
+              echo "::error::Supabase answered with HTTP $http_code."
+              head -c 1000 "$body" || true
+              exit 1
+              ;;
+          esac

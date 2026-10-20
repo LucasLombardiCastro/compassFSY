@@ -7,60 +7,174 @@ on:
   # Manual trigger (also used by the "Run backup now" button in /admin).
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
 jobs:
   backup:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install PostgreSQL client
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
-
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
       # GitHub-hosted runners only have IPv4, and Supabase's direct connection
       # host (db.<project-ref>.supabase.co) is IPv6-only on the free plan. So
       # SUPABASE_DB_HOST must point at the Supavisor pooler in *session* mode:
-      #   Host: aws-0-<region>.pooler.supabase.com   (region from Dashboard > Connect)
-      #   User: postgres.<project-ref>               (the project ref is required)
-      #   Port: 5432                                 (session mode; NOT 6543/transaction mode)
-      - name: Check connectivity
-        env:
-          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      #   Host: aws-0-<region>.pooler.supabase.com  (copy it from Dashboard > Connect)
+      #   User: postgres.<project-ref>              (the project ref is required)
+      #   Port: 5432                                (session mode; NOT 6543/transaction mode)
+      PGHOST: ${{ secrets.SUPABASE_DB_HOST }}
+      PGPORT: "5432"
+      PGUSER: ${{ secrets.SUPABASE_DB_USER }}
+      PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PGDATABASE: postgres
+      PGSSLMODE: require
+      PGCONNECT_TIMEOUT: "15"
+      # Optional Cloudflare R2 destination. When R2_BUCKET is empty the backup
+      # is still uploaded as a short-lived workflow artifact.
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+    steps:
+      - name: Validate secrets
         run: |
-          pg_isready -h "${{ secrets.SUPABASE_DB_HOST }}" -p 5432 -t 15 \
-            || { echo "::error::Could not reach ${{ secrets.SUPABASE_DB_HOST }}:5432 — check the pooler host and that the runner has IPv4 access."; exit 1; }
+          set -euo pipefail
+
+          missing=0
+          if [ -z "${PGHOST:-}" ]; then
+            echo "::error::Missing repository secret SUPABASE_DB_HOST."
+            missing=1
+          fi
+          if [ -z "${PGUSER:-}" ]; then
+            echo "::error::Missing repository secret SUPABASE_DB_USER."
+            missing=1
+          fi
+          if [ -z "${PGPASSWORD:-}" ]; then
+            echo "::error::Missing repository secret SUPABASE_DB_PASSWORD."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Add them under Settings > Secrets and variables > Actions > Secrets."
+            exit 1
+          fi
+
+          # Direct connections are IPv6-only on the free plan and cannot be
+          # reached from GitHub-hosted runners.
+          case "$PGHOST" in
+            db.*.supabase.co)
+              echo "::error::SUPABASE_DB_HOST points to the direct Supabase host ($PGHOST), which is IPv6-only."
+              echo "::error::Use the Session pooler host from Dashboard > Connect (aws-0-<region>.pooler.supabase.com)."
+              exit 1
+              ;;
+          esac
+
+          # Supavisor identifies the project through the username.
+          case "$PGHOST" in
+            *.pooler.supabase.com)
+              case "$PGUSER" in
+                postgres.*) ;;
+                *)
+                  echo "::error::SUPABASE_DB_USER must be postgres.<project-ref> when using the Supavisor pooler (got '$PGUSER')."
+                  exit 1
+                  ;;
+              esac
+              ;;
+          esac
+
+      - name: Install PostgreSQL client
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y curl ca-certificates gnupg lsb-release
+
+          # Ubuntu's packaged client can be older than the Supabase server, and
+          # pg_dump refuses to dump a newer server. The PGDG repo always ships
+          # the latest client, which can dump older servers too.
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+          pg_dump --version
+
+      - name: Check connectivity
+        run: |
+          set -euo pipefail
+
+          echo "Resolving $PGHOST ..."
+          getent ahostsv4 "$PGHOST" || true
+          getent ahostsv6 "$PGHOST" || true
+
+          if ! pg_isready -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDATABASE" -t 15; then
+            echo "::error::Could not reach $PGHOST:$PGPORT."
+            echo "::error::Check that SUPABASE_DB_HOST is the Session pooler host from Dashboard > Connect, that the project is not paused, and that the region is correct."
+            exit 1
+          fi
+
+          # pg_isready does not authenticate; verify the credentials before the
+          # (long) dump starts.
+          psql --no-psqlrc -v ON_ERROR_STOP=1 -tAc \
+            "select 'connected as ' || current_user || ' to ' || current_database();"
 
       - name: Dump database (plain SQL)
-        env:
-          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
+          set -euo pipefail
           pg_dump \
-            -h "${{ secrets.SUPABASE_DB_HOST }}" \
-            -p 5432 \
-            -U "${{ secrets.SUPABASE_DB_USER }}" \
-            -d postgres \
-            --no-owner --no-privileges \
-            > backup.sql
+            --no-owner \
+            --no-privileges \
+            --format=plain \
+            --encoding=UTF8 \
+            --file=backup.sql
 
-      - name: Compress
-        run: gzip -9 backup.sql
+          test -s backup.sql
+          echo "Dump size: $(du -h backup.sql | cut -f1)"
 
-      - name: Upload to Cloudflare R2 (free 10 GB)
+      - name: Compress and verify
+        run: |
+          set -euo pipefail
+          gzip -9 -f backup.sql
+          gzip -t backup.sql.gz
+          echo "Archive size: $(du -h backup.sql.gz | cut -f1)"
+
+      - name: Upload backup as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: fsy-db-backup-${{ github.run_number }}
+          path: backup.sql.gz
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: warn
+
+      - name: Note missing R2 configuration
+        if: env.R2_BUCKET == ''
+        run: echo "::notice::R2 is not configured; the backup is available only as a workflow artifact (7 days)."
+
+      - name: Upload to Cloudflare R2
+        if: env.R2_BUCKET != ''
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
+          # Avoid checksum mismatches with R2 on recent AWS CLI versions.
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
-          pip3 install awscli --quiet
-          aws s3 cp backup.sql.gz \
-            "s3://${{ secrets.R2_BUCKET }}/fsy-backup-$(date +%F-%H%M).sql.gz" \
-            --endpoint-url "${{ secrets.R2_ENDPOINT_URL }}"
+          set -euo pipefail
 
-      - name: Upload backup as workflow artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: fsy-db-backup
-          path: backup.sql.gz
-          retention-days: 7
+          if [ -z "${R2_ENDPOINT_URL:-}" ] || [ -z "${AWS_ACCESS_KEY_ID:-}" ] || [ -z "${AWS_SECRET_ACCESS_KEY:-}" ]; then
+            echo "::error::R2_BUCKET is set, but R2_ENDPOINT_URL, R2_ACCESS_KEY_ID or R2_SECRET_ACCESS_KEY is missing."
+            exit 1
+          fi
+
+          if ! command -v aws >/dev/null 2>&1; then
+            sudo apt-get install -y awscli
+          fi
+
+          aws s3 cp backup.sql.gz \
+            "s3://$R2_BUCKET/fsy-backup-$(date -u +%F-%H%M).sql.gz" \
+            --endpoint-url "$R2_ENDPOINT_URL"
