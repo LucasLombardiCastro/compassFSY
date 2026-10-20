@@ -10,18 +10,23 @@ import {
   NotebookPen,
   UserRound,
   Users,
+  X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { RefreshButton } from "@/components/shared/refresh-button";
 import { WarningNotebook } from "@/components/shared/warning-notebook";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
+import { PersonCarousel } from "@/features/planning/components/person-carousel";
 import type { PlanEvent, PlanGroup } from "@/features/planning/planning";
 import { activityTypeColor, activityTypeLabel } from "@/lib/constants";
 import { cn, formatTime, initials, toDateKey } from "@/lib/utils";
@@ -41,9 +46,24 @@ export function CompanyPlansModal({
   assistants,
   initialGroupId,
 }: CompanyPlansModalProps) {
-  const [group, setGroup] = useState<PlanGroup | null>(null);
-  const [event, setEvent] = useState<PlanEvent | null>(null);
+  const [groupId, setGroupId] = useState<string | null>(null);
+  const [eventId, setEventId] = useState<string | null>(null);
   const lastInit = useRef<string | null>(null);
+
+  // Groups/events are derived from props so a `router.refresh()` (the modal's
+  // refresh button) instantly reflects planning written on another device.
+  const allGroups = useMemo(
+    () => [...companies, ...assistants],
+    [companies, assistants]
+  );
+  const group = useMemo(
+    () => allGroups.find((g) => g.id === groupId) ?? null,
+    [allGroups, groupId]
+  );
+  const event = useMemo(
+    () => group?.events.find((e) => e.id === eventId) ?? null,
+    [group, eventId]
+  );
 
   useEffect(() => {
     if (!open) {
@@ -52,24 +72,15 @@ export function CompanyPlansModal({
     }
     if (lastInit.current === (initialGroupId ?? null)) return;
     lastInit.current = initialGroupId ?? null;
-
-    if (!initialGroupId) {
-      setGroup(null);
-      setEvent(null);
-      return;
-    }
-    const found = [...companies, ...assistants].find(
-      (g) => g.id === initialGroupId
-    );
-    setGroup(found ?? null);
-    setEvent(null);
-  }, [open, initialGroupId, companies, assistants]);
+    setGroupId(initialGroupId ?? null);
+    setEventId(null);
+  }, [open, initialGroupId]);
 
   const showBack = Boolean(group || event);
 
   const handleBack = () => {
-    if (event) setEvent(null);
-    else setGroup(null);
+    if (event) setEventId(null);
+    else setGroupId(null);
   };
 
   const title = group ? `${group.name} | Planejamento` : "Planejamento";
@@ -79,14 +90,17 @@ export function CompanyPlansModal({
       open={open}
       onOpenChange={(v) => {
         if (!v) {
-          setGroup(null);
-          setEvent(null);
+          setGroupId(null);
+          setEventId(null);
         }
         onOpenChange(v);
       }}
     >
-      <DialogContent className="max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-3xl">
-        <DialogHeader className="flex flex-row items-center gap-2 border-b border-border/60 px-4 py-4 pr-12 text-left">
+      <DialogContent
+        showCloseButton={false}
+        className="max-w-2xl gap-0 overflow-hidden p-0 sm:rounded-3xl"
+      >
+        <DialogHeader className="flex flex-row items-center gap-2 space-y-0 border-b border-border/60 px-4 py-4 text-left">
           {showBack ? (
             <button
               type="button"
@@ -100,18 +114,32 @@ export function CompanyPlansModal({
           <DialogTitle className="min-w-0 flex-1 truncate font-display text-lg">
             {title}
           </DialogTitle>
+          <div className="flex shrink-0 items-center gap-1">
+            <RefreshButton />
+            <DialogClose asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Fechar"
+                title="Fechar"
+                className="h-9 w-9 shrink-0 rounded-full text-muted-foreground"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </DialogClose>
+          </div>
         </DialogHeader>
 
         <div className="max-h-[72dvh] min-w-0 overflow-y-auto p-4 sm:p-5">
           {event && group ? (
-            <ActivityDetail event={event} />
+            <ActivityDetail key={event.id} event={event} />
           ) : group ? (
-            <GroupItem group={group} onSelectEvent={setEvent} />
+            <GroupItem group={group} onSelectEvent={(e) => setEventId(e.id)} />
           ) : (
             <GroupsList
               companies={companies}
               assistants={assistants}
-              onSelect={(g) => setGroup(g)}
+              onSelect={(g) => setGroupId(g.id)}
             />
           )}
         </div>
@@ -373,6 +401,18 @@ function ActivityItem({
 }
 
 function ActivityDetail({ event }: { event: PlanEvent }) {
+  const [activeConsultant, setActiveConsultant] = useState(
+    () => event.plans[0]?.consultantIndex ?? 0
+  );
+
+  const activePlan =
+    event.plans.find((p) => p.consultantIndex === activeConsultant) ??
+    event.plans[0];
+
+  // Separated activities show one person at a time; the carousel picks who.
+  const visiblePlans =
+    event.is_separated && activePlan ? [activePlan] : event.plans;
+
   return (
     <div className="space-y-4">
       <div>
@@ -400,8 +440,20 @@ function ActivityDetail({ event }: { event: PlanEvent }) {
         </div>
       </div>
 
+      {event.is_separated && event.plans.length > 0 && (
+        <PersonCarousel
+          people={event.plans.map((plan) => ({
+            consultantIndex: plan.consultantIndex,
+            name: plan.consultantName,
+            done: plan.isCompleted,
+          }))}
+          value={activePlan?.consultantIndex ?? activeConsultant}
+          onChange={setActiveConsultant}
+        />
+      )}
+
       <div className="space-y-3">
-        {event.plans.map((plan) => (
+        {visiblePlans.map((plan) => (
           <div
             key={plan.consultantIndex}
             className="overflow-hidden rounded-2xl border border-border/60 bg-card"

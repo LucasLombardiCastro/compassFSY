@@ -196,7 +196,7 @@ function CompanyProgressRow({
             consultants.map((n) => (
               <span
                 key={n}
-                className="inline-flex max-w-full items-center gap-1 rounded-full bg-brand-cyan/15 px-2 py-0.5 text-[11px] font-medium text-brand-ink"
+                className="inline-flex max-w-full items-center gap-1 rounded-full bg-brand-cyan/15 px-2 py-0.5 text-[11px] font-medium text-foreground"
               >
                 <UserRound className="h-3 w-3 shrink-0 text-brand-cyanStrong" />
                 <span className="truncate">{n}</span>
@@ -425,7 +425,7 @@ export function LeadershipDashboard({
             {isAdmin && (
               <Link
                 href="/admin"
-                className="flex items-center gap-1 text-sm font-medium text-primary-foreground underline-offset-4 hover:underline"
+                className="flex items-center gap-1 text-sm font-medium text-brand-cyanStrong underline-offset-4 hover:underline"
               >
                 Gerenciar
                 <ArrowUpRight className="h-3.5 w-3.5" />

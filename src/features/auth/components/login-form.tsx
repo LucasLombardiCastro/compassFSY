@@ -107,7 +107,7 @@ export function LoginForm({ companies }: LoginFormProps) {
                 <SelectTrigger id="companyId" className="h-11 w-full">
                   <SelectValue placeholder="Selecione a companhia" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="theme-light">
                   {companies.map((c) => (
                     <SelectItem key={c.id} value={c.id}>
                       {c.name}
@@ -129,7 +129,7 @@ export function LoginForm({ companies }: LoginFormProps) {
             </div>
             <Button
               type="submit"
-              className="w-full"
+              className="w-full dark:bg-brand-ink dark:text-white dark:hover:bg-brand-ink/90"
               size="touch"
               disabled={pending}
             >
@@ -169,7 +169,7 @@ export function LoginForm({ companies }: LoginFormProps) {
             </div>
             <Button
               type="submit"
-              className="w-full"
+              className="w-full dark:bg-brand-ink dark:text-white dark:hover:bg-brand-ink/90"
               size="touch"
               disabled={pending}
             >
@@ -197,7 +197,7 @@ export function LoginForm({ companies }: LoginFormProps) {
             type="submit"
             variant="outline"
             size="touch"
-            className="group w-full border-brand-cyanStrong/40 bg-brand-cyan/10 text-brand-ink hover:bg-brand-cyan/20"
+            className="group w-full border-brand-cyanStrong/40 bg-brand-cyan/10 text-foreground hover:bg-brand-cyan/20"
           >
             <Eye className="h-4 w-4 text-brand-cyanStrong transition-transform group-hover:scale-110" />
             Conhecer em Modo Visitante

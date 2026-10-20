@@ -8,14 +8,17 @@ import {
   LayoutGrid,
   MapPin,
   Users,
+  X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { AgendaEventData } from "@/app/(app)/agenda/page";
+import { RefreshButton } from "@/components/shared/refresh-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -41,6 +44,8 @@ interface AgendaViewProps {
   assistants?: PlanGroup[];
   companyName?: string;
   assistantNames?: string[];
+  /** Day selected from another page (e.g. a dashboard day card). */
+  initialDay?: string;
 }
 
 type ViewMode = "calendar" | "cards";
@@ -53,14 +58,27 @@ export function AgendaView({
   assistants,
   companyName,
   assistantNames,
+  initialDay,
 }: AgendaViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("calendar");
   const [openId, setOpenId] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState<AgendaEventData | null>(
-    null
-  );
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const [direction, setDirection] = useState(1);
+  const [pulseWarnings, setPulseWarnings] = useState(true);
+
+  // Highlight unplanned activities for two seconds after the page loads.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setPulseWarnings(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Derive from `events` (not a snapshot) so a manual refresh reflects the
+  // latest planning written on another device.
+  const selectedEvent = useMemo(
+    () => events.find((e) => e.id === selectedEventId) ?? null,
+    [events, selectedEventId]
+  );
 
   const dateKeys = useMemo(() => {
     const keys = Array.from(
@@ -70,6 +88,7 @@ export function AgendaView({
   }, [events]);
 
   const [activeDay, setActiveDay] = useState<string>(() => {
+    if (initialDay && dateKeys.includes(initialDay)) return initialDay;
     const saturday = dateKeys.find(
       (k) => new Date(`${k}T12:00:00`).getDay() === 6
     );
@@ -145,7 +164,7 @@ export function AgendaView({
         </p>
       ) : (
         <div className="space-y-4">
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="wait">
             <motion.div
               key={activeDay}
               initial={{ opacity: 0, x: direction * 26 }}
@@ -156,16 +175,19 @@ export function AgendaView({
               {viewMode === "calendar" ? (
                 <DayCalendar
                   events={eventsByDay.get(activeDay) ?? []}
-                  onSelect={setSelectedEvent}
+                  pulseWarnings={pulseWarnings}
+                  onSelect={(event) => setSelectedEventId(event.id)}
                 />
               ) : (
                 <div className="grid gap-3">
-                  {(eventsByDay.get(activeDay) ?? []).map((event) => (
+                  {(eventsByDay.get(activeDay) ?? []).map((event, index) => (
                     <EventCard
                       key={event.id}
                       event={event}
+                      index={index}
                       consultants={consultants}
                       canEdit={canEdit}
+                      pulseWarning={pulseWarnings}
                       open={openId === event.id}
                       onToggle={() =>
                         setOpenId((cur) => (cur === event.id ? null : event.id))
@@ -192,7 +214,7 @@ export function AgendaView({
         event={selectedEvent}
         consultants={consultants}
         canEdit={canEdit}
-        onOpenChange={setSelectedEvent}
+        onOpenChange={(event) => setSelectedEventId(event?.id ?? null)}
       />
     </div>
   );
@@ -217,28 +239,46 @@ function EventDetailDialog({
       }}
     >
       <DialogContent
+        showCloseButton={false}
         className="max-h-[85dvh] max-w-md gap-0 overflow-y-auto p-0 sm:rounded-3xl"
         onOpenAutoFocus={(e) => e.preventDefault()}
       >
         {event && (
           <>
-            <DialogHeader className="border-b border-border/60 px-5 py-4 pr-12 text-left">
-              <DialogTitle className="font-display text-lg leading-tight">
-                {event.title}
-              </DialogTitle>
-              <DialogDescription className="sr-only">
-                Detalhes e planejamento da atividade.
-              </DialogDescription>
-              <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
-                <span className="tabular-nums">
-                  {formatTime(event.start_time)} – {formatTime(event.end_time)}
-                </span>
-                <span className="select-none text-border">|</span>
-                <span className="inline-flex min-w-0 items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{event.location}</span>
-                </span>
-              </p>
+            <DialogHeader className="flex flex-row items-start gap-2 space-y-0 border-b border-border/60 px-5 py-4 text-left">
+              <div className="min-w-0 flex-1">
+                <DialogTitle className="font-display text-lg leading-tight">
+                  {event.title}
+                </DialogTitle>
+                <DialogDescription className="sr-only">
+                  Detalhes e planejamento da atividade.
+                </DialogDescription>
+                <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-muted-foreground">
+                  <span className="tabular-nums">
+                    {formatTime(event.start_time)} –{" "}
+                    {formatTime(event.end_time)}
+                  </span>
+                  <span className="select-none text-border">|</span>
+                  <span className="inline-flex min-w-0 items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{event.location}</span>
+                  </span>
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1">
+                <RefreshButton />
+                <DialogClose asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Fechar"
+                    title="Fechar"
+                    className="h-9 w-9 shrink-0 rounded-full text-muted-foreground"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </DialogClose>
+              </div>
             </DialogHeader>
             <div className="px-5 pb-4 pt-2">
               {canEdit ? (
@@ -256,7 +296,10 @@ function EventDetailDialog({
   );
 }
 
-const HOUR_PX = 72;
+// 87.5% taller than the original 72px so each hour has more breathing room.
+const HOUR_PX = 135;
+const MIN_HOUR_PX = 80;
+const MAX_HOUR_PX = 320;
 
 function timeToMinutes(date: string) {
   const d = new Date(date);
@@ -271,7 +314,10 @@ interface PositionedEvent {
   height: number;
 }
 
-function layoutDay(events: AgendaEventData[]): PositionedEvent[] {
+function layoutDay(
+  events: AgendaEventData[],
+  hourPx: number
+): PositionedEvent[] {
   const sorted = [...events].sort(
     (a, b) =>
       timeToMinutes(a.start_time) - timeToMinutes(b.start_time) ||
@@ -311,8 +357,8 @@ function layoutDay(events: AgendaEventData[]): PositionedEvent[] {
         event: e,
         col: colOf.get(e.id) ?? 0,
         cols,
-        top: ((start - rangeStart) / 60) * HOUR_PX,
-        height: Math.max(24, ((end - start) / 60) * HOUR_PX),
+        top: ((start - rangeStart) / 60) * hourPx,
+        height: Math.max(8, ((end - start) / 60) * hourPx),
       });
     }
     cluster = [];
@@ -332,11 +378,71 @@ function layoutDay(events: AgendaEventData[]): PositionedEvent[] {
 
 function DayCalendar({
   events,
+  pulseWarnings,
   onSelect,
 }: {
   events: AgendaEventData[];
+  pulseWarnings: boolean;
   onSelect: (event: AgendaEventData) => void;
 }) {
+  const [hourPx, setHourPx] = useState(HOUR_PX);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const pinchRef = useRef<{ distance: number; hourPx: number } | null>(null);
+  const hourPxRef = useRef(hourPx);
+  hourPxRef.current = hourPx;
+
+  // Pinch to zoom the hour scale on touch devices. One finger still scrolls.
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+
+    const distance = (touches: TouchList) => {
+      const first = touches[0];
+      const second = touches[1];
+      if (!first || !second) return 0;
+      return Math.hypot(
+        first.clientX - second.clientX,
+        first.clientY - second.clientY
+      );
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 2) return;
+      const startDistance = distance(event.touches);
+      if (startDistance === 0) return;
+      pinchRef.current = {
+        distance: startDistance,
+        hourPx: hourPxRef.current,
+      };
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      const pinch = pinchRef.current;
+      if (!pinch || event.touches.length !== 2) return;
+      const currentDistance = distance(event.touches);
+      if (currentDistance === 0) return;
+      event.preventDefault();
+      const next = pinch.hourPx * (currentDistance / pinch.distance);
+      setHourPx(Math.min(MAX_HOUR_PX, Math.max(MIN_HOUR_PX, next)));
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (event.touches.length < 2) pinchRef.current = null;
+    };
+
+    node.addEventListener("touchstart", onTouchStart, { passive: true });
+    node.addEventListener("touchmove", onTouchMove, { passive: false });
+    node.addEventListener("touchend", onTouchEnd);
+    node.addEventListener("touchcancel", onTouchEnd);
+
+    return () => {
+      node.removeEventListener("touchstart", onTouchStart);
+      node.removeEventListener("touchmove", onTouchMove);
+      node.removeEventListener("touchend", onTouchEnd);
+      node.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, []);
+
   const { rangeStart, rangeEnd, positioned } = useMemo(() => {
     if (events.length === 0) {
       return { rangeStart: 7 * 60, rangeEnd: 24 * 60, positioned: [] };
@@ -350,22 +456,22 @@ function DayCalendar({
     return {
       rangeStart: Math.floor(min / 60) * 60,
       rangeEnd: Math.min(24 * 60, Math.ceil(max / 60) * 60),
-      positioned: layoutDay(events),
+      positioned: layoutDay(events, hourPx),
     };
-  }, [events]);
+  }, [events, hourPx]);
 
-  const totalHeight = ((rangeEnd - rangeStart) / 60) * HOUR_PX;
+  const totalHeight = ((rangeEnd - rangeStart) / 60) * hourPx;
   const hourMarks: number[] = [];
   for (let m = rangeStart; m <= rangeEnd; m += 60) hourMarks.push(m);
 
   return (
-    <div className="flex w-full">
+    <div ref={containerRef} className="flex w-full touch-pan-y">
       <div className="relative w-12 shrink-0" style={{ height: totalHeight }}>
         {hourMarks.map((m) => (
           <div
             key={m}
             className="absolute right-2 text-[10px] font-medium tabular-nums text-muted-foreground"
-            style={{ top: ((m - rangeStart) / 60) * HOUR_PX + 2 }}
+            style={{ top: ((m - rangeStart) / 60) * hourPx + 2 }}
           >
             {m >= 24 * 60
               ? "24:00"
@@ -379,7 +485,7 @@ function DayCalendar({
           <div
             key={`h-${m}`}
             className="absolute inset-x-0 border-t border-border/50"
-            style={{ top: ((m - rangeStart) / 60) * HOUR_PX }}
+            style={{ top: ((m - rangeStart) / 60) * hourPx }}
           />
         ))}
         {hourMarks.map((m) =>
@@ -387,24 +493,37 @@ function DayCalendar({
             <div
               key={`h30-${m}`}
               className="absolute inset-x-0 border-t border-dashed border-border/25"
-              style={{ top: ((m + 30 - rangeStart) / 60) * HOUR_PX }}
+              style={{ top: ((m + 30 - rangeStart) / 60) * hourPx }}
             />
           ) : null
         )}
 
-        {positioned.map(({ event, col, cols, top, height }) => {
+        {positioned.map(({ event, col, cols, top, height }, index) => {
           const needsPlanning = event.requires_planning !== false;
           const done =
             needsPlanning &&
             event.plans.length > 0 &&
             event.plans.every((p) => p.isCompleted);
+          // Very short events (e.g. 15 min meetings) only get one line, so
+          // their block never spills over the next event.
+          const compact = height < 44;
           return (
-            <button
+            <motion.button
               key={event.id}
               type="button"
               onClick={() => onSelect(event)}
               title={event.title}
-              className="hover:shadow-pop group absolute overflow-hidden border-l-[3px] px-2 py-1 text-left transition-all hover:z-20 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.3,
+                delay: Math.min(index * 0.05, 0.45),
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={cn(
+                "hover:shadow-pop group absolute overflow-hidden border-l-[3px] text-left transition-all hover:z-20 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                compact ? "px-1.5" : "px-2 py-1"
+              )}
               style={{
                 top: top + 1,
                 height: height - 2,
@@ -414,21 +533,38 @@ function DayCalendar({
                 backgroundColor: `${event.color_code}26`,
               }}
             >
-              <span className="flex w-full items-start justify-between gap-1">
-                <span className="block min-w-0 flex-1 truncate text-[11.5px] font-semibold leading-tight text-brand-ink">
+              <span
+                className={cn(
+                  "flex w-full items-start justify-between gap-1",
+                  compact && "h-full items-center"
+                )}
+              >
+                <span
+                  className={cn(
+                    "block min-w-0 flex-1 truncate font-semibold text-foreground",
+                    compact
+                      ? "text-[11px] leading-none"
+                      : "text-[13px] leading-tight"
+                  )}
+                >
                   {event.title}
                 </span>
-                {needsPlanning && (
+                {needsPlanning && !compact && (
                   <span
-                    className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                    className={cn(
+                      "mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full",
+                      pulseWarnings && "animate-warning-pulse"
+                    )}
                     style={{ backgroundColor: done ? "#6DB344" : "#F68D2E" }}
                   />
                 )}
               </span>
-              <span className="mt-0.5 block truncate text-[10px] leading-tight text-muted-foreground">
-                {formatTime(event.start_time)} · {event.location}
-              </span>
-            </button>
+              {!compact && (
+                <span className="mt-0.5 block truncate text-[11px] leading-tight text-muted-foreground">
+                  {formatTime(event.start_time)} · {event.location}
+                </span>
+              )}
+            </motion.button>
           );
         })}
       </div>
@@ -469,23 +605,33 @@ function ViewToggle({
 
 function EventCard({
   event,
+  index,
   consultants,
   canEdit,
   open,
+  pulseWarning,
   onToggle,
 }: {
   event: AgendaEventData;
+  index: number;
   consultants: string[];
   canEdit: boolean;
   open: boolean;
+  pulseWarning: boolean;
   onToggle: () => void;
 }) {
   const needsPlanning = event.requires_planning !== false;
 
   return (
     <motion.div
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.32,
+        delay: Math.min(index * 0.06, 0.5),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={{ y: -2, transition: { duration: 0.2 } }}
       className="min-w-0"
     >
       <Card
@@ -512,7 +658,7 @@ function EventCard({
               onClick={onToggle}
               className="w-full text-left"
             >
-              <EventSummary event={event} />
+              <EventSummary event={event} pulseWarning={pulseWarning} />
             </button>
           ) : (
             <NoPlanningSummary event={event} />

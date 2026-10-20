@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from "framer-motion";
 import { BookOpen, Check, Pencil, X } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -26,6 +27,11 @@ export function ScriptureEditor({
     {} as FormState
   );
   const prev = useRef(state);
+  const reduceMotion = useReducedMotion();
+  const [typed, setTyped] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+
+  const scripture = initialScripture.trim();
 
   useEffect(() => {
     if (state === prev.current) return;
@@ -37,6 +43,39 @@ export function ScriptureEditor({
       toast.error(state.error);
     }
   }, [state]);
+
+  // Type the company scripture in on the dashboard; reduced-motion users get
+  // the full text straight away.
+  useEffect(() => {
+    if (editing) return;
+
+    if (!scripture) {
+      setTyped("");
+      setIsTyping(false);
+      return;
+    }
+
+    if (reduceMotion) {
+      setTyped(scripture);
+      setIsTyping(false);
+      return;
+    }
+
+    let index = 0;
+    setTyped("");
+    setIsTyping(true);
+
+    const timer = window.setInterval(() => {
+      index += 1;
+      setTyped(scripture.slice(0, index));
+      if (index >= scripture.length) {
+        window.clearInterval(timer);
+        setIsTyping(false);
+      }
+    }, 24);
+
+    return () => window.clearInterval(timer);
+  }, [scripture, editing, reduceMotion]);
 
   if (editing) {
     return (
@@ -85,8 +124,17 @@ export function ScriptureEditor({
     <div className="group mt-3 flex max-w-xl items-start gap-2.5">
       <BookOpen className="mt-0.5 h-4 w-4 shrink-0 -scale-x-100 text-muted-foreground" />
       <p className="text-[15px] italic leading-relaxed text-muted-foreground">
-        {initialScripture.trim() ? (
-          <>“{initialScripture}”</>
+        {scripture ? (
+          <>
+            <span aria-hidden="true">
+              “{typed}
+              {isTyping && (
+                <span className="ml-0.5 animate-pulse font-light">|</span>
+              )}
+              {!isTyping && "”"}
+            </span>
+            <span className="sr-only">{scripture}</span>
+          </>
         ) : (
           <span className="text-muted-foreground/60">
             Adicione a escritura da companhia…

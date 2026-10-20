@@ -3,7 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root,
+  .theme-light {
+    color-scheme: light;
+
     /* Brand */
     --brand-cyan: 189 84% 72%; /* #7DE3F4 */
     --brand-cyan-strong: 190 97% 41%; /* #01B6D1 */
@@ -33,6 +36,30 @@
     --input: 192 25% 88%;
     --ring: 189 84% 60%;
     --radius: 0.9rem;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --background: 200 45% 7%;
+    --foreground: 189 32% 96%;
+    --card: 200 38% 10%;
+    --card-foreground: 189 32% 96%;
+    --popover: 200 38% 10%;
+    --popover-foreground: 189 32% 96%;
+    --primary: var(--brand-cyan);
+    --primary-foreground: var(--ink);
+    --secondary: var(--brand-magenta);
+    --secondary-foreground: 0 0% 100%;
+    --muted: 200 30% 15%;
+    --muted-foreground: 197 16% 66%;
+    --accent: var(--brand-green);
+    --accent-foreground: 0 0% 100%;
+    --destructive: var(--brand-magenta);
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 24% 20%;
+    --input: 200 24% 20%;
+    --ring: 189 84% 55%;
   }
 }
 
@@ -64,6 +91,24 @@
         transparent 60%
       );
     background-attachment: fixed;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(
+        1100px 520px at 110% -10%,
+        hsl(var(--brand-cyan) / 0.12),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 460px at -12% 108%,
+        hsl(var(--brand-magenta) / 0.08),
+        transparent 55%
+      ),
+      radial-gradient(
+        700px 400px at 50% 120%,
+        hsl(var(--brand-green) / 0.06),
+        transparent 60%
+      );
   }
   h1,
   h2 {
@@ -173,6 +218,30 @@
       #ffffff 78%
     );
   }
+  .dark .tile-cyan {
+    background-image: radial-gradient(
+      130% 130% at 0% 0%,
+      hsl(var(--brand-cyan) / 0.32) 0%,
+      hsl(var(--card)) 62%,
+      hsl(var(--card)) 100%
+    );
+  }
+  .dark .tile-orange {
+    background-image: radial-gradient(
+      130% 130% at 0% 0%,
+      hsl(var(--brand-orange) / 0.32) 0%,
+      hsl(var(--card)) 62%,
+      hsl(var(--card)) 100%
+    );
+  }
+  .dark .tile-green {
+    background-image: radial-gradient(
+      130% 130% at 0% 0%,
+      hsl(var(--brand-green) / 0.32) 0%,
+      hsl(var(--card)) 62%,
+      hsl(var(--card)) 100%
+    );
+  }
   .shadow-soft {
     box-shadow:
       0 1px 2px hsl(var(--ink) / 0.04),
@@ -212,6 +281,25 @@
   100% {
     background-position: 200% 50%;
   }
+}
+
+/* Four 0.5s beats = a 2s pulse used when the page first loads. */
+@keyframes warning-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(245, 158, 11, 0));
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.45);
+    filter: drop-shadow(0 0 7px rgba(245, 158, 11, 0.95));
+  }
+}
+
+.animate-warning-pulse {
+  animation: warning-pulse 0.5s ease-in-out 4;
 }
 
 .animate-float {

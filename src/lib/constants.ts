@@ -1,5 +1,8 @@
 export const GUEST_DISPLAY_NAME = "Visitante";
 
+// localStorage key for the light/dark theme preference (see ThemeToggle).
+export const THEME_STORAGE_KEY = "fsy-theme";
+
 // Returned by every write action while in guest mode. The mutation is skipped
 // entirely, so the demonstration never touches the database.
 export const GUEST_MODE_MESSAGE =

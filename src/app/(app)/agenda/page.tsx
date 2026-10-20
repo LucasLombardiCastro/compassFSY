@@ -45,7 +45,13 @@ export interface AgendaEventData {
 
 export const metadata: Metadata = { title: "Agenda" };
 
-export default async function AgendaPage() {
+interface AgendaPageProps {
+  searchParams: Promise<{ day?: string | string[] }>;
+}
+
+export default async function AgendaPage({ searchParams }: AgendaPageProps) {
+  const { day } = await searchParams;
+  const initialDay = typeof day === "string" ? day : undefined;
   const user = await getSessionUser();
 
   if (!user) {
@@ -137,6 +143,7 @@ export default async function AgendaPage() {
           canEdit={true}
           companyName={user.companyName}
           assistantNames={assistantNames}
+          initialDay={initialDay}
         />
       </>
     );
@@ -222,6 +229,21 @@ export default async function AgendaPage() {
         )
       : allCompanies;
 
+  // A CA is paired with the other assistant coordinator assigned to the same
+  // companies ("dupla"). They can open each other's CA activities; everyone
+  // else (leadership) keeps seeing the full list.
+  const partnerIds =
+    targetRole === "ASSISTANT_COORDINATOR"
+      ? new Set(
+          myCompanies.flatMap((c) =>
+            [
+              c.assistant_coordinator_male_id,
+              c.assistant_coordinator_female_id,
+            ].filter((id): id is string => Boolean(id) && id !== profileId)
+          )
+        )
+      : null;
+
   const consultantsByCompany = (companyId: string) =>
     allConsultants
       .filter((x) => x.company_id === companyId)
@@ -234,12 +256,10 @@ export default async function AgendaPage() {
     consultantsByCompany
   );
 
-  const assistants =
-    targetRole === "ASSISTANT_COORDINATOR"
-      ? []
-      : profiles
-          .filter((p) => p.role === "ASSISTANT_COORDINATOR")
-          .map((p) => ({ id: p.id, full_name: p.full_name }));
+  const assistants = profiles
+    .filter((p) => p.role === "ASSISTANT_COORDINATOR")
+    .filter((p) => (partnerIds ? partnerIds.has(p.id) : true))
+    .map((p) => ({ id: p.id, full_name: p.full_name }));
 
   const assistantGroups: PlanGroup[] = buildAssistantCoordinatorGroups(
     assistants,
@@ -256,6 +276,7 @@ export default async function AgendaPage() {
         canEdit={true}
         companies={companyGroups}
         assistants={assistantGroups}
+        initialDay={initialDay}
       />
     </>
   );

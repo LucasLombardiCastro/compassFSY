@@ -1,12 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { CalendarCheck2, MapPin, NotebookPen } from "lucide-react";
+import { useState } from "react";
 
 import type { AgendaEventData } from "@/app/(app)/agenda/page";
 import { WarningNotebook } from "@/components/shared/warning-notebook";
+import { PersonCarousel } from "@/features/planning/components/person-carousel";
 import { PlanEditor } from "@/features/planning/components/plan-editor";
-import { cn, formatTime, initials } from "@/lib/utils";
+import { cn, formatTime } from "@/lib/utils";
 
 interface EventPlanEditorProps {
   event: AgendaEventData;
@@ -73,45 +74,7 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
   }
 
   if (event.is_separated && consultants.length > 0) {
-    return (
-      <div className="space-y-5">
-        {consultants.map((name, i) => {
-          const idx = i + 1;
-          const plan = event.plans.find((p) => p.consultantIndex === idx);
-          return (
-            <motion.div
-              key={`${event.id}-${idx}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: i * 0.05 }}
-            >
-              <div className="mb-3 flex items-center gap-2.5">
-                <span className="brand-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-brand-ink">
-                  {initials(name)}
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-foreground">
-                    {name}
-                  </p>
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                    Consultor(a)
-                  </p>
-                </div>
-              </div>
-              <PlanEditor
-                eventId={event.id}
-                consultantIndex={idx}
-                consultantName={name}
-                placeholder={`O que ${name} vai fazer nessa atividade?`}
-                initialText={plan?.planningText ?? ""}
-                initialCompleted={plan?.isCompleted ?? false}
-                showHeader={false}
-              />
-            </motion.div>
-          );
-        })}
-      </div>
-    );
+    return <SeparatedPlanEditors event={event} consultants={consultants} />;
   }
 
   const plan = event.plans.find((p) => p.consultantIndex === 0);
@@ -130,6 +93,59 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
   );
 }
 
+function SeparatedPlanEditors({
+  event,
+  consultants,
+}: {
+  event: AgendaEventData;
+  consultants: string[];
+}) {
+  const [activeIndex, setActiveIndex] = useState(1);
+  const active = consultants.some((_, i) => i + 1 === activeIndex)
+    ? activeIndex
+    : 1;
+
+  return (
+    <div className="space-y-4">
+      <PersonCarousel
+        people={consultants.map((name, i) => {
+          const idx = i + 1;
+          const plan = event.plans.find((p) => p.consultantIndex === idx);
+          return {
+            consultantIndex: idx,
+            name,
+            done: plan?.isCompleted ?? false,
+          };
+        })}
+        value={active}
+        onChange={setActiveIndex}
+      />
+
+      {consultants.map((name, i) => {
+        const idx = i + 1;
+        const plan = event.plans.find((p) => p.consultantIndex === idx);
+        return (
+          <div
+            key={`${event.id}-${idx}`}
+            className={cn(idx !== active && "hidden")}
+          >
+            <PlanEditor
+              eventId={event.id}
+              consultantIndex={idx}
+              consultantName={name}
+              placeholder={`O que ${name} vai fazer nessa atividade?`}
+              initialText={plan?.planningText ?? ""}
+              initialCompleted={plan?.isCompleted ?? false}
+              showHeader={false}
+              visible={idx === active}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function isEventPlanned(event: AgendaEventData) {
   if (event.requires_planning === false) return true;
   return event.plans.length > 0 && event.plans.every((p) => p.isCompleted);
@@ -138,9 +154,11 @@ function isEventPlanned(event: AgendaEventData) {
 export function EventSummary({
   event,
   className,
+  pulseWarning = false,
 }: {
   event: AgendaEventData;
   className?: string;
+  pulseWarning?: boolean;
 }) {
   const planned = isEventPlanned(event);
   const noPlanning = event.requires_planning === false;
@@ -168,7 +186,7 @@ export function EventSummary({
           (planned ? (
             <NotebookPen className="h-5 w-5 text-brand-green" />
           ) : (
-            <WarningNotebook className="h-5 w-5" />
+            <WarningNotebook className="h-5 w-5" pulse={pulseWarning} />
           ))}
       </div>
     </div>

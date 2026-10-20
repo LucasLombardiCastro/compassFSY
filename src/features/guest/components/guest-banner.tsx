@@ -16,7 +16,7 @@ export function GuestBanner() {
         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-cyanStrong/15 text-brand-cyanStrong">
           <Eye className="h-3.5 w-3.5" />
         </span>
-        <p className="text-[13px] font-medium leading-tight text-brand-ink">
+        <p className="text-[13px] font-medium leading-tight text-foreground">
           <span className="font-bold">Modo Visitante</span> · dados de
           demonstração — nenhuma alteração é salva no banco de dados.
         </p>

@@ -73,6 +73,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
     }).format(new Date(`${key}T12:00:00`));
 
   const dayCards = perDay.map((day) => ({
+    dateKey: day.key,
     label: formatDayKey(day.key),
     total: day.total,
     done: day.done,
@@ -91,7 +92,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
             <FullLogo className="mt-1 h-16 w-16 shrink-0 rounded-2xl object-cover sm:h-20 sm:w-20" />
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-widest text-brand-cyanStrong">
-                Bem-vindo à companhia
+                Bem-Vindo à
               </p>
               <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                 {company.name}
@@ -106,7 +107,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
             <Link
               href="/agenda"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-ink/90"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-ink/90 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
             >
               <CalendarDays className="h-4 w-4" />
               Ver agenda

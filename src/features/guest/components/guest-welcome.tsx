@@ -150,7 +150,7 @@ export function GuestWelcome() {
             exit={{ opacity: 0, scale: 0.8, y: 12 }}
             onClick={() => setOpen(true)}
             title="Rever o tour do modo visitante"
-            className="shadow-pop fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-ink text-white transition-transform hover:scale-105"
+            className="shadow-pop fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-ink text-white transition-transform hover:scale-105 dark:bg-primary dark:text-primary-foreground"
           >
             <HelpCircle className="h-6 w-6" />
           </motion.button>
@@ -183,10 +183,10 @@ export function GuestWelcome() {
                   <MiniTemple className="h-full w-full rounded-2xl object-cover" />
                 </span>
                 <div>
-                  <p className="font-display text-base font-extrabold leading-none text-brand-ink">
+                  <p className="font-display text-base font-extrabold leading-none text-foreground">
                     Compass FSY
                   </p>
-                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-ink/60">
+                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-foreground/60">
                     Campinas 2027
                   </p>
                 </div>

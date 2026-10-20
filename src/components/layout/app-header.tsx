@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { MiniTemple } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ export function AppHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container flex h-16 max-w-5xl items-center justify-between">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-3 sm:gap-6">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <span className="shadow-pop flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl">
               <MiniTemple className="h-full w-full rounded-xl object-cover" />
@@ -87,7 +88,7 @@ export function AppHeader({
 
         <div className="flex items-center gap-3">
           {isGuest ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cyan/20 px-3 py-1.5 text-xs font-bold text-brand-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cyan/20 px-3 py-1.5 text-xs font-bold text-foreground">
               <span className="hidden sm:inline">{displayName}</span>
               <span className="sm:hidden">Visitante</span>
             </span>
@@ -96,6 +97,7 @@ export function AppHeader({
               {displayName}
             </span>
           )}
+          <ThemeToggle />
           <form action={logoutAction}>
             <Button
               variant="ghost"

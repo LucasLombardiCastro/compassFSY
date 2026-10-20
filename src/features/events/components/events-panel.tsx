@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -9,6 +8,13 @@ import type { AdminEvent } from "@/app/(app)/admin/page";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
 import { deleteEvent } from "@/features/events/actions";
 import { EventForm } from "@/features/events/components/event-form";
@@ -81,32 +87,6 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
         </Button>
       </div>
 
-      <AnimatePresence initial={false}>
-        {formOpen && (
-          <motion.div
-            key="event-form"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <Card className="shadow-soft border-border/60">
-              <CardContent className="p-5">
-                <p className="mb-4 font-display text-sm font-bold uppercase tracking-widest text-brand-magenta">
-                  {editing ? "Editar atividade" : "Nova atividade"}
-                </p>
-                <EventForm
-                  key={editing?.id ?? "new"}
-                  event={editing}
-                  onClose={() => setFormOpen(false)}
-                />
-              </CardContent>
-            </Card>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {events.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           Nenhum evento cadastrado ainda.
@@ -172,6 +152,33 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
           </div>
         </div>
       )}
+
+      <Dialog
+        open={formOpen}
+        onOpenChange={(v) => {
+          setFormOpen(v);
+          if (!v) setEditing(undefined);
+        }}
+      >
+        <DialogContent className="max-h-[85dvh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-display">
+              {editing ? "Editar atividade" : "Nova atividade"}
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              Formulário para criar ou editar uma atividade da agenda.
+            </DialogDescription>
+          </DialogHeader>
+          <EventForm
+            key={editing?.id ?? "new"}
+            event={editing}
+            onClose={() => {
+              setFormOpen(false);
+              setEditing(undefined);
+            }}
+          />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

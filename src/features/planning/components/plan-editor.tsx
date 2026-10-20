@@ -14,7 +14,7 @@ import { savePlan, toggleCompleted } from "@/features/planning/actions";
 import type { FormState } from "@/lib/action-result";
 import { cn } from "@/lib/utils";
 
-const MAX_TEXTAREA_HEIGHT = 160;
+const MAX_TEXTAREA_HEIGHT = 320;
 
 interface PlanEditorProps {
   eventId: string;
@@ -24,6 +24,9 @@ interface PlanEditorProps {
   initialText: string;
   initialCompleted: boolean;
   showHeader?: boolean;
+  /** False while the editor is hidden by a selector; recalculates height when
+   * it becomes visible again. */
+  visible?: boolean;
 }
 
 export function PlanEditor({
@@ -34,6 +37,7 @@ export function PlanEditor({
   initialText,
   initialCompleted,
   showHeader = true,
+  visible = true,
 }: PlanEditorProps) {
   const [value, setValue] = useState(initialText);
   const [baseline, setBaseline] = useState(initialText);
@@ -45,6 +49,10 @@ export function PlanEditor({
 
   const [checkPending, startCheck] = useTransition();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const baselineRef = useRef(baseline);
+  baselineRef.current = baseline;
+  const completedRef = useRef(checked);
+  completedRef.current = checked;
 
   useEffect(() => {
     if (state === prev.current) return;
@@ -57,12 +65,29 @@ export function PlanEditor({
     }
   }, [state]);
 
+  // Adopt text saved from another device when the parent refreshes. Only when
+  // there are no local edits, so we never clobber what the user is typing.
   useEffect(() => {
+    if (initialText === baselineRef.current) return;
+    if (valueRef.current !== baselineRef.current) return;
+    baselineRef.current = initialText;
+    setBaseline(initialText);
+    setValue(initialText);
+  }, [initialText]);
+
+  useEffect(() => {
+    if (initialCompleted === completedRef.current) return;
+    completedRef.current = initialCompleted;
+    setChecked(initialCompleted);
+  }, [initialCompleted]);
+
+  useEffect(() => {
+    if (!visible) return;
     const ta = textareaRef.current;
     if (!ta) return;
     ta.style.height = "auto";
     ta.style.height = `${Math.min(ta.scrollHeight, MAX_TEXTAREA_HEIGHT)}px`;
-  }, [value]);
+  }, [value, visible]);
 
   const dirty = value !== baseline;
 
@@ -99,7 +124,7 @@ export function PlanEditor({
           "Descreva o que os consultores irão fazer nessa atividade"
         }
         className={cn(
-          "max-h-[160px] min-h-[64px] w-full resize-none overflow-y-auto rounded-2xl border border-border/70 bg-background px-4 py-3.5 text-[15px] leading-relaxed",
+          "max-h-[320px] min-h-[140px] w-full resize-none overflow-y-auto rounded-2xl border border-border/70 bg-background px-4 py-3.5 text-[15px] leading-relaxed",
           "placeholder:text-muted-foreground/60",
           "focus-visible:border-brand-cyanStrong/50 focus-visible:ring-2 focus-visible:ring-brand-cyan/25 focus-visible:ring-offset-0",
           "transition-all duration-200"

@@ -20,7 +20,7 @@ export default async function LoginPage() {
     .order("name", { ascending: true });
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
+    <div className="theme-light grid min-h-dvh bg-background text-foreground lg:grid-cols-[1.1fr_1fr]">
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-brand-ink p-12 text-white lg:flex">
         <div className="brand-gradient absolute inset-0 opacity-90" />
         <div className="dot-grid absolute inset-0 opacity-20 mix-blend-overlay" />

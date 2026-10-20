@@ -82,7 +82,7 @@ export function AgendaExport({
         variant="outline"
         size="touch"
         onClick={handlePrint}
-        className="gap-2 rounded-full border-brand-orange/40 bg-brand-orange/10 text-brand-ink hover:bg-brand-orange/20"
+        className="gap-2 rounded-full border-brand-orange/40 bg-brand-orange/10 text-foreground hover:bg-brand-orange/20"
         title="Baixar a agenda em PDF"
       >
         <FileDown className="h-4 w-4 text-brand-orange" />
