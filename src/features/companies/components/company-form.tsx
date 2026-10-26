@@ -1,16 +1,18 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
+import { Trash2, UserRound } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { AdminCompany } from "@/app/(app)/admin/page";
+import type { AdminCompany, AdminConsultant } from "@/app/(app)/admin/page";
 import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { upsertCompany } from "@/features/companies/actions";
 import type { FormState } from "@/lib/action-result";
+import { CONSULTANT_SEX_COLORS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 interface CoordinatorOption {
   id: string;
@@ -20,22 +22,35 @@ interface CoordinatorOption {
 interface CompanyFormProps {
   company?: AdminCompany;
   coordinators: CoordinatorOption[];
+  consultants: AdminConsultant[];
   onClose: () => void;
 }
 
 export function CompanyForm({
   company,
   coordinators,
+  consultants,
   onClose,
 }: CompanyFormProps) {
-  const [names, setNames] = useState<string[]>(
-    company ? (company.consultants.length ? company.consultants : [""]) : [""]
+  const [selectedIds, setSelectedIds] = useState<string[]>(
+    company?.consultantIds ?? []
   );
   const [state, action, pending] = useActionState(
     upsertCompany,
     {} as FormState
   );
   const prev = useRef(state);
+
+  const selected = selectedIds
+    .map((id) => consultants.find((c) => c.id === id))
+    .filter((c): c is AdminConsultant => Boolean(c));
+
+  const addConsultant = (id: string) => {
+    if (!id) return;
+    setSelectedIds((current) =>
+      current.includes(id) ? current : [...current, id]
+    );
+  };
 
   useEffect(() => {
     if (state === prev.current) return;
@@ -77,41 +92,72 @@ export function CompanyForm({
       </div>
 
       <div className="space-y-2">
-        <Label>Consultores</Label>
-        {names.map((name, i) => (
-          <div key={i} className="flex items-center gap-2">
-            <Input
-              name="consultantNames"
-              value={name}
-              onChange={(e) =>
-                setNames((prev) =>
-                  prev.map((n, idx) => (idx === i ? e.target.value : n))
-                )
-              }
-              placeholder={`Consultor(a) ${i + 1}`}
+        <Label htmlFor="consultantPicker">Consultores</Label>
+        {selected.map((consultant) => (
+          <div
+            key={consultant.id}
+            className="flex items-center gap-2 rounded-lg border border-border/60 px-2.5 py-1.5"
+          >
+            <UserRound
+              className="h-4 w-4 shrink-0"
+              style={{ color: CONSULTANT_SEX_COLORS[consultant.sex] }}
+              aria-hidden
             />
+            <span className="min-w-0 flex-1 truncate text-sm">
+              <span className="font-mono text-xs text-muted-foreground">
+                {consultant.code}
+              </span>{" "}
+              {consultant.fullName}
+            </span>
             <Button
               type="button"
               variant="ghost"
               size="icon"
+              aria-label={`Remover ${consultant.fullName}`}
+              title="Remover"
               onClick={() =>
-                setNames((prev) => prev.filter((_, idx) => idx !== i))
+                setSelectedIds((current) =>
+                  current.filter((id) => id !== consultant.id)
+                )
               }
-              disabled={names.length === 1}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
+            <input type="hidden" name="consultantIds" value={consultant.id} />
           </div>
         ))}
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => setNames((prev) => [...prev, ""])}
+        <select
+          id="consultantPicker"
+          defaultValue=""
+          onChange={(event) => {
+            addConsultant(event.target.value);
+            event.target.value = "";
+          }}
+          className={cn(
+            "flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+            selected.length === 0 && "text-muted-foreground"
+          )}
         >
-          <Plus className="h-4 w-4" />
-          Adicionar consultor
-        </Button>
+          <option value="">Adicionar consultor...</option>
+          {consultants.map((consultant) => {
+            const assignedElsewhere =
+              consultant.companyId && consultant.companyId !== company?.id;
+            return (
+              <option
+                key={consultant.id}
+                value={consultant.id}
+                disabled={selectedIds.includes(consultant.id)}
+              >
+                {consultant.code} · {consultant.fullName}
+                {assignedElsewhere ? " (outra companhia)" : ""}
+              </option>
+            );
+          })}
+        </select>
+        <p className="text-xs text-muted-foreground">
+          A lista mostra todos os consultores cadastrados. Selecione para
+          adicionar à companhia.
+        </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

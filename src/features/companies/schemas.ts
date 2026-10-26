@@ -7,7 +7,7 @@ export const companyUpsertSchema = z.object({
     .string()
     .min(4, "Senha deve ter ao menos 4 caracteres")
     .optional(),
-  consultantNames: z.array(z.string().trim().min(1)).max(10).default([]),
+  consultantIds: z.array(z.string().uuid()).max(10).default([]),
   assistantCoordinatorMaleId: z.string().uuid().nullable().optional(),
   assistantCoordinatorFemaleId: z.string().uuid().nullable().optional(),
 });

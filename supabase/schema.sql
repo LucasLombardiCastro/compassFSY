@@ -55,13 +55,34 @@ create table if not exists public.companies (
 );
 
 -- ---------------------------------------------------------------
--- 3. Consultant names per company
+-- 3. Consultants (profile + optional company assignment)
+--    consultant_name is kept as the display name used by the
+--    planning UI; the structured fields power /admin → Consultores.
 -- ---------------------------------------------------------------
 create table if not exists public.company_consultants (
   id uuid primary key default gen_random_uuid(),
-  company_id uuid not null references public.companies(id) on delete cascade,
+  company_id uuid references public.companies(id) on delete set null,
+  code text,
+  first_name text,
+  last_name text,
+  age integer,
+  sex text check (sex is null or sex in ('MALE', 'FEMALE')),
+  whatsapp text,
   consultant_name text not null,
   created_at timestamptz not null default now()
+);
+
+create unique index if not exists company_consultants_code_uk
+  on public.company_consultants (code)
+  where code is not null;
+
+-- ---------------------------------------------------------------
+-- 3b. Dress code per event day
+-- ---------------------------------------------------------------
+create table if not exists public.event_day_settings (
+  date date primary key,
+  dress_code text not null default '',
+  updated_at timestamptz not null default now()
 );
 
 -- ---------------------------------------------------------------
@@ -207,6 +228,7 @@ $$;
 alter table public.profiles enable row level security;
 alter table public.companies enable row level security;
 alter table public.company_consultants enable row level security;
+alter table public.event_day_settings enable row level security;
 alter table public.events enable row level security;
 alter table public.activity_plans enable row level security;
 

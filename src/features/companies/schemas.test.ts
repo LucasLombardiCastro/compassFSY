@@ -2,28 +2,33 @@ import { describe, expect, it } from "vitest";
 
 import { companyUpsertSchema } from "./schemas";
 
+const CONSULTANT_ID = "cccc0000-0000-4000-8000-000000000001";
+
 describe("companyUpsertSchema", () => {
-  it("accepts a new company with a password", () => {
+  it("accepts a new company with a password and consultants", () => {
     const parsed = companyUpsertSchema.parse({
       name: "Companhia 1",
       password: "123456",
-      consultantNames: ["Ana", "Bruno"],
+      consultantIds: [CONSULTANT_ID],
     });
-    expect(parsed.consultantNames).toEqual(["Ana", "Bruno"]);
+    expect(parsed.consultantIds).toEqual([CONSULTANT_ID]);
   });
 
-  it("trims consultant names and rejects empty ones", () => {
+  it("defaults the consultant list to empty", () => {
+    const parsed = companyUpsertSchema.parse({ name: "Companhia 1" });
+    expect(parsed.consultantIds).toEqual([]);
+  });
+
+  it("rejects invalid consultant ids", () => {
     expect(
       companyUpsertSchema.safeParse({
         name: "Companhia 1",
-        consultantNames: [""],
+        consultantIds: ["not-a-uuid"],
       }).success
     ).toBe(false);
   });
 
   it("rejects names shorter than two characters", () => {
-    expect(
-      companyUpsertSchema.safeParse({ name: "A", consultantNames: [] }).success
-    ).toBe(false);
+    expect(companyUpsertSchema.safeParse({ name: "A" }).success).toBe(false);
   });
 });

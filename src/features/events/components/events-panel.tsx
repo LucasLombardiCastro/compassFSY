@@ -16,6 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
+import { DressCodeEditor } from "@/features/agenda/components/dress-code-editor";
 import { deleteEvent } from "@/features/events/actions";
 import { EventForm } from "@/features/events/components/event-form";
 import {
@@ -27,7 +28,13 @@ import {
 } from "@/lib/constants";
 import { formatDateLong, formatTime, toDateKey } from "@/lib/utils";
 
-export function EventsPanel({ events }: { events: AdminEvent[] }) {
+export function EventsPanel({
+  events,
+  dressCodes,
+}: {
+  events: AdminEvent[];
+  dressCodes: Record<string, string>;
+}) {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<AdminEvent | undefined>();
   const [pending, startDelete] = useTransition();
@@ -97,6 +104,12 @@ export function EventsPanel({ events }: { events: AdminEvent[] }) {
             days={dateKeys}
             value={activeDay}
             onChange={setActiveDay}
+          />
+
+          <DressCodeEditor
+            key={activeDay}
+            date={activeDay}
+            dressCode={dressCodes[activeDay] ?? ""}
           />
 
           <div className="space-y-2">

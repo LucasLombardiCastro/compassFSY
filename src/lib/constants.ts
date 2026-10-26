@@ -18,6 +18,16 @@ export const EVENT_COLORS = [
   { value: "#F68D2E", label: "Laranja" },
 ] as const;
 
+export const CONSULTANT_SEXES = [
+  { value: "MALE", label: "Homem" },
+  { value: "FEMALE", label: "Mulher" },
+] as const;
+
+export const CONSULTANT_SEX_COLORS: Record<string, string> = {
+  MALE: "#01B6D1",
+  FEMALE: "#E10F54",
+};
+
 export const PROFILE_ROLES = [
   { value: "DIRECTOR", label: "Casal Dir." },
   { value: "COORDINATOR", label: "Coordenador" },

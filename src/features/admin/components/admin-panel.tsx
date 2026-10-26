@@ -1,10 +1,18 @@
 "use client";
 
-import { Building2, CalendarClock, Plus, Users } from "lucide-react";
-import { useMemo, useState } from "react";
+import {
+  Building2,
+  CalendarClock,
+  ContactRound,
+  PersonStanding,
+  Plus,
+  Users,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
 import type {
   AdminCompany,
+  AdminConsultant,
   AdminCoordinator,
   AdminEvent,
 } from "@/app/(app)/admin/page";
@@ -20,6 +28,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BackupButton } from "@/features/admin/components/backup-button";
 import { CompaniesPanel } from "@/features/companies/components/companies-panel";
+import { AssignmentTool } from "@/features/consultants/components/assignment-tool";
+import { ConsultantsPanel } from "@/features/consultants/components/consultants-panel";
 import { EventsPanel } from "@/features/events/components/events-panel";
 import { LeaderEditDialog } from "@/features/leaders/components/leader-edit-dialog";
 import { LeaderForm } from "@/features/leaders/components/leader-form";
@@ -27,19 +37,37 @@ import { ROLE_LABELS } from "@/lib/constants";
 
 interface AdminPanelProps {
   companies: AdminCompany[];
+  consultants: AdminConsultant[];
   events: AdminEvent[];
+  dressCodes: Record<string, string>;
   coordinators: AdminCoordinator[];
   assistantCoordinators: AdminCoordinator[];
 }
 
 export function AdminPanel({
   companies,
+  consultants,
   events,
+  dressCodes,
   coordinators,
   assistantCoordinators,
 }: AdminPanelProps) {
   const [tab, setTab] = useState("companies");
   const [leaderOpen, setLeaderOpen] = useState(false);
+
+  // The assignment board needs the unassigned list and the company grid side
+  // by side, so it is only available from the `lg` breakpoint up.
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const handle = () => {
+      if (!query.matches) {
+        setTab((current) => (current === "assignment" ? "companies" : current));
+      }
+    };
+    handle();
+    query.addEventListener("change", handle);
+    return () => query.removeEventListener("change", handle);
+  }, []);
 
   const assignment = useMemo(() => {
     const map = new Map<string, string[]>();
@@ -67,7 +95,7 @@ export function AdminPanel({
             Painel Admin
           </h1>
           <p className="text-muted-foreground">
-            Gestão de companhias, eventos e coordenação
+            Gestão de companhias, consultores, atividades e coordenação
           </p>
         </div>
         <BackupButton />
@@ -83,11 +111,25 @@ export function AdminPanel({
             Companhias
           </TabsTrigger>
           <TabsTrigger
+            value="consultants"
+            className="min-h-[44px] gap-2 rounded-full"
+          >
+            <ContactRound className="h-4 w-4" />
+            Consultores
+          </TabsTrigger>
+          <TabsTrigger
+            value="assignment"
+            className="hidden min-h-[44px] gap-2 rounded-full lg:inline-flex"
+          >
+            <PersonStanding className="h-4 w-4" />
+            Designação
+          </TabsTrigger>
+          <TabsTrigger
             value="events"
             className="min-h-[44px] gap-2 rounded-full"
           >
             <CalendarClock className="h-4 w-4" />
-            Eventos
+            Atividades
           </TabsTrigger>
           <TabsTrigger
             value="coordinators"
@@ -102,11 +144,20 @@ export function AdminPanel({
           <CompaniesPanel
             companies={companies}
             assistantCoordinators={assistantCoordinators}
+            consultants={consultants}
           />
         </TabsContent>
 
+        <TabsContent value="consultants" className="mt-4">
+          <ConsultantsPanel companies={companies} consultants={consultants} />
+        </TabsContent>
+
+        <TabsContent value="assignment" className="mt-4 max-lg:hidden">
+          <AssignmentTool companies={companies} consultants={consultants} />
+        </TabsContent>
+
         <TabsContent value="events" className="mt-4">
-          <EventsPanel events={events} />
+          <EventsPanel events={events} dressCodes={dressCodes} />
         </TabsContent>
 
         <TabsContent value="coordinators" className="mt-4">

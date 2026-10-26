@@ -19,6 +19,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ActivityPlan,
   Company,
+  CompanyConsultant,
   FsyEvent,
   Profile,
   ProfileRole,
@@ -57,7 +58,7 @@ export default async function DashboardPage() {
   let events: FsyEvent[];
   let plans: ActivityPlan[];
   let profiles: Profile[];
-  let consultants: { company_id: string; consultant_name: string }[];
+  let consultants: CompanyConsultant[];
 
   if (isGuest) {
     allCompanies = guestCompanies();

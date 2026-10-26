@@ -14,6 +14,7 @@ so the browser keys cannot touch them.
 | `supabase/migrations/0002_roles_and_activity_type.sql` | Incremental: role rename (`STAFF`→`DIRECTOR`, `COMPANY`→`CONSULTANTS`), updated `save_activity_plan`. |
 | `supabase/migrations/0003_event_requires_planning.sql` | Incremental: adds `events.requires_planning`. |
 | `supabase/migrations/0004_agenda_diaria_fsy_2027.sql` | Data migration: replaces all events with the official agenda. |
+| `supabase/migrations/20261026120000_consultants_and_dress_code.sql` | Adds structured consultant fields/codes and the per-day `event_day_settings` (dress code). |
 
 > There is **no `0001` migration**; the base schema exists only in `schema.sql`.
 > See `docs/refactor/DB_PROPOSALS.md` for the recommended path forward.
@@ -27,8 +28,9 @@ single source for guest mode) and in `0004`/`seed.sql`. Treat drift as a real ri
 |---|---|---|
 | `profiles` | Leadership users, 1:1 with `auth.users` | `id` (PK, FK auth.users), `full_name`, `role`, `created_at` |
 | `companies` | Companies (groups of youth) | `id` (PK), `name` (unique), `password_hash`, `scripture`, `assistant_coordinator_male_id`, `assistant_coordinator_female_id` (FK profiles) |
-| `company_consultants` | Consultant names per company | `id` (PK), `company_id` (FK companies), `consultant_name` |
+| `company_consultants` | Consultant profiles (name, age, sex, WhatsApp) and optional company assignment | `id` (PK), `company_id` (FK companies, nullable), `code`, `first_name`, `last_name`, `age`, `sex`, `whatsapp`, `consultant_name` |
 | `events` | Agenda activities | `id` (PK), `title`, `start_time`, `end_time`, `location`, `color_code`, `target_roles text[]`, `is_separated`, `requires_planning` |
+| `event_day_settings` | Per-day agenda settings (dress code) | `date` (PK), `dress_code`, `updated_at` |
 | `activity_plans` | Per-activity planning text | `id` (PK), `event_id` (FK events), `company_id` (FK companies, nullable), `profile_id` (FK profiles, nullable), `consultant_index`, `planning_text`, `is_completed` |
 
 ### Relationships
@@ -76,6 +78,7 @@ Authorization is enforced in application code (`requireAdmin`, `requireCompany`,
 | Column | Allowed values |
 |---|---|
 | `profiles.role` | `DIRECTOR`, `COORDINATOR`, `ASSISTANT_COORDINATOR` |
+| `company_consultants.sex` | `MALE`, `FEMALE` (nullable for legacy rows) |
 | `events.target_roles[]` | `CONSULTANTS`, `ASSISTANT_COORDINATOR`, `COORDINATOR`, `DIRECTOR` |
 | `events.color_code` | any `text` (UI restricts to the four brand hexes) |
 | `activity_plans.consultant_index` | `0` = joint, `1..N` = individual consultant |
@@ -90,13 +93,14 @@ Authorization is enforced in application code (`requireAdmin`, `requireCompany`,
 
 ## Row Level Security
 
-RLS is **enabled** on all five tables. Only one policy exists:
+RLS is **enabled** on all six tables. Only one policy exists:
 
 | Table | Policies |
 |---|---|
 | `profiles` | `profiles_select_own` — a signed-in leader may `select` their own row |
 | `companies` | none (deny-all to anon/authenticated) |
 | `company_consultants` | none |
+| `event_day_settings` | none |
 | `events` | none |
 | `activity_plans` | none |
 

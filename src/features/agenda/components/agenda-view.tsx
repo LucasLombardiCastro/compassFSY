@@ -7,6 +7,7 @@ import {
   ChevronUp,
   LayoutGrid,
   MapPin,
+  Shirt,
   Users,
   X,
 } from "lucide-react";
@@ -24,7 +25,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { AgendaLegend } from "@/features/agenda/components/agenda-legend";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
+import { defaultDressCodeForDate } from "@/features/agenda/dress-code";
 import { AgendaExport } from "@/features/agenda/export/agenda-export";
 import { CompanyPlansModal } from "@/features/planning/components/company-plans-modal";
 import {
@@ -46,6 +49,8 @@ interface AgendaViewProps {
   assistantNames?: string[];
   /** Day selected from another page (e.g. a dashboard day card). */
   initialDay?: string;
+  /** Dress code by local date key (`YYYY-MM-DD`). */
+  dressCodes?: Record<string, string>;
 }
 
 type ViewMode = "calendar" | "cards";
@@ -59,6 +64,7 @@ export function AgendaView({
   companyName,
   assistantNames,
   initialDay,
+  dressCodes = {},
 }: AgendaViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("calendar");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -158,6 +164,14 @@ export function AgendaView({
         </div>
       </div>
 
+      {events.length > 0 && (
+        <DressCodeBanner
+          dressCode={
+            dressCodes[activeDay] ?? defaultDressCodeForDate(activeDay)
+          }
+        />
+      )}
+
       {events.length === 0 ? (
         <p className="text-muted-foreground">
           Nenhuma atividade disponível para o seu perfil.
@@ -200,6 +214,8 @@ export function AgendaView({
           </AnimatePresence>
         </div>
       )}
+
+      {events.length > 0 && <AgendaLegend />}
 
       {hasCompanies && (
         <CompanyPlansModal
@@ -569,6 +585,20 @@ function DayCalendar({
         })}
       </div>
     </div>
+  );
+}
+
+function DressCodeBanner({ dressCode }: { dressCode: string }) {
+  if (!dressCode) return null;
+
+  return (
+    <p className="flex items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
+      <Shirt className="h-4 w-4 shrink-0" aria-hidden />
+      <span>
+        <span className="font-semibold text-foreground">Roupa:</span>{" "}
+        {dressCode}
+      </span>
+    </p>
   );
 }
 
