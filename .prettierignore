@@ -9,3 +9,4 @@ public
 docs/reference
 docs/internal
 *.md
+.handbook

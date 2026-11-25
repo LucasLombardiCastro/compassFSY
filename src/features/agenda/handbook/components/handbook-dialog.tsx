@@ -211,11 +211,15 @@ function HandbookBlockView({ block }: { block: HandbookBlock }) {
     case "list":
       return (
         <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-foreground/90 marker:text-brand-magenta/70">
-          {block.items.map((item, index) => (
-            <li key={index}>
-              <InlineText text={item} />
-            </li>
-          ))}
+          {block.items.map((item, index) => {
+            const text = typeof item === "string" ? item : item.text;
+            const depth = typeof item === "string" ? 0 : (item.depth ?? 0);
+            return (
+              <li key={index} className={depth > 0 ? "ml-5" : undefined}>
+                <InlineText text={text} />
+              </li>
+            );
+          })}
         </ul>
       );
     case "quote":

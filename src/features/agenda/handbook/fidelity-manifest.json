@@ -1,0 +1,3005 @@
+{
+  "version": 1,
+  "pdfSha256": "a683f56be6dbc6e75164183ba08aac1b6a46b8493e486828bbee76cd0326406f",
+  "snapshotSha256": "5480ab94fe5c6c50f929815e67e90a48a7fb458d5c61702d4ba56e0aa8140f1a",
+  "sourceMapSha256": "5f28e830549a7134f7054c33a6363ec07cb6beb64b092b155ae9ec6b5b90bc58",
+  "generatedAt": "2026-11-25T21:38:52.958Z",
+  "entries": {
+    "welcome-message": {
+      "pages": [36],
+      "targets": {
+        "overview": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "9949692546d0c499144be3594a25f849632c3e9c3e97503922bd271970fbdc4d"
+            }
+          ],
+          "textHash": "9949692546d0c499144be3594a25f849632c3e9c3e97503922bd271970fbdc4d"
+        }
+      }
+    },
+    "day-zero-meetings": {
+      "pages": [36, 37, 38],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "6e2a8a4365856ffa37cd2aaf21fefc25111d4929f6be0bfb51db4ea4a2c7383e"
+            },
+            {
+              "kind": "subheading",
+              "hash": "3a6eb02cde269247d87dcc3394fe8f2a6e8ad15adfefdcbb70c5a1189d3cde68"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "a205ad829f5bd882c768301ca853fbc7f318efd08c3615dba94cb91bb3ad7f68"
+            },
+            {
+              "kind": "list",
+              "hash": "db71cfce60ee1f13c9b3a4fecb416077bdcc3f415a251c6e69d07fedc2803dfd",
+              "itemHashes": [
+                "b40643e6fd816ab080c9fca07ae973c2b15817dbe8cf47a937c312bbdc248f75",
+                "e9ad9571c2aa260c67118798ecdf2c62deb3d260cac398a2e322689648bf0d2d",
+                "96392f2ec84a71c1120dfe5b303549596adb2a012b0c611ed935c39406f7e3a5",
+                "1523986c3257f7e5b29bcf7678cd606a88eec39338cf8e747ca193c01966f43a",
+                "9bc2269d22734f7d2fc5413c10b5401d35835dc3e1b486d1f21439c74f013554",
+                "ddde1d7f07b7d6683144d181455ba03f4f22277584f33dde4cb3d506aef36ba2",
+                "ba5eef61d3c53d122701b1f8b4742c74115ba38f1d1dd4e6acd9c083d8343268",
+                "211d61a9ccc87ea26c0aadca8521e426b1d830766f933a50364a129e594f07e5",
+                "e5e05cccb1dcb7806be2744ce609555a9838d4346f1795eecda1011fcf2fd4ab",
+                "cde7cab90dc61c4704e5d67d6d08fe74fd1d39c23530cb07b01275a260d3cea4",
+                "878f660398770e65e8c29f5ee746980604052cc5a54dd347fd11cfb8f7704b5d",
+                "1dd6b8e0d19f6f4171a9dea8af69c609e83fcb64f9ca7984e68d1979ffc91dcd",
+                "161943390aafe2d455523940f941580c54613df857143aed12dd87f93d957531",
+                "f5ce72c4cf6a80faa3d68083e85e25739d532a2663155d26498123daf7e75db5",
+                "84ed4587cf8b5d733ee6900a4409839030bd81dea65eea00f4fcbd274a5dbeb8",
+                "89145ae27c53dd5aab257d44aad84dcdbb53ddbefc3e056fcb203fc80b043e41"
+              ],
+              "itemDepths": [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0]
+            }
+          ],
+          "textHash": "cf30477257b47a9e8b4bc275d8fa5b756d4f6fe83e4311236ef24d03637669ea"
+        }
+      }
+    },
+    "leader-meeting": {
+      "pages": [69],
+      "targets": {
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "0199d453001ed9914eb6a376d02ec98829a6f2946fea053bc65139f008f13a5b"
+            }
+          ],
+          "textHash": "0199d453001ed9914eb6a376d02ec98829a6f2946fea053bc65139f008f13a5b"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "04933e0b278753563a0a352860f19918160afd67cd4f13eb2383580356d4ffa4"
+            }
+          ],
+          "textHash": "04933e0b278753563a0a352860f19918160afd67cd4f13eb2383580356d4ffa4"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "7c5001eb21746162b5d1469159b8d7a7f0c6d5f5df463edab2d9d01173eb70d3"
+            }
+          ],
+          "textHash": "7c5001eb21746162b5d1469159b8d7a7f0c6d5f5df463edab2d9d01173eb70d3"
+        }
+      }
+    },
+    "staff-meeting": {
+      "pages": [39, 40, 41],
+      "targets": {
+        "overview": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "e769918c647715932728eb9de237b0d1d212786ed0fcd6e52af8956d572dfff6"
+            }
+          ],
+          "textHash": "e769918c647715932728eb9de237b0d1d212786ed0fcd6e52af8956d572dfff6"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "list",
+              "hash": "920ebb512fa3b4f76432b68c47919fb7bf07766591ab253083f74fb0efa6ad92",
+              "itemHashes": [
+                "f960700d80960a09ecaa3b7d6f084020836d9a50a6d1ad22eb0ec2d0cde5d2af",
+                "e1868e97850d934a55c6a19e032b02b6c3c5fac6a0b0461be40112fa06e6a22a",
+                "6f45a390617a1fdc0e71af2c0715d769285ae1366d3829de7d443f515e74d2b2",
+                "908af18e1e36a0f57443406384decded6e476197e0d79ae2f6fad2d67a9813b8",
+                "6e1fbf0c05965958b2f4187aed795077eea9552ab50fba182b277b20672a8625",
+                "363b3ac7b388037b4e7282d045d0faec5ecc7d0587671ec102c9df25cd9d42d4"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0]
+            }
+          ],
+          "textHash": "920ebb512fa3b4f76432b68c47919fb7bf07766591ab253083f74fb0efa6ad92"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "51724c8b66a8c1050e70bb658c3a6e82307c0780b251c5c2a3b8b89d302a903e"
+            },
+            {
+              "kind": "subheading",
+              "hash": "cac41ca0b6a42bd48c6b19c1dffd8bfc81b39bcc4edf72771542a88e491caf97"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "6fcc1bfd8c8aa9728a6ed725666347b0158aa584a273450559578baec3005828"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c34f036f1062b71cf717837deccb634e62ee2a03b2e161a621d76ceb4675f528"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "8810db4d5a83a9c41f448f2db2bef8ad5a2c785959f26786c110448b537ebdcb"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "078f16837a4a61e1eae0a43f080b7b854abcccc46c6c2671589eb76194f169c5"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "8768853ad2e6052e0a8c10de3bff7eff4124b6b5e26e8dcdbdc741bdd6f0df72"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "ff05d857a6f05a951c02962eaca06f3cf322be68f6a24d1f9109b0496b93cb79"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "250f76cf9904ea7ed80d0395a58f4b6d2c355c96d46a7ba942e02e8c8c643f44"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c4846a02263036fb775c2fef57529c9b7968f3d50fda0357e985c6e22e9c245e"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d0790b2481ac17c6ce2f6fa45d28672652d5ad8a9fd563cbaec3051d98de6959"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "fd4227b66d9e567d228840b8f869d3efdda38ab41b4010bc1586d3a1e34b924d"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "fce7dfee9afafe949183a41c2420b27070fe65556ad689633afa6f40d7d44c22"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "e72484cea7de01be99d6e87ca4c1b0cae563e6ad4e44a0c40a262c695f2100bf"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "b8a681182304fa666b42e168c442a767bd13e3b15a13276338d3b0b9c6db77ce"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "51cc012b881062fd1ccf17110c16eca7827593bf9d6c09930a2816c4859f3fee"
+            }
+          ],
+          "textHash": "9ca17bf184b75d24606076f8174568c91a9fe48182f612ba9e7f5f4c7cd2a2fa"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c5c9fab25d7654a4c601d092c72a9a63b6e9ca330da0a757d4e0072c6d3b46d9"
+            }
+          ],
+          "textHash": "c5c9fab25d7654a4c601d092c72a9a63b6e9ca330da0a757d4e0072c6d3b46d9"
+        }
+      }
+    },
+    "check-in": {
+      "pages": [42, 43, 44, 45],
+      "targets": {
+        "overview": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "8334d3ff949c6c0cb609c3a12d89590c06ad2c8123d6beadffbfcd9d29393800"
+            },
+            {
+              "kind": "list",
+              "hash": "1eb364994bb51053fba26c8a7650a53bc3b1508071234e73538f83c04d2ace5d",
+              "itemHashes": [
+                "44b09952fa565bfa74dc9e0f647e0a874bf1f8ad78d974684705e5a71b771be8",
+                "36f9138791a1c21a1b92345d4581b1df8d8f6eacdea217b627b35f9223d2e736",
+                "5cc26cfbf67023cb3ea2885d6599de32c5f8660a93416713d164eef0cc97bd7e",
+                "e6384dc4b79fa80920255179713ad58d28ef48dbe3d7b758be18eb1dd85aefbc",
+                "67c5deac6b1d90a23383415619e075b7fbccf1ccb7fc4f9919088531560461d7",
+                "dc9515c5fa8e4340e07ac43aebd80957450b7b757f98f6874ef492ff5653a374",
+                "40afd45e71474945f083cb3d33f0afcd523112e02e58431bd830802f9f27db60",
+                "20c81431ab378c3e9e5cffeb3c591573f9052e93b68b3ec82b41810f7a0a5e0e",
+                "2f7fcc4c2b3a76be3a70dd7becbc381b136a311bf3bb14b354c758cbb508250d"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+            }
+          ],
+          "textHash": "d8545a40d41e9c3b2d5d090e41f4de8c2315e1b2cf23b780a24d70df2a599d17"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "subheading",
+              "hash": "15cc96774f3963442d28a15cf1be2c112efd18587fdd5992c29cc57945fdda8f"
+            },
+            {
+              "kind": "list",
+              "hash": "2f42e401e3508195682c84c0dc0df6558b74d54b97273a3662e6fa9be9d8b798",
+              "itemHashes": [
+                "5e4fbd3d37b734903c5af5c54af2014d3589d2697d405423b7be2617926a8bfe",
+                "16f15f31004083264dc580e66f6204eff548cde0daf976f660177e1c24df0285",
+                "55a22f114a14db2eb834d41beb6d0f48b4476c308fa910dd60e129663a09ca13",
+                "280ecfabdc9187ade1611d03ee4658dc53f8562d9ba04ee6403c487464cbeff8",
+                "f9fb9bbb96af847941b1ed27c160446814e7b45c3f6faf69213051ecc554a61a",
+                "61b04a425d1de0d61402ce91d85918c1259cf8624253ed14f74244e96c515e5c",
+                "a2e691d20a649625935abd876d09a7488a29817fc9e94adfbb1607b1c859c140",
+                "b5c80193d31e5b686ba48213917d2e6e4c28da58dbacbb420d591bd3a98ebefd",
+                "66df089bf71561b284e5a851c2de0eeddae2397e2d899dfad6ceeda5157b7af3",
+                "2e9f400464053716420d67339c68d14d880d3842a225397a35ec562ff77842d7",
+                "01f540f7df96dba460f27623448c3fc8b84a8f4d3e07c8a38fe9b55e43e19740",
+                "028c8aa1537801080274858e352230029573c0df91a6f1e182d9cf7e1009bb3c"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "b779936d25fa485d3c83c2bf6062e6b0ce67b0f76e93a020a388927331d1bc7f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "5bc4fa370c8ac9ea768eeecab32bd627d7390931bc61a768d36556d0565cdb0c"
+            },
+            {
+              "kind": "list",
+              "hash": "0bfd08b7f4f30950108dbb15da5c2355278ca2fd465087704a63432df4499c36",
+              "itemHashes": [
+                "46bd915de33071356392df997d34514619b3ee7f0011fd508b0d4e3543b6127e",
+                "f24a8a17c987d7eb5da575adc814933b903f8439cd22452313805a48e2fc851b",
+                "79ed1fbed8b7624bfd663eed9a0d48a5008ee3124741a127840682d814676e92",
+                "dcdd2f1c15539f459189d0b31ad1c7af428fe3eee7040c03b59fd5d2c941b9c7"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "5776539d511850d5059e36863087d3eae9537ffb6facac710518a1b2fce22073"
+            },
+            {
+              "kind": "list",
+              "hash": "6fcde2f91649b4f798605d8ecc3b0cb53547cf7187eaa0b32379f0e6d75307f4",
+              "itemHashes": [
+                "89e624d3f74b6ec5f139e2498c03bdf74c0c8c1cc47bcf0b462064d36b29eee4",
+                "a0416a79ae6a49d078e0078860cbc4bd163c7c8f36008e052239f63037709553",
+                "a0e4bae4cc75a2b8814e2e3d9fa236c33ea846f353f491150f71fe5c2a99a159"
+              ],
+              "itemDepths": [0, 0, 0]
+            }
+          ],
+          "textHash": "b5b711bcbda7c46b987700a99f54cf428bd0f43e021dee0288916c893cdc20ad"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "04007a14e91bc167fba62aec1984767242854a3442ac53a702d0dd9eda93c4a3"
+            },
+            {
+              "kind": "subheading",
+              "hash": "d5bd6505362fbc6435251ec567a9bb4bf4c5ac0759693805c40917dfc58f12d0"
+            },
+            {
+              "kind": "list",
+              "hash": "5274f1d534b5b40d3d76a81c5f9ed79b07aa72f033daf614d74b1ece4d363d8f",
+              "itemHashes": [
+                "97a513504707505948d36e04d6777fa9d3f4ab498247a236b6f5e8e039e7e68f",
+                "2e85d6a4476374c1c80913fe5a4ea95b66785ed85d3b3aedb47854617fec5ef9"
+              ],
+              "itemDepths": [0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "867292b358ff7ccef9e24cb868344756f8fb5c41fa1764ce603b3d75494c9649"
+            },
+            {
+              "kind": "list",
+              "hash": "adf25344de62aaa3020cfe25cbdcc317be13c7960516329506f11735dbc6cfe2",
+              "itemHashes": [
+                "2f4a7d78bef3363065e06dd08c36950894fdd9bdc324dae538477802afe2e9da",
+                "56e3c6543cda51a885effcf39c146bcfb7fcf7ea37343c9e07540e8e83cd552b",
+                "eaea172d3879bc7eb31871126b36ccb11adb15fff11f7b7d7fdb166843a1f75d",
+                "e2117ee3b18212e2425038a585f603b0848156c8a4936630615cf52d39df07cd",
+                "02937741e38188e159704383e32031adb630250944c52b6188e83565c03ba7cb",
+                "e039cb27cb23c1c694696e102c061d1b323ebdf912063316179ea727e75d1b75"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "53e4e90a61f8b414ba27f92c5e88525618283d9b50d032638639ba36d17aa783"
+            },
+            {
+              "kind": "subheading",
+              "hash": "b25c113377ed60a73a8cdfdef0e338a020a3207c43c429b1a25e46f0d4c49144"
+            },
+            {
+              "kind": "list",
+              "hash": "15f0f5ebeb564c84eb0761770eb79d63228adff90ecce799a2b8b4fcabdb2fe8",
+              "itemHashes": [
+                "36289ef58ce51165a80519d5d65ad4873c7c6ae763afd1a389741650ef7659fe",
+                "6c10c52b00514e29a8866d02924181a85cfa9f7d1453ec4baf194eba677c85cd",
+                "45d603cf0d8c02de01f3ef5adb3d58bdc88168e83d62430d540347b71c27ada2"
+              ],
+              "itemDepths": [0, 0, 1]
+            },
+            {
+              "kind": "subheading",
+              "hash": "a81f0f00cc1d41e21c26fad61802dc513d607ed11caa01efb9d9d6ce24637b46"
+            },
+            {
+              "kind": "list",
+              "hash": "cf6fc22aeb2ad0bbcf90c1e1755ba141c4a7506d8a4745ee04e9eaa20488c18c",
+              "itemHashes": [
+                "b23e57eecd3d121b42d32b4e4aa1747c6ac4e4292be80372cd9fb5594ced6c44",
+                "fe8c799f7600df4c518f72ea29d72165e3acf1fdfbd0257463c38954e84aba8a",
+                "6c10c52b00514e29a8866d02924181a85cfa9f7d1453ec4baf194eba677c85cd",
+                "19cae14271dcbbd0a6ae07189e267501a756ddbe45e2e56ef407ef6d5080d1a0",
+                "4dafdb40206fbc117e7fa682c2307b1896f57c5dad4147a25f2fb15a01b59982",
+                "7b94e30594fe0011780b545b0352b11cd823d6dbee369d3019e8b2965f1123c5"
+              ],
+              "itemDepths": [0, 0, 0, 1, 1, 1]
+            },
+            {
+              "kind": "subheading",
+              "hash": "2754946299aee6717e9a3cb72713e42813d419468866789828d56712bfeae7e8"
+            },
+            {
+              "kind": "list",
+              "hash": "054c4f5b9f5af3c055ffffb55bffabfea91eaeb2a01f71da6b7ff583624dc8ca",
+              "itemHashes": [
+                "10f5f884a123ee61419cf9e403ad8b8d228b1d6f50f0b03e8d0b8b0ee6dbaedb"
+              ],
+              "itemDepths": [0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "074296fe1c9c626c6aa2c86b9329f0c314d0f278635e552871e0df43987c9919"
+            },
+            {
+              "kind": "list",
+              "hash": "72c133b3b0fe9833e790d9fbcfb3310c8c03deb72c845cf4927d4d58e2b7bd00",
+              "itemHashes": [
+                "ff538ae89bae3f2bda8704a72aa56c73636a6526cc4b546209194f51cb29d374",
+                "3790db3b6f97c33f000091508bb2a2cfa2a3f8a07b8590cb8245b75b36bce808",
+                "a6b8d30fad2f1b5b329f380aa846c8ee224e42724297d3faad0517da89913021"
+              ],
+              "itemDepths": [0, 0, 0]
+            }
+          ],
+          "textHash": "20db35a1c08597e8a3afeb72190418ac4548f71a05e31f617085b762fa8d507e"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "621f0373fe8eaa1198e63fc1ad8bf96dfe98550d179e88802b92c0f46ba359e6"
+            }
+          ],
+          "textHash": "621f0373fe8eaa1198e63fc1ad8bf96dfe98550d179e88802b92c0f46ba359e6"
+        }
+      }
+    },
+    "know-consultant": {
+      "pages": [46, 47, 48, 49, 50],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "a69eeee1b422de8dfe26390aea02b0c5b60ccc782cc6ca20077f862c2d0cea54"
+            },
+            {
+              "kind": "subheading",
+              "hash": "b7536d830cabb2b54bbdf81b6cb700a538a7664ef2a18fe89a2710e98bb13425"
+            },
+            {
+              "kind": "list",
+              "hash": "eacfcf069197600dff552d8b59032fba5786ce268cdbc7d9fc2f4bec897fb23d",
+              "itemHashes": [
+                "bf5f60bbad72315be5a3940e8f007373365a99cd5d15ecc52537c706fc1eee43",
+                "25d4bc7e80ebb24ccaf46ed2f7ff676cc382aef2556635bd9a416ce675dfa4f2",
+                "6914c5440dcc6cc2ac511c5ce24a4d1be364e5bab49bc7b1c417e4f7f05108a4",
+                "e44565e617a6c165b415197543179b47932173b33e80dedc1eae517bf3383fbb",
+                "e356e1ce48525b906068cb50aeae049e487a12140fbf7612af21695b4e0c1cbd"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "d62d4948d00a200c1306e8ec7791876911683ccfa01efa2af4da0618d97763bf"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "7c55216810f4f84af23eff31005378459ad1e1b564a16639af6d1c4a96f9bf1a"
+            },
+            {
+              "kind": "subheading",
+              "hash": "afdae206e3731ebd7fe9875eb63707799523413ad654ff8216230a5d15281558"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "5fd100632958a9e6907def9fd72f5f1d97fd9366ffeabc43fb5403cf843c3974"
+            },
+            {
+              "kind": "subheading",
+              "hash": "bd34ee8f8b1326fadd9b2014eba86a6c42633ab0df6c3dbf1d4da4ae7043ea7d"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "b063885c558856d5eb4791ea022626bba512ea310264d6ff7b202805531892f5"
+            },
+            {
+              "kind": "subheading",
+              "hash": "68ccbb13ae31920aecc49d6754135320b7164adb3181f18187a7ffb43ce0f0bb"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "599d842bfb71f5dc7ab01d778bac26ce08cd55f9e211a6d23da01cceb8edc7c4"
+            },
+            {
+              "kind": "subheading",
+              "hash": "65291f90c201de6186078f7cd55ef354ca72e90b9d0f7a34b5db699f24de7c88"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "58f603e150407cc1ec2063686dc5951a1bd16154222773dbfd19a71f4f73fe0a"
+            },
+            {
+              "kind": "list",
+              "hash": "5b1a06f937ae994dc1b0cff2e9aff61dd4b9759421544dd231d1daa1e2398629",
+              "itemHashes": [
+                "19e47ef7541d607a3e334b9a144ece645174b5118374248d558db7926374df2e",
+                "0e859ef655082791254fb4f43ab96d81108e9cb088c6438730eaeaed4a6c64d4",
+                "769ebd1f6830aba3bbac5912b3c938c6f0a741a0077cb92aa9d63ba8d8587c61",
+                "d8468317f43808ccee8659db28a9c753e243defc7e614fc1fcdaeb95fe62f2d2",
+                "07078fd03b7376638b669d828ad4549c1f6641b88242ce2813f40e89eba22f0c",
+                "bab305dcf110457e66c51bf3eb5da75d342d25a2b9151f218fdbb3253e4cbefb"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "1ed191e1b718dd7a6cb03132d6685376131441d9cc38d76e1d0a95866aa33f5a"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "250b0f0783bf34ed9153a70f12560caa6203e97c9489751213ef7d184a06837b"
+            },
+            {
+              "kind": "list",
+              "hash": "9f3887b012d7185d6c1a9632bf633c67bdd014390d38e38097616bead9403f0e",
+              "itemHashes": [
+                "d67d05d5a312d823cd59b2dfc605b52a7f7e34f4129db7e31b1b0261a9a3eccc",
+                "7eb133e53e17325d573c055030fa4f4e823b8c7efe600b3a70a569d58ac41d89",
+                "b2742a81f474d134fe29d20fa5689e4e2eae037e1120c39d50b3a764eb994891",
+                "b8d1409b3bdfb9786fdcf5d87ee139d3a09a5a1796082253f57322ff1075e08f",
+                "fea348334731ebb031df2aae8003cd2da806f402d63c43c551896816f70af0e5",
+                "27a7e2a30c75c821591ed73140cb5741da376ba668f52afce2253d19a8ab9cdc",
+                "f8beaa971467c926b906cc7832b45b13f838075df5f94fe3d77367aa9e425175"
+              ],
+              "itemDepths": [0, 0, 0, 1, 1, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "d3168311360591453b6d8c6bc4d3dd16989535f8fd54280622e3dfe99d46df49"
+            },
+            {
+              "kind": "list",
+              "hash": "396944dd73f3f756a1e4d749f07f7f9992af5ab2c957c3ae32015f9b351b6189",
+              "itemHashes": [
+                "fe6cdc114add5a8ef608a26909e99088057e5d872a32c30c50145f241bd40e7e",
+                "a91e310043e51008462356c867eba6c33dd7d0b4345224e4a2abc02460ab87f6",
+                "6ab1b266dc8ffafab9c4ad029d48325b15fa15030524f4456e1487fdfb1dcbde",
+                "5f04c9716dd47ca1f8f2c85f309b890f47414c77c0f0dd5f5907a0f2d67aa12a",
+                "22bb96cf0e5c484379f67e0f7c3363a3e60fb144ffb2482edaf39019aabfb6cd"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "8edb574f0c06e03d6800efd474d9e2a93e05ad0f410908a3260d30601dd59512"
+            }
+          ],
+          "textHash": "21cec40efb070be1cea08d4d7c4e158dad15f5f97746f04e719478e82b4a1138"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "list",
+              "hash": "837ac87437b9930c88cc68fafa41caf55dec6a4a7037b958f0441b73dea40e8b",
+              "itemHashes": [
+                "0f2443f0671196f4e311a3bf5a31237277b2610b29708bcb25b3b86550987963",
+                "d3cc62c84ef3eb90e1f8d6dad080135673dd3ec6336987cf68f6aa20ab71b797",
+                "f32a527ba84b2942c923c7c211af632e7cc93ecd8db652a57bf7f09cf3a63aab"
+              ],
+              "itemDepths": [0, 0, 0]
+            }
+          ],
+          "textHash": "837ac87437b9930c88cc68fafa41caf55dec6a4a7037b958f0441b73dea40e8b"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "13aebbc0be0174468ddc0489f9611859c24af70812a85472197f60e4a86b8c32"
+            }
+          ],
+          "textHash": "13aebbc0be0174468ddc0489f9611859c24af70812a85472197f60e4a86b8c32"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c01740c422d22bf74f486ccbd78b70479e4d2fb6f64b0503a0220bfc07efa6fc"
+            }
+          ],
+          "textHash": "c01740c422d22bf74f486ccbd78b70479e4d2fb6f64b0503a0220bfc07efa6fc"
+        }
+      }
+    },
+    "know-company": {
+      "pages": [51, 52, 53, 54, 55, 56],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "subheading",
+              "hash": "fee472aae98005ac4f8b44796f72552a959da9e7114e63551988a42c7652ea1f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "2bf59722c408f796034f1689c372cdb050576ebc8a967c0dacc7220853061c94"
+            },
+            {
+              "kind": "list",
+              "hash": "ba4884dc4f4fb1095c5525ada4f8eed60372cdb1b71704f8dad1f78de66792b7",
+              "itemHashes": [
+                "deb264a4c9f2a4db57aa97d67259ceb8ddfeb255e041c63bbad8f03dfee203c7",
+                "5489d53220f5bb4d48d17c7e8da5ffe7bcc4e531ccb828af49097f2280b5d28c",
+                "b265a9d153f4a7ef78b8524a06ffc6d94bf1e297f55989dda30df72be6b6ddce",
+                "a4a629acdc3ac0b6e9456f95c2b38af7201998538f8531dab1b7239d5fd037cc"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d1cbaa24807eed329d36e7d374ec188bfb540abb6cd398cfa3de7b691b791ddc"
+            },
+            {
+              "kind": "subheading",
+              "hash": "4a727551cd97c1fdb5d5e5a4c23a37773767e887fb41328f92ed8e47f3d9ad3c"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "dc8cd16dc0bb143d3d03995301ec506706e999129190b225e2a650ede036d778"
+            },
+            {
+              "kind": "subheading",
+              "hash": "8b06ddd31d9b9b69db37d6645f71be8847d4199e9163667438a3702e6b48536f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "6a827d66a337cb571095e3829b090a84e200789eea28b3de18e4a48362eda3f3"
+            },
+            {
+              "kind": "subheading",
+              "hash": "2614363b4f6d15d76de4f97a3772a8b032c7d3e71e78d397a3722c683890d94d"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "88803012ff39fa65cd7acb09f79efcde973de5dd3e775136cf8a81777d46c6df"
+            },
+            {
+              "kind": "subheading",
+              "hash": "b62c3c2a32ddcd89b0ae04dafaa280c79648ddc004c8b6fbcf26bb350194e226"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "7b1b2a2dfd5abaebbb515d7173393149127fc050c34d6dca58246e9e6e5793e6"
+            },
+            {
+              "kind": "subheading",
+              "hash": "2cc249b2ea6999c2e4e61bafdbad138eecaa67365c17ea98ceea40d6864acdaf"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "073000bdec4918cb92b8fb100949abfdf65906f5c2b80a54a9c4d9f1de14919b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "0f2dba0a52da6a5811f81aabb4d08af8ffbde886f7e2628285d50d7a818192a1"
+            },
+            {
+              "kind": "subheading",
+              "hash": "2595ee7ca9e6a32f772fd24916e7f1049c8203fc65f5b4a81b36d67071a7ab4b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "92193ab79ca508f575e5e5202a85c72c6395e1c06648f22f4d2262967a52f73c"
+            },
+            {
+              "kind": "subheading",
+              "hash": "1011f93fc1d2bf979f2868f3a0fd0eea15fd8b5c16897f04dda2301c371be464"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "e55acff6eaf5977338e1487b5930aefe3beb00a0d2066302a7c804e3e6b43b8d"
+            },
+            {
+              "kind": "subheading",
+              "hash": "4c7c17f0dd15e0086c8f95ac657f60ea4135beee66b98c090b90bdf5b6cf2380"
+            },
+            {
+              "kind": "list",
+              "hash": "6a4ddf9143113d83e0979495005e8ae05b4dcf4579b9a6fb8e83972e9dff5354",
+              "itemHashes": [
+                "6b57fbc85c85dd403b94ef6216900887d7add712cc9b2f9e06d09b191844fe4f",
+                "e2a94cd49b34950547dd4f70f76dc24abf0c73abecde799d489dd83a5159f29e"
+              ],
+              "itemDepths": [0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "fee472aae98005ac4f8b44796f72552a959da9e7114e63551988a42c7652ea1f"
+            },
+            {
+              "kind": "list",
+              "hash": "d2f4fed167e1c3043e00b01e548dee7f97e7ad0307938b5d626548402b7e0469",
+              "itemHashes": [
+                "1a74681ca21b8d57c85790fc1daee0e0a3056b3b5357f3ba7b60b71b25d6a773",
+                "ba66031cbfee12aa8105c7a1153411495c132a4f9109deb494b7c239404e7939",
+                "1b27c44223b72924a3be8a9c2f9946e0fcf87a3023de83e51ce8bfc8f2ec82a2",
+                "8a48541819d60497d6419dedc8a87afe10b99e06545baedfd27bcb6083a53b89",
+                "38afc288d6a0bd1947828d5790b523a5fa02666f21bd1c5ff6a6ce8753722133",
+                "68a4b5391ee6fa6d5ac6a796fe517ed66637dfb340160acc79e93f5ce8321f9b"
+              ],
+              "itemDepths": [0, 0, 1, 1, 1, 1]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "a6855cf580968f11ad1ebdec87402f9d41b03726a94d60820502f7857f833dbc"
+            },
+            {
+              "kind": "subheading",
+              "hash": "24ef33b8cdebd30151c4c866dd378cfe9727a75fd18f282b91cd6b7e64a86d68"
+            },
+            {
+              "kind": "list",
+              "hash": "03576b471e07e356b6dbb4febbf73889b6a6addf077dc5b6c160f8eff929914e",
+              "itemHashes": [
+                "7aa15cbaeab20de04474572e72558886ac567972b66812b6bce9d72010438185",
+                "300c6f279315ea2e1b47f9ced46cea22f1c1c6550ddd964db1677f24138298db",
+                "ece4f19bea625891521f4fef1df9d3ae0ea58d48819df4f250e2982d6692050e",
+                "68f99eda0eb16932e8d33d80c41c1057bc0a2011df60e8d2e9e82257422c388b",
+                "af1fb15cc5157bc4c606fd163e290f3811e16bf7edb41b974434b867e1029e89"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "e874d31aa5e78718b9e2faff70ac5460e4137da2ffaae9e525970adeb9d0946a"
+            },
+            {
+              "kind": "subheading",
+              "hash": "a07a3cbed5ae3b385c590167e71e7c2bfe0d3ef2bb1c82d63b3a105fc52bab8f"
+            },
+            {
+              "kind": "list",
+              "hash": "bba7508446e7eba9a844157b0cb96daff5ec2892563bd539fb00e21e663c59ff",
+              "itemHashes": [
+                "f0af35d9f5df84a1cc9222f58660910df9b472099a27d184de58f9469ba5a895"
+              ],
+              "itemDepths": [0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "4fc46369bfd4e21fbc075ada78474b2bcd906f263a0dc1afc45caa49ddad6c64"
+            },
+            {
+              "kind": "list",
+              "hash": "7c075c8a411648cb325d81da6131c6b74281cd2cf07f844413ffb97fb26f6a00",
+              "itemHashes": [
+                "594c5b9eac0f070637dfba8b1133aed1c9e0898b434b0a5276fc284cd3d0cced",
+                "f1b6b3ce2c7db577876e533f48a1db76202562767ae076fd4cac7301c80be955",
+                "324b78c1b1d428764fc50eb79e83f339aaa10661155fd690c4e1720ad2d60739",
+                "810c0cbdfb5a1b46f547ae35663d38f5d3beded2ccca8ef2e71fbc985a3281a4",
+                "8c78d730841d49d21ee6fce6f330cbf6b4b11f28b06493c8fe84d1111daf511d"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "e27d029b4515532079089f6625cef03d18b258c0847885c0b4ac3a99429f11d9"
+            },
+            {
+              "kind": "list",
+              "hash": "af90705734d586d95ef969fe990e28160690763ea78f6129928dcb08bb72a691",
+              "itemHashes": [
+                "7c4d36913e72fe4ff01c0d9ecd4d2e211cdd8446d6e02d501709a6637e529973",
+                "4aafe2040447586cf01a27c9669a9e6b2a6a98b8bb283942032f7f4a9969a5aa"
+              ],
+              "itemDepths": [0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "17df432217e6ebe65a5851e8e7b48ee24783749c68c95ea0ad704b28e48f7733"
+            }
+          ],
+          "textHash": "307ae9d98d6905a088254cd1948514c997a051b83498e32526c10ac4f102ea93"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "a5ea4f305beae9a3470330ce0426b7e92ed5c04376107eab2d4f933aa2bd4d99"
+            }
+          ],
+          "textHash": "a5ea4f305beae9a3470330ce0426b7e92ed5c04376107eab2d4f933aa2bd4d99"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "13aebbc0be0174468ddc0489f9611859c24af70812a85472197f60e4a86b8c32"
+            }
+          ],
+          "textHash": "13aebbc0be0174468ddc0489f9611859c24af70812a85472197f60e4a86b8c32"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "afe34e229e023c0a140e38a3fe2ef5ccf8e8f7476e35cc0e264ea007e5895754"
+            }
+          ],
+          "textHash": "afe34e229e023c0a140e38a3fe2ef5ccf8e8f7476e35cc0e264ea007e5895754"
+        }
+      }
+    },
+    "orientation": {
+      "pages": [56, 57, 58, 59],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "6ee24f562323b7e7c68d63a004a62079ac66a20a1d786393421745c8dedac134"
+            },
+            {
+              "kind": "list",
+              "hash": "b0df6db3ac86695c682aea724a7038805758ce2ab6f043a1a106007da018c2e4",
+              "itemHashes": [
+                "f8a1ec65aa8ca53b46a005abfdea0da41aeb6886c04f340b193caff758a8b295",
+                "864d9991d7ff0c4d38b99ac4e040dac8cc58b19364850eaab741ce9e0bd63580",
+                "6367b506d357986d877ea4c508e392969c62a640871663a92579fbfa7333d107",
+                "c19321c176cb79a4c16fa6726672c4992488f86596776efc833de8acf81516e3"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "note",
+              "hash": "57f98bd64d6f634887cb00b5bcc514dc1f288fe163404f538bee0029d7384caf"
+            }
+          ],
+          "textHash": "acb453ad3e10a2535dd5308512c99186bbaf0035b26e28b87cb28f37804dfa00"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "d938efa4a88b3cf3dca3a3f6afb3719fcf7e50607797086e5a426d4fe04c5867"
+            },
+            {
+              "kind": "list",
+              "hash": "0be47f7b719ffb4eefc85f70577ef3a00babc7f81cf5a8371ba6170f451f2c1e",
+              "itemHashes": [
+                "318b509e608f115699e178d866b1193e886aaaa2c3660f4333c34470179f1cbb",
+                "53711b1edb8581cd8f5c0df0f73c13aba48d9d696aa88193864e3280aa15af23",
+                "e552ece6475c79cfd9fb5c82a952ec552afb38682319944755425278b1aa7a3a"
+              ],
+              "itemDepths": [0, 0, 0]
+            }
+          ],
+          "textHash": "e237fe90c847256fb75911969360fc8e0754d3e2f14c1a7f83524d0e6c5d5e3b"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "note",
+              "hash": "b7e093eaa222d4bfece69b6f43e5b7b10a4a5beb7e1d4d7f6a55d74569237c02"
+            },
+            {
+              "kind": "list",
+              "hash": "66dbbb03fe80e5bcd5441adfc69fa4a11f41d4084d9da5045161ba9488effece",
+              "itemHashes": [
+                "34ad5d25d1df9e2ef45f29389a6506f684b076865ad9991c0b2b0b13ded2c4bf",
+                "47ed37d6e188adc96d3ff833704df381277888c536301f7cec1327fa896c418e",
+                "de5b5a9ff7b9b5ff44f1847e552092272e958fcc3da609a6c47d0b4b8add1c29",
+                "0d75c8908bb1a1ed8617ce1a780a7d3140470d6135e35851397bb5e85e7e4d79",
+                "65da88bea058938e8ca33512e64c0efd269fac19a3c847f2be8fb64ff4b5364b",
+                "b4d096bb596bf0ec61b4be079663894eeea9c0005e12fd40bd6abe8eefdf9b00",
+                "603b4d766ce65d3f289dfcc4229c5d2ec9d5a2eb528c8129dd64606a5914002a"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "bfc683cbbde0c0b6ce203c3098168b13742c9a447bc42d95a0b0009e30c78a46"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "200553d839b052fe9859ebffa756b742e578879a1814c4c754f4fca0b569ae5a"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "dcbc6fa32ab9b44ba283909d782d3be68058ed4433be5d8888b855af56fad1db"
+            },
+            {
+              "kind": "list",
+              "hash": "32bb788fb20d7c3a242c2fc1215806aa861d5a16a10533daf1004f85acc9b6a4",
+              "itemHashes": [
+                "0d2b990ad85794a9864d68a93ae373e6737c1814a7b80a0d1366ad57e3c25788",
+                "0f0b40329963a2d45d5fd0f0dc4804862fa8a6293fbc286e14349479105a919a",
+                "355f8af788bed43998084de41e2a861870f3cb09be85ae07547c2baef3765c54",
+                "ba0782e19ecc893394a57ad674e1f2f21b9f9198b86b184459c96d8728bb0b70",
+                "99e64bf0113c3f6da7a6fcdd03cd39f7aea6cf6db7952b02a6304970a0023443",
+                "b00f66c14879487379e35f2f6769a75999b23abf48d62087abfa5acb5c6ab20e",
+                "c8fc5b19aaec87087e4da7e03062245b187effc1c2221e3924f16ea698dd6237",
+                "5e24828f5f715bfe8b409ec861ef4c913eb181c45104cbd0750354432306a963",
+                "6fa9aca91a0ba7a456ca87e345af00c5f2b8fc5eb103afa391977ea999d05e7c",
+                "8e5e4f4de6dc8022cdd1ff2197befd7a486021be60a050704e726bbb551a367e",
+                "020568035e952eaa4083afb4760fe341528ece2a0919088c41c6be44a22b4851"
+              ],
+              "itemDepths": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          ],
+          "textHash": "d8c6390726850c5d4cb9e3f49e931a7b949d8ac79e998df17beb9810615d386e"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "63e7fdcbd1069d4b76ad5c8a9c55627915c26c9bcabd7964e90f7ee9270e4980"
+            }
+          ],
+          "textHash": "63e7fdcbd1069d4b76ad5c8a9c55627915c26c9bcabd7964e90f7ee9270e4980"
+        }
+      }
+    },
+    "home-evening-games": {
+      "pages": [60, 61, 62],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "f7df9adcb1c030cb8346522835c32266cfe153e966787b2034e11d595a781fb9"
+            },
+            {
+              "kind": "subheading",
+              "hash": "5db882cd02e95d6270faefc572e7b84fae3a5d036184243db981e42e48326bf5"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d29bdea372d4e52af405412ceb322612466a0f8a73359b02860b9f4f0531c536"
+            },
+            {
+              "kind": "list",
+              "hash": "711621e9e48edaeb83a001504aaf06d379dc0a614403d10d930054db10ef9e3a",
+              "itemHashes": [
+                "53bf03e512dc63c4e840daeb1fe255c3d60fbe1f2100375c162bc89cf3e67969",
+                "9d13d10e581b73a845ed79051f8bec534de1b6cdd25bcc2d3360391f1f8168b7",
+                "d19dcf62874e3b11e133a6ef10003832f8fef8b7f3f9481b6ab72930b968afa6",
+                "43f295c40212f48a26ee8dd8343408d30cd4c73ea0f4efd8211337e4104d5cbe",
+                "3d43e328e3dfd8786cbce167ecf407294b242fe59f7eb7c4c63883401f37bde8",
+                "45fbe16be576125c9463a4bf0f6b7139d677d6633ab5cdae553a3301adc984e7",
+                "3468f8eda41ce6f8f59ca6546fe9bfb08a575f56f693926f810d590307f93371",
+                "acaa9203ec074434ff88f9f8b9b25240460e8b9a8c67e14bd2a91de8c10204f4",
+                "68f5be9046d4f934c67bfe0bf8e4ddb40afd5015ec841db9053c6940d97edd49",
+                "590c421d374f5081cfa63f6ab337d644c4a76bfdbbc7d3145ef2850d0de58c17"
+              ],
+              "itemDepths": [0, 0, 1, 1, 1, 0, 1, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d168bd88422b1155b0824ae22ded288ccc9f330b64172dedf8434a45258c8efa"
+            },
+            {
+              "kind": "subheading",
+              "hash": "698f3be638dbda008394de37d8c9b78250107faf72fca907a36009ad1306195c"
+            },
+            {
+              "kind": "subheading",
+              "hash": "6a6b80536c46c9ef2fcc4fbf5a142318a642e476057a487c5993ef74e397646b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "8154c299679d883b1e07408d128b23a861e731fd575f5850b637b4b62f69bbd1"
+            },
+            {
+              "kind": "subheading",
+              "hash": "c42658e29f92ed369ad4374b4ea2625e4cd678c3e96a40b2e9fb3e7a3a65c814"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "243128fa8a087c073be85bed07e455396fa43f955015fcb8841ceb5e7ce6ae9b"
+            },
+            {
+              "kind": "subheading",
+              "hash": "8f080e38c491b81cb52cb7547e18067d4abeda99b2135007a3801fad28156718"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "bb8b667efa4f8d16e2a48868f0696b31237e0e6a9428bfc2bbeaa762d71a2841"
+            }
+          ],
+          "textHash": "6b1c486eab65a77c70a83f99e199a868bc501208d26c5f3168eaf3c8eebb292b"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "bd99173091a70a70e68d34fb6d719b6b2c3466149d46791c84a9178e08f7e679"
+            }
+          ],
+          "textHash": "bd99173091a70a70e68d34fb6d719b6b2c3466149d46791c84a9178e08f7e679"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "9a59612b096d41cd02421106fe6f269550dc5612ec3d1b913e0ca79a6bad8d05"
+            }
+          ],
+          "textHash": "9a59612b096d41cd02421106fe6f269550dc5612ec3d1b913e0ca79a6bad8d05"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "54aca6d8e917eba0da2df5dda563f4797aa5656003a07a25aa18683461cd5d67"
+            }
+          ],
+          "textHash": "54aca6d8e917eba0da2df5dda563f4797aa5656003a07a25aa18683461cd5d67"
+        }
+      }
+    },
+    "home-evening-lesson": {
+      "pages": [62, 63],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "0740656917725c00e9597ac73af79e36c0cbf26ab6577b8071d918fa20a56053"
+            }
+          ],
+          "textHash": "0740656917725c00e9597ac73af79e36c0cbf26ab6577b8071d918fa20a56053"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "6b182225a7b1150b7093c5b08bc911e2eece6542db2724ab8be83fbccf81272e"
+            }
+          ],
+          "textHash": "6b182225a7b1150b7093c5b08bc911e2eece6542db2724ab8be83fbccf81272e"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "6070eadd1461d96a9e54221f824652396417da0a78df15de4ee9056216f8a55f"
+            },
+            {
+              "kind": "subheading",
+              "hash": "2d07fe55efe38b292c780cb61b1b71b141c56d23a08503d4edc2966201f6fa42"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "42c827acfde653879f2ff30357f19a2f0faf9f187dde444fccc08fe61e792996"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "7f5cf985cf7664acd9693c1bbe15518d43166cfac1f71177d8857f03a6a9e83e"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "819072a8677043fcb9f30a74e99e8725e0645454fafe73c2d35f56df6b61760b"
+            },
+            {
+              "kind": "list",
+              "hash": "3bd8f73d8857d4c08c7c32ef029ae9b21b7ed484a33074374182ce8261ef8b76",
+              "itemHashes": [
+                "6d4b9d78f4150da10d19f61dc5ca128d6aa1a05ef92824d089680490bfe6d392",
+                "87a17ed2a2dd0350836ac4ebd3abdf85cfb726643e2d179f612146d61939db91",
+                "ec9288a69dab082f7b6c20604eab6dd30996963508aa0f2d861cf74dfe72501d",
+                "f45bb844948539224da39610cb8949bf32169150901ac581d7773f443d468cac",
+                "924eff99d08344a6fe3617c1673ba1a290e1aa6d9d968c81a91d63e2e507dd7b"
+              ],
+              "itemDepths": [1, 1, 1, 1, 1]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "1be808757234044dfff82e4e0eef437e6bb0753aa5eb3ec0e298db66fd7d7604"
+            }
+          ],
+          "textHash": "c3d09be97c64407afbf574e331f73c634b8d2a263cc3b2c35153c689833ba46d"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "2f9bf27b4ae37ca3ddf03ab728c4875dac875a31a4a3a94cd4b76e6f75ad66a2"
+            }
+          ],
+          "textHash": "2f9bf27b4ae37ca3ddf03ab728c4875dac875a31a4a3a94cd4b76e6f75ad66a2"
+        }
+      }
+    },
+    "meals": {
+      "pages": [63, 64, 74, 82],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c946e54a154b3b1c37e64d36e7fd850b33a6f977919ae5e7174b6b5a5f6c2d4d"
+            },
+            {
+              "kind": "list",
+              "hash": "0138f6b4baf77f7a8d64e64bfbdb009f5f95c6c3588ba63aa5b4fdd476dc8459",
+              "itemHashes": [
+                "0a6768ea0c1bdded4ab2e951e8cc6e2461da2d615b5d12569a19cbed75982ab2",
+                "d2006097bb555f8345ed590e9edb8d9cd2366abcfd6afdc5236ebddd5634a16d"
+              ],
+              "itemDepths": [0, 0]
+            }
+          ],
+          "textHash": "483b19625814d7c6fc2d4952fe94c23959018fabb45e525887250a9a3f574226"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "4d51f3c315f3be2fdd63504344ab35e066492f598d296aca35ae58806adb2a12"
+            }
+          ],
+          "textHash": "4d51f3c315f3be2fdd63504344ab35e066492f598d296aca35ae58806adb2a12"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "a7b27f9607d737d1d12dff3ae5203a72d37772741e56a923e551723909fdd11f"
+            }
+          ],
+          "textHash": "a7b27f9607d737d1d12dff3ae5203a72d37772741e56a923e551723909fdd11f"
+        }
+      }
+    },
+    "meal-musical": {
+      "pages": [63, 64, 74, 75],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c0afd98bef41378642b29c5a0acdc54c64a2520ac5a41874a8a9df32109de499"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c946e54a154b3b1c37e64d36e7fd850b33a6f977919ae5e7174b6b5a5f6c2d4d"
+            },
+            {
+              "kind": "list",
+              "hash": "0138f6b4baf77f7a8d64e64bfbdb009f5f95c6c3588ba63aa5b4fdd476dc8459",
+              "itemHashes": [
+                "0a6768ea0c1bdded4ab2e951e8cc6e2461da2d615b5d12569a19cbed75982ab2",
+                "d2006097bb555f8345ed590e9edb8d9cd2366abcfd6afdc5236ebddd5634a16d"
+              ],
+              "itemDepths": [0, 0]
+            }
+          ],
+          "textHash": "77f76da3878cf5f6e66e879112758c76d6aaac339ac6783c7c4ab1acf49364d8"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "727d71d1c7d8533ca9e4ad885a0a5206af766bfa0163e01d529131c6a2628753"
+            }
+          ],
+          "textHash": "727d71d1c7d8533ca9e4ad885a0a5206af766bfa0163e01d529131c6a2628753"
+        }
+      }
+    },
+    "reflect": {
+      "pages": [64, 65, 66],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "e47def51f341acc330fccf7f0f72c5b4ce1633855b3b66baac012d12f014e0e6"
+            },
+            {
+              "kind": "list",
+              "hash": "8e2bba491a5242770a5acf41c4860bd0e23d9b07b33447c306257b1d9872f64b",
+              "itemHashes": [
+                "94bd04a805a04c9b32acdcb9bdc49dadf1841524a35fbc5393a63b54c5aa994b",
+                "4293cf471be8e5dac56fe59d592bde74cfcdc9cd85c94e1342104db7e7e754a2",
+                "a127a6ef5aaaf342f77551b7d7c70c1eeca967faefafe5019bc532b85b442ec3"
+              ],
+              "itemDepths": [0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "6bb415ef2ba9411b261eaee2ea2d7a38c0a6e87361ec0ddab98a1b06d92cf7f6"
+            },
+            {
+              "kind": "subheading",
+              "hash": "114ec34005b784199e8b0dc4cc5aedab492e67eb323fa414b229acc740c5501f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "b11f7f21804ff5c3cfbd47353a01cd665eddc928f73becfed9dfb96aab8f23d3"
+            },
+            {
+              "kind": "subheading",
+              "hash": "bd6e20dd39336aee1a42939b632b4b2709f50e0bd2ba1bb83f84a073365f0400"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "1dd1a36b9596e2cb898c38024311ce12ef5e5b271acce24e6a7dd02d87b99b4e"
+            },
+            {
+              "kind": "subheading",
+              "hash": "dac8ccdcd1c68af643e2ad9cf62ac67814bcbab6803ec49811ded634dfb6e9fc"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d182a5932279e1c82a8a914fefe4b59d044fec6c191c3d85a548396763e256ac"
+            },
+            {
+              "kind": "subheading",
+              "hash": "b57fb50eebb625ade77a41964159ace9fb8c651ae411ade3cfb2b79515f8b215"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "b422d375c4fdcb49b12d36ccff16dc5e699953f35722e331919a8d6618bc4e7b"
+            },
+            {
+              "kind": "subheading",
+              "hash": "7557a62cb43c9793fbc333fb8c74f4e950ac9ef7ab1611375406a48f5056c10b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "fa810719bd13009670a89d2ea8a5cb2b5dcc01d915947b3e1ef28ac155c82f9c"
+            },
+            {
+              "kind": "subheading",
+              "hash": "653c5b77d4a8588958ad928ff1172dbe253dcdf1c6939e6321d68a5b58ca8dc4"
+            },
+            {
+              "kind": "list",
+              "hash": "069de208e10ee7e63c8a4cd91de74b7814d80f569d564f7898ae0d99efac9f15",
+              "itemHashes": [
+                "b26e994712f0456593a67658eb0ec23fe89f4f62b18b49af6213ff1eff1c3edb",
+                "49a4f8d6cd1bcfff729751c9753f000882aca9f8e1ce8deb56e3f79c0143139c",
+                "555c633b536657a8fd50b04be2ac2c122c9979a27d5f06a2888a7e3a651c51e6"
+              ],
+              "itemDepths": [0, 0, 0]
+            }
+          ],
+          "textHash": "601dd9e8ec2292335dbb79f58016a76debe906499d9cf97c2ed0aa921d36db8e"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "e1d9520b1eaec455f6ce80fcc455cfc0e2d49173b57de4dd1a1ed7d837395cff"
+            }
+          ],
+          "textHash": "e1d9520b1eaec455f6ce80fcc455cfc0e2d49173b57de4dd1a1ed7d837395cff"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "f6f23d21818f45c0949135cdb92166eb78dffe5db731e09f317fb8f79ceefc27"
+            }
+          ],
+          "textHash": "f6f23d21818f45c0949135cdb92166eb78dffe5db731e09f317fb8f79ceefc27"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "52439acd086cebd6ad40931aa3d6ffcbb94c3aa75b74957c1413e7f455839a19"
+            }
+          ],
+          "textHash": "52439acd086cebd6ad40931aa3d6ffcbb94c3aa75b74957c1413e7f455839a19"
+        }
+      }
+    },
+    "reflect-company": {
+      "pages": [110],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "196cec196fc9a71ccab65e779f19ac82f5ac845493bcb3e1643196ba64f26ea0"
+            }
+          ],
+          "textHash": "196cec196fc9a71ccab65e779f19ac82f5ac845493bcb3e1643196ba64f26ea0"
+        }
+      }
+    },
+    "count-silence": {
+      "pages": [67, 68],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "subheading",
+              "hash": "b34941798c8667eb757b28e5f2674017e37a310812df9ec67169c43bfa305a89"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c8f78ffac144f4d4d5fa2004b7afab2018355f6b77689d1dbb1898fd0b17b0ce"
+            },
+            {
+              "kind": "list",
+              "hash": "176aa70f20f5ddbc0fe509dfd887fa5a214b950711a363aa8b4e7b375d88da95",
+              "itemHashes": [
+                "be7302ae0fea5385f1c94212d2f26977a333c550e3ff2ece4deeaacc40b94da1",
+                "9a4329d06510075c30d9f6d15c8bd85f5b9c818dba6c6479bec50ee8a71862d4",
+                "2787cf1f57aa0897f56dfcf153a6170dd9146a003c98b16a9b41acc4f409cf25"
+              ],
+              "itemDepths": [0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "fd8596ba0c5b97ab46d7e37e9337dd92fc17030e7f017278447572b2c0c0c235"
+            },
+            {
+              "kind": "list",
+              "hash": "a7d222b876bd6c6d21b09e991c1c6a635aba37374a4770dbcec8584a0484dcd6",
+              "itemHashes": [
+                "df4349d65a42e7c8963a8a58e5b36b759fb3369e4d9ec6137d9b5f65f2dcdc14",
+                "65d3ed2811c2c2ac89cc05718ad7199668503fba4dc5e1e71d8f74afac823a9b",
+                "e57756093a891f3c7422cab414d7bac4eba589bac213dde7adc97ec30dd1388a",
+                "ffaf1a4a2e5f173c8f40be5b26f9aa913e21c0d5c1c3e4dc69fa6f44030f70e0",
+                "ba3e5a86239f7785dce679ae7a24c82f356f218545c35095d59a2fd92b8e8539"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0]
+            }
+          ],
+          "textHash": "e6d8c6e3c21b9981d7bd1689fbca19df9ad68b0711db32b1cf5b297f841223d2"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "b14a6c70f50697a67c8a57e55d67d8964447f8f0b5645ad5730a5bbef97f036a"
+            }
+          ],
+          "textHash": "b14a6c70f50697a67c8a57e55d67d8964447f8f0b5645ad5730a5bbef97f036a"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "d437fb4e58132e982865432939807c403bc8fbf93d471d52cef89fa2d54c38b2"
+            }
+          ],
+          "textHash": "d437fb4e58132e982865432939807c403bc8fbf93d471d52cef89fa2d54c38b2"
+        }
+      }
+    },
+    "lights-out": {
+      "pages": [68],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "05cd02663289a937832cb4ddfed5e07eeccaee7cfc0288eac508af8cd01187c0"
+            }
+          ],
+          "textHash": "05cd02663289a937832cb4ddfed5e07eeccaee7cfc0288eac508af8cd01187c0"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "d39ee2071b30d4181041bc48ab3cfe81f522ab9ae748a6cb335964a29bad31bf"
+            }
+          ],
+          "textHash": "d39ee2071b30d4181041bc48ab3cfe81f522ab9ae748a6cb335964a29bad31bf"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "b25d363bb4e4c7b1ea17d52be6d839c1f466abe2a01d7f7daf2609a0799875ea"
+            }
+          ],
+          "textHash": "b25d363bb4e4c7b1ea17d52be6d839c1f466abe2a01d7f7daf2609a0799875ea"
+        }
+      }
+    },
+    "free-time": {
+      "pages": [80],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "dfa330433227c3fd204b2c02db40de2e3f4d6a23ba3ada962e98fbd10d6fb31f"
+            }
+          ],
+          "textHash": "dfa330433227c3fd204b2c02db40de2e3f4d6a23ba3ada962e98fbd10d6fb31f"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "4a5cd3fb006905d006a9d799fe14c74a3960bcb21c8ce79667622407583a4e1d"
+            },
+            {
+              "kind": "list",
+              "hash": "46f23556b2cf738bafb5cf93b6def9a588735cb42208eb7c582c5ea2412052f2",
+              "itemHashes": [
+                "5d4e92f0e9c53c3e6bd67232adc867531e4a51f2e49cd91b3cbe71f0a9b45ca7",
+                "553bc0a3d75c00e4dde56fda0c04be9893aacb1baf2ff7cca97557f343a39b8b"
+              ],
+              "itemDepths": [0, 0]
+            }
+          ],
+          "textHash": "d0c6e7731ba3845df3559ea3ab35d19b7e603bac790395efb5b706fba154c121"
+        }
+      }
+    },
+    "sacrament": {
+      "pages": [72, 73],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "901b4251879f0e6ab3052091973d9944bf6e472185299c6b2aa76392e0f6207d"
+            }
+          ],
+          "textHash": "901b4251879f0e6ab3052091973d9944bf6e472185299c6b2aa76392e0f6207d"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "d8fe07e9d6b5f5a355e7c367582fb6332286c18273730121e4ce1971f901f683"
+            },
+            {
+              "kind": "subheading",
+              "hash": "073dc87337cf5d2066d8778c8ca4c15b2aeed52ab3b0705e7a40478f5e4ca8ef"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "3dcadefe08eacc2a8fc6b375bbd048058dfe0315e878662664a5e99ba3753715"
+            }
+          ],
+          "textHash": "f53f0678d4f0ac77b0b67501fcc6a75ebf91cf11d82820b8187f32196843bf85"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c8487b68c61728e178b98f7b01ce098643d4bbfeb1c54d53fca7870fd0e0c6b7"
+            }
+          ],
+          "textHash": "c8487b68c61728e178b98f7b01ce098643d4bbfeb1c54d53fca7870fd0e0c6b7"
+        }
+      }
+    },
+    "morning-devotional": {
+      "pages": [71, 72],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "6dec4486b2c3a1083acccac770f92b75376220f9221ad360bcef9a7ed39baef0"
+            },
+            {
+              "kind": "subheading",
+              "hash": "653c5b77d4a8588958ad928ff1172dbe253dcdf1c6939e6321d68a5b58ca8dc4"
+            },
+            {
+              "kind": "list",
+              "hash": "ba6a6d7db4df437a092e673f7319c0ece668e99058d26f8e57098c43f7405efb",
+              "itemHashes": [
+                "b73201181f7a9f1b28f0dad3f05dd8a8b37a6535a93ff18af8c984dc41d36f0f",
+                "1277cd4a5bc1ae7d873e4ffad41d465119d6a3e4d224872e5a1109587fa39ed1"
+              ],
+              "itemDepths": [0, 0]
+            }
+          ],
+          "textHash": "c6731b41a6a889bca5be855300e1e9ecdf2510f949953f1a569fc4be91a1bc92"
+        }
+      }
+    },
+    "morning-meeting": {
+      "pages": [71],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "5818d369e22419c1dc2956125e8326d069acff8e7034f3929215ee90327ab52a"
+            }
+          ],
+          "textHash": "5818d369e22419c1dc2956125e8326d069acff8e7034f3929215ee90327ab52a"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "ded1530f10615cc4072bb982d3b4e0a0383ea2d84e052f0bec090c9fdce3185d"
+            },
+            {
+              "kind": "list",
+              "hash": "edbd0f7596ab03102d15002c403a1848c58f3f9a2868ab8d4ab532bc0436f374",
+              "itemHashes": [
+                "c7095237598bc562ada433bb6f285326f2ee0d81a9eacb931e15d10f32ada487",
+                "4bd1c0279ce1da458f1a20bb2e0e14c7a094d4aab85e5c4380483fe56a35ab66",
+                "60840e6b082a5c433066e0d3c803f2c30b64253656fba6929c0065a501117917",
+                "0f2886651681507d8587f28c02879f4a0afde53b802ae6da4203aa1b11dcd704",
+                "5b1a96cd002b5bf71a15ca873fb55cf481fb44f387ce69c42c741f896c12fce2"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0]
+            }
+          ],
+          "textHash": "f94ab2012e8dd365bf6f4dea6cd5bee40e9683f95e8101f763ef6889660e6e04"
+        }
+      }
+    },
+    "sunday-school": {
+      "pages": [74],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "0c332cf57ea1875e9faff6292ec67a63247e5e96ab648109e5967dce52b7ced7"
+            },
+            {
+              "kind": "subheading",
+              "hash": "fee472aae98005ac4f8b44796f72552a959da9e7114e63551988a42c7652ea1f"
+            },
+            {
+              "kind": "list",
+              "hash": "c1e2f0c8ac4c61de534cab2a9adcf8eacbd2d71753e6b728c1252c988fa87a33",
+              "itemHashes": [
+                "f8c8e7ea138ea4b58d6e1e3c882caadb5cb192f329f9a5f27650b484541aa48d",
+                "de27a5b451439bf476ac612e273b01f37aa6072eec84e21927de6b49fcb426ed",
+                "9c28537045ec6ae97835986c7e51520b856363e739b404f8e3b979ca2da2eaaa"
+              ],
+              "itemDepths": [0, 0, 0]
+            }
+          ],
+          "textHash": "c517503bd4074085a58e750b5dd37e979cbb906a77e99180a8da956002a84583"
+        }
+      }
+    },
+    "study-day3": {
+      "pages": [91, 92],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "d98c031ae255f866ef423d1af1f8d7e54478f12f228b586179e6e8db2f269cd1"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "6aa576f5e298338a3abbb808cb67730cd1b4669353b76773bad905ea6880c257"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "ad7bcf5ce020008c6e1b2547808faf99016a822db6fe4759e2449455be06616b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "fcb2207d67103b7771b829094bac1a9e2ed32b7dcca96be1af89667dd0905a08"
+            },
+            {
+              "kind": "subheading",
+              "hash": "5ea408ea8b55fa6acb92814f496ba29b190c46cfc13979cc06cf54be00b307fa"
+            },
+            {
+              "kind": "list",
+              "hash": "8fe73bcab8fcb2e1f72db4aee4c268b5d718b27cb0d3c729271092cb67dc1c88",
+              "itemHashes": [
+                "2eefb05030426fe98db67e6af4332cc40abf9204b3ee1fc397b967e1ed015820"
+              ],
+              "itemDepths": [0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "0fd337c16e722cf8288c8cf98432f02c154a7c4bd95f1f0baf27485d273bfdf9"
+            },
+            {
+              "kind": "list",
+              "hash": "684cef7ddf5e1553afc7e786d767689d4fdd52519b8a4e00ebb866f63317415e",
+              "itemHashes": [
+                "d75bcc214c6512cdfde9af6f5c91ca4a259448e150204c0cbe22cec054e7cc88",
+                "017ded02efe1a6e090da32b949afd65e72823814a40a3543bc268d9945af187d",
+                "b4d6c4c0b401c5d4a6f824fa881e000ea1e51e02462213a25161c159345fe19f",
+                "46075e7bd753c3277dbd38b4ad8c0f603bb301caad3c5919b2b1f2404800ae00"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "440a45e0cb857bb68e66f3bd5dac2216cf7662419991afed6fe6f54bb158df8d"
+            },
+            {
+              "kind": "list",
+              "hash": "31caeb13567e147cc5c43f53b1d3be94a1d5d986a5cbb17266fbb3fcb276b8bd",
+              "itemHashes": [
+                "77edf99f43576b717c2b8788ce4bf23cbacb06462a7f94622130b24eb8b8133d",
+                "1db3a28ee8d770dae34032ea71068912f0dc7ece5f961df1b0a2b9a2d64a41c0"
+              ],
+              "itemDepths": [0, 0]
+            }
+          ],
+          "textHash": "b02b54e88623cd09212c75923e03ccac6981bb1063ac9ae0874df233f91a975b"
+        }
+      }
+    },
+    "study-day4": {
+      "pages": [98],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c66926ca229939a67bff15de49f6a44cf4119395370373d5e1cf23f4c570187b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "51467511387f3575c768eb08927a530c03910bca1a1ebe249b9f0fe39d1c8d04"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "9e13f2c579fc5fb43c45eb52db300c0d2fedfbeb4c8766693b192ce97d727971"
+            }
+          ],
+          "textHash": "f3d76fa682c6615f74a52a4446e16cbfabf04aa06e50e4c88a7b3cf0fc7c87a1"
+        }
+      }
+    },
+    "share-gospel": {
+      "pages": [75, 76],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "e9ccc2cb009f5c351213a35bb914a53e196dda12ad977e6d835d3ffea5fe1d44"
+            }
+          ],
+          "textHash": "e9ccc2cb009f5c351213a35bb914a53e196dda12ad977e6d835d3ffea5fe1d44"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "fb2c18dca36c2b0afd9c2f6d4630a03010b3766148f2fa576170bfe9e245341d"
+            },
+            {
+              "kind": "subheading",
+              "hash": "bd82e1083667dac3ba4786b4f97488905fcbefccdca4427878fb0453a23808e0"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "bb8d2e154b5d1459081e655b02110169a88af49b402f974ed24f8daee4031a01"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "3569a7d460d191134ae60a44bc81922edaf61463fc4a553bbdee3e7f4f197914"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "bb4b00bc22517ca0104e1253f81bc4e8e35a5433e297f75a8803093519a71631"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d9722d67f7ba52769616dc421ce2e6bc616acdbbedc4daa284e607a5836c7d8a"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "6fc8a7650d04e327dfb11cb22784906762802ffb5ce741e5a8992bf5f93ec868"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "5e723adfcf4681404f2cc8a75f005970062d45deea3053b4d40a52a154e53645"
+            }
+          ],
+          "textHash": "6e8534c92fe13c4782dfb2c63475c5810e8c4ce3efe4e6cfbfd807f9fc671364"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "50d81db10445a41c7378a51056652f19b36352cd92a503ceead33a9fc2a66484"
+            }
+          ],
+          "textHash": "50d81db10445a41c7378a51056652f19b36352cd92a503ceead33a9fc2a66484"
+        }
+      }
+    },
+    "youth-strength": {
+      "pages": [76, 77, 78, 79, 80],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "89695ef02a17124c76bd7302491b0361fc643298453fc0cf89b3bb6d24cc7b3b"
+            },
+            {
+              "kind": "subheading",
+              "hash": "c4addc54e6297d62088fe5da6dc893c93f0b26de4b25724f47c975dc9cf3bd24"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "bfa9f7468fb88ba7374cc11ab6c709d6313ffc21c87b474bdf713beb5da650a6"
+            },
+            {
+              "kind": "subheading",
+              "hash": "c01ddbeaab7c20d8972f90623c7cf9b22e6c6026f63ece9acf6ecaddccc12f7b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "995cbd83b6b111fddc01ad98e7a40db02641c36233b1bd1a4770671d8d21cfb2"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "11b39d3eb3eac109330e10044e9ff25bef23af312f816ff811d9f8649ad5c52e"
+            },
+            {
+              "kind": "subheading",
+              "hash": "bd82e1083667dac3ba4786b4f97488905fcbefccdca4427878fb0453a23808e0"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "9cf83468bff0df928bd0937dc2d71f13a59bde21ffe1b64271a96661a8ce3ab9"
+            },
+            {
+              "kind": "subheading",
+              "hash": "d7530459fda0a938f6781cd40686f74a4aed9921ac4cb136ddb71c68e1d96810"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "9b2142e1612124bb2d925a9d5ac16dc56977cf58c7160c19f5491c8ffa4a1468"
+            },
+            {
+              "kind": "subheading",
+              "hash": "1454984518965dfd54207bf18c6af92403233468f87bd489b383783e0f37efbf"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "36149b12fd343631328fa904173568e8c7a41b2a1c695013b562ba0664451373"
+            }
+          ],
+          "textHash": "21e0be075386c59bc82317f1ebb76a3383d985129b963073a906c69afc9c006b"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "96e34adb7d8f6c9912776e436892a19b9913a7151bbe09610700ea931b575df5"
+            },
+            {
+              "kind": "subheading",
+              "hash": "c4addc54e6297d62088fe5da6dc893c93f0b26de4b25724f47c975dc9cf3bd24"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "bfa9f7468fb88ba7374cc11ab6c709d6313ffc21c87b474bdf713beb5da650a6"
+            },
+            {
+              "kind": "subheading",
+              "hash": "c01ddbeaab7c20d8972f90623c7cf9b22e6c6026f63ece9acf6ecaddccc12f7b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "b81bf1950a8342c83a75c9b800bfb46f008a048604795d864b20b89a36033d7c"
+            },
+            {
+              "kind": "subheading",
+              "hash": "3ed9dedc23f6510ebb2c79b96e7b805a8061f92442970992a5eddf31c3743aa9"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "3961c91f8b267fa8bbff2d68a7c93bcdbbaa18e2f8ee4c6ddd40bc22e8ae7846"
+            },
+            {
+              "kind": "subheading",
+              "hash": "fc2b6015234da7c10b4b251da689ca47a6199e586add150c09266db72e2647db"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "cbdc55acf396c6c43d17fc9adf0c609eb97e93592fcb49eca3581818c187198f"
+            },
+            {
+              "kind": "list",
+              "hash": "e5621dce1347cf5977bf800bf864cddd09a8207a2df5864086d14ec263da47c3",
+              "itemHashes": [
+                "83099cf90cf48cb38097dad8d0fa222a19122ecbbbbf350121e39eeef0db17a2",
+                "a77a1984e21b66842c3480115388dea0b88299680d070578fc192ad38cb65fc5"
+              ],
+              "itemDepths": [0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "7b761bb8c9c866616f0f941f4e69211ff74d1e7418957dda1bd70791680847b3"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "507d16044e908f3ab7056c1ae218c75fec01ecdf6e4cb743e2f8506f863f1d79"
+            },
+            {
+              "kind": "subheading",
+              "hash": "d7530459fda0a938f6781cd40686f74a4aed9921ac4cb136ddb71c68e1d96810"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "018016d790eb5a1e6ee732fd17cdbe900eb0a79be46c0233ebae5572002d6e5c"
+            },
+            {
+              "kind": "subheading",
+              "hash": "1454984518965dfd54207bf18c6af92403233468f87bd489b383783e0f37efbf"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "ea7abb5dd0d74a4efca85d98191911df3db2da2fe5924828458e0783d59eab5b"
+            },
+            {
+              "kind": "subheading",
+              "hash": "bd82e1083667dac3ba4786b4f97488905fcbefccdca4427878fb0453a23808e0"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c8dca849f288acd00a2c52559508d67fdbbeb1e72691b529c11844d1338dcaec"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "893e0c3c9ab0a58c46218492c0c3328107c6062339a051ac4f78f48ef9529298"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "3bebf1ce1e5aa6dbad373c9d87fa7156526f3acab0e917927938fb8e61dbe36b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "bccae95bb9c6e7f4e3bd4cd99aaa679635a8317f4e8bbbfacb6abdefe28a3471"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "88351dd25da074845ca8eb60df448437b98dc15d60be4ca71d210335e83a611b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "4dab12692dd65ee1ba510a7c26cd7d7026b18cf22c8b19b554ea4c9dd9b19a70"
+            }
+          ],
+          "textHash": "55a4680275b9cffca8a49749a3695981713921a8552cdce95a29b7e21cc3d8cb"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "45eff8f90a7b27f03a1805e00353c7a538e063d6a4fe7d7c4195f713ce91b66b"
+            }
+          ],
+          "textHash": "45eff8f90a7b27f03a1805e00353c7a538e063d6a4fe7d7c4195f713ce91b66b"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "fbc12ac579de2608a8f5cddc5e3fff06e25b2946da61e09d3ebe6cb01ae6b10b"
+            }
+          ],
+          "textHash": "fbc12ac579de2608a8f5cddc5e3fff06e25b2946da61e09d3ebe6cb01ae6b10b"
+        }
+      }
+    },
+    "evening-devotional": {
+      "pages": [81, 82],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "d038ed63cc9b385f5f434b3bdeded803d9cfd8f20ecd64585d7d9379c16c35d3"
+            }
+          ],
+          "textHash": "d038ed63cc9b385f5f434b3bdeded803d9cfd8f20ecd64585d7d9379c16c35d3"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "00f179f5266833ec1b81b0b971c1a64b92606cbf3fa76c96a197b0ba38dab92b"
+            },
+            {
+              "kind": "subheading",
+              "hash": "a0c83d8a24ab03c368e258f77e034737e940dda182e5a7bf04513d40be4f99cd"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "9ac6587b8cd20a8c91dd8e005db5e49c72edde6a039cf0f1d3dd133fde317f35"
+            }
+          ],
+          "textHash": "fc6c8bba8eae21bb3a2bba773904589c7f1af32ae66641f2aa48a2afdb21c358"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "ba333a537be40a3ea766fd4fe220784947bf6204a3bcc4455a10380a01f39225"
+            }
+          ],
+          "textHash": "ba333a537be40a3ea766fd4fe220784947bf6204a3bcc4455a10380a01f39225"
+        }
+      }
+    },
+    "flags": {
+      "pages": [84, 85],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "46aaef740197501e3ff9bbb79e36e7c628a5e6e972704cafbb679b65e2a08579"
+            },
+            {
+              "kind": "list",
+              "hash": "acfa0c3b6914ecb1758079363846aa98e7a4074d3c2e2e35e46f9b2895c0fb4e",
+              "itemHashes": [
+                "51f09894dfb396e04c511db251a414a20a0ad91ef6c3b01e4e93a8e635e73f89"
+              ],
+              "itemDepths": [0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "0bc2b9ca8b303faf1d033a5d8f30d6a375561e5386fd1a354ec2b63035e564a1"
+            },
+            {
+              "kind": "list",
+              "hash": "f3457c4b1891d1bd24ac9ae32aa9e42259d442fbb94d1623bd2e9c92ebb9fe5a",
+              "itemHashes": [
+                "ba5a3ccb716eb47124ecf3aa7f3e44c093a141d52becba8fbb5afa07220b945b",
+                "420d6c3e73086efcd40bd22757605f3e47b2aacf179045e0d650460510d58b88",
+                "78bcdfde287a9a3f914a47b65d7b285206b0111837c34915b110f1fe2fd5d909"
+              ],
+              "itemDepths": [0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "13b5c0b5ecafc9728213bae9cfefc02f0cc2b0a2f10c5acddc328d020e39b88f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "131519d3e2078856cfeb111f49a7f184611bc87371aac902051e7f13c2b0b1f9"
+            },
+            {
+              "kind": "list",
+              "hash": "2be895b7d429069c1023da2140331654896d351c553fe1061f961fe2fffba8db",
+              "itemHashes": [
+                "bc1a9f63a8f45adeff4a3223bb94dbae4900f8ff6c4618ca17c8853e12a7b2f4",
+                "bbe871fe87b63cf9a6d586b49f958a0add8746ac1487ad498999daf796a9904a",
+                "eb93d4a02e67c9322c3b20d25fb0fd5206db6529829d614980ac516d80f8260c",
+                "e1e67921ef9cb9251813ceb14ddc3e8e6ba26eb8a5cd7826f60c4ade8bf2b157",
+                "979b0bffbd30bb4949316303f25bd983ed3e082191391a37f2eb1012e8507806",
+                "9e2ba51e325e44cf65304da3620fbe3c2e5ff98ef2ab9897bc11b66ee90fb3d7",
+                "5eefaf1071d93a78f54313d8af7cd118c11c0415ffea7243e3d1c45d29ad5933",
+                "87f023e18af818bb6dcf091059a3aa8b487e8bcdc50965a56815f0424448f85e"
+              ],
+              "itemDepths": [0, 0, 0, 1, 1, 1, 1, 1]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "a438388bebf5482f1821d389a7d9b02ca8a7d2cd18404661d898c95449cb2030"
+            }
+          ],
+          "textHash": "31bce0d20a54031418edd7e5354a2edc665c97ccfca48183e479532a98824b79"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "5ba5b4674bdd689007cf3c41d72b5ac5428a6fed56e75530b7a0320bb5c546c9"
+            },
+            {
+              "kind": "subheading",
+              "hash": "fb5dafb282f02859b562b576ef96cf057d3a1924f6d50bfc11420108388a10f4"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "ffdfbadec3f5bb1b3fcd6e94f482d36442ab1c8f8e32e6c7a8c9634f2b83f9eb"
+            },
+            {
+              "kind": "subheading",
+              "hash": "cd7f7de31e565885e975b225614a69a99967996a1fa98b3099236f21a41187d8"
+            },
+            {
+              "kind": "list",
+              "hash": "c3da074eae076744dfd9189f37f030af59213df6bec01ef21e441f09ba40e13c",
+              "itemHashes": [
+                "c77b1da21d9331722453064770fb0b00ac00e724b8ac214c21b0d82c191db0d9",
+                "1c0dfc42ba62a2bf86c6b7b7a61e095e65507c2249a23485c9180305bd222cb6",
+                "c8358ab62dd3448acda5321f3e3915c56d93e3fac17319dd77fae4a8a143d93e",
+                "3982dcccc8c8299bfcb2500367ba75244eaec644e3ff03753af7f07192740599"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            }
+          ],
+          "textHash": "dfc012b3b683bdc3ff194c37becf78f8b8ac755b5d82d045dac9e353dc01446c"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "8b7f3f00144ec8ffbc4a536b74b4f8aa21d39374afc827615d6e6a7fdc821f4b"
+            }
+          ],
+          "textHash": "8b7f3f00144ec8ffbc4a536b74b4f8aa21d39374afc827615d6e6a7fdc821f4b"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "0362cc41f42830c065c5d189e0d3f4fbcd0b004343b7c592c581091e72129238"
+            }
+          ],
+          "textHash": "0362cc41f42830c065c5d189e0d3f4fbcd0b004343b7c592c581091e72129238"
+        }
+      }
+    },
+    "games-morning": {
+      "pages": [85, 86, 87, 88, 89, 90, 91],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "ced9babcd1b51a397cc30e03dddb1a0591f250cf21731399eece7771493742ad"
+            },
+            {
+              "kind": "subheading",
+              "hash": "509d1f6e5b3a92c371d65774e806b29d5d01309bd202f3cff4e2e59092c9e13c"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "a7373614d5d7bdd31cf5be85eb893c0175fefc519e600e6c506d4fb949721ee7"
+            },
+            {
+              "kind": "subheading",
+              "hash": "48c695b58c063d66bb5188d136531d48cb6ae00ddcfc80885eabba1bf0747c4e"
+            },
+            {
+              "kind": "list",
+              "hash": "592cb628c74c9273f6f5858ae9c2d4a10f23ea1b0a50e9483c86cc6ecf2fede6",
+              "itemHashes": [
+                "dadcdd4cd8ca858b7218aff0c08319a45ec41fdc978ab251e185f2c7c3cab393",
+                "662c5c8d8eb98b494bda33d7b4be59a51350259aaba098afc2fff247dcd7ebaf",
+                "b779e83140859d53ffcf3b8218a50ba74af415f4b15299aee3a426230e49af7a",
+                "be5e2631a227f1b571570ee094935a39c60695ea7e4d329563df0065e459ef13"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            }
+          ],
+          "textHash": "76e2d5168c1f04c97c5d9b05949918ff2e37ed9755266dd2ccb8a567a9c4e8f5"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "aa5e2c915900d8d8c66f2c8c4800f63506253caef216f0390a5c244c68a01a9b"
+            },
+            {
+              "kind": "list",
+              "hash": "3bd0e4eabf3edc6d0ec6b00fa751c77179a7a491a6ef25306f16a684d3bb7938",
+              "itemHashes": [
+                "9f1714319cb6ccd90188441505940b27b3c5b360550ac3ddcb041125a4879d4f",
+                "5722f19f8e9221c7b25c5ee6f4ecb7d5e57dd12df2abe89ea96388a3ef591f5f",
+                "9b7296ff6d5f6cfd9473195f5e04a773f7ba7dbbc40f4ef961305f1fee91e801"
+              ],
+              "itemDepths": [0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "fee472aae98005ac4f8b44796f72552a959da9e7114e63551988a42c7652ea1f"
+            },
+            {
+              "kind": "list",
+              "hash": "4273f5d61904179cf971e22abcd17043cdf215c63decfb624dd950b2e61ede20",
+              "itemHashes": [
+                "5d0d6b55661bce03585b2d5523a10552faf70e44b3ed57e41571950e1eeec020",
+                "90ff63d4cb8711ff6fa765d313d48b8f242084a2e9fe5700bb66bc439f1ba35a",
+                "4ea5bfe170996895487913de5fd2db4350d1dc829e8908488da997b0082881e5"
+              ],
+              "itemDepths": [0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c36b1d8f9e3310f88df8f936b2ab836eaae037827e04378c3755836ad1b75e20"
+            },
+            {
+              "kind": "list",
+              "hash": "f77f617cdb2d483a613142aa264d6f069678e7f62a92dd8f84489765b68a49bd",
+              "itemHashes": [
+                "071a1a60015d669a6c643e1b938699d69e27ae674b01847a1bfe047dce059726"
+              ],
+              "itemDepths": [0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "560601162871ee7de91ee0325f7cf1bc7a57ec6f62462a73d93fdec534ccff68"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "23ee0d6aae7e6444e8f027d3a99e9fb195dc8e63c525592b7befa7913e34e832"
+            },
+            {
+              "kind": "subheading",
+              "hash": "04965f3e8917e637ae4ad390ec5c4b9db0b2e0be442f908a8e46a50a7f931186"
+            },
+            {
+              "kind": "list",
+              "hash": "3862efb61bc475e99640975596d7206a7825e0f45a385ce94d068f6178bd2112",
+              "itemHashes": [
+                "0047f924fae58fdc9b6bfdaf706bc4f3b50b545627bb3b326f02f6d9707d3373",
+                "03aa2e91a55b2b707d598a2a39213e52e624922953797f2cc4dcc214297fe70d",
+                "3ba449b0d37ec75ce1c53e0a16e3f40963e2d9207a2f9b8f0463337280cb2bd2",
+                "df102207c1258272607a9c8b15875231142a7f8733f15160be07ac45a44f0397"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "88f38012170424839ae52efc36a68c77c977392abaf3c13e79da3c7d8d0f1af3"
+            },
+            {
+              "kind": "list",
+              "hash": "c26168a569429d466fdebe0f924463588cf9e88b49573098d5dc972d55bbfb5c",
+              "itemHashes": [
+                "4afb998f6686fd0629d5fa44b8ffa55a50e0a0a9253284672b147d3fc3a19a48",
+                "10e69ffe7eac50c5392fa55826038abd513f7bf25571c4bc3b3fc5b4f9b4a536"
+              ],
+              "itemDepths": [0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "fee472aae98005ac4f8b44796f72552a959da9e7114e63551988a42c7652ea1f"
+            },
+            {
+              "kind": "list",
+              "hash": "ecca24bc7b01ec969ab305c52d696242ef6e2b9c0eef5bba531b73687d36a0b3",
+              "itemHashes": [
+                "e06453ea388435d4f13e7834e9be8d9cab656f2db3bb0a47616141d4f9685306",
+                "ebaf76c62c4ddbf8a7128fc6349f62f2257d8ac843db39b46d9c860e237faf26",
+                "c45628ba7c82b20727ff156dbd563bc3a39c92c91796f736cfd70c47635c06d8"
+              ],
+              "itemDepths": [0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "8a52471898ec399d908277e2f593c8a9ba94f38fe06443fa1282f41ead08de57"
+            },
+            {
+              "kind": "subheading",
+              "hash": "dadcdd4cd8ca858b7218aff0c08319a45ec41fdc978ab251e185f2c7c3cab393"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "9de7c32d97fcfe02208420bb75d6bcacbd03e8af2aa314ce662cb251fbafe665"
+            },
+            {
+              "kind": "subheading",
+              "hash": "509d1f6e5b3a92c371d65774e806b29d5d01309bd202f3cff4e2e59092c9e13c"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "256b0f568f3ef0df735a27134a3b2cd4b1927538e130e914da6b6a651d7d9414"
+            },
+            {
+              "kind": "subheading",
+              "hash": "36b95ac11f01079915bc6ffeafade91999c496ea95d6e1a485b43f05de9f6ce7"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "3045c3b69242f45d0c7b0ef4a57d720c60f1517445804dbd296a9f774f983b64"
+            },
+            {
+              "kind": "subheading",
+              "hash": "2f43799951a5dd2b6b497977165b84bf8440ecb582a41e559093fb951f641000"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "f3530788984b4d1bac6846c3ec53620fb6c040660c108b5cee27fd44ed088951"
+            },
+            {
+              "kind": "subheading",
+              "hash": "b779e83140859d53ffcf3b8218a50ba74af415f4b15299aee3a426230e49af7a"
+            },
+            {
+              "kind": "subheading",
+              "hash": "fee472aae98005ac4f8b44796f72552a959da9e7114e63551988a42c7652ea1f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "274b793bc39f4f9cf875a8167249cd8858e0c359df7f25169ca6298d1416c54d"
+            },
+            {
+              "kind": "subheading",
+              "hash": "509d1f6e5b3a92c371d65774e806b29d5d01309bd202f3cff4e2e59092c9e13c"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "341aea1422638b19ded8e739bd203bc845b1d57b6c4e7576465d48a2e431b10d"
+            },
+            {
+              "kind": "subheading",
+              "hash": "2f43799951a5dd2b6b497977165b84bf8440ecb582a41e559093fb951f641000"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "9d3db2007133a14839d1fc1340d1e9ba046f29b87bb677b501f8307df5d2224b"
+            },
+            {
+              "kind": "subheading",
+              "hash": "722af6833e9dcc36398fe0226a8cfedb6363f29cb6b607ad395a225708a932bb"
+            },
+            {
+              "kind": "list",
+              "hash": "d7f863be6979e656a5a5a299310ba7858388fedb9d4c2d4c913706851b29a561",
+              "itemHashes": [
+                "6928e26f9e63116d6e587d6432100ad742dc800d8073d1aa381a16b649c99ce3",
+                "d961f1708a3aef1d8b973bc4c1d1fe2350bbb303fa078e5408d3f8269ebc8c7a",
+                "dfe5709452ec9c1e106d7c27af350c8db02487024447f83aa1d03747c275b140",
+                "51ab030553082f7045570b0feb1955ca7a8330ba5e6aea3d421aae7f7cdc7b85",
+                "797efedf0951f0b7ef6a11e53599097d52edd0aaf517f679f6b76b8d549ec4e8"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "662c5c8d8eb98b494bda33d7b4be59a51350259aaba098afc2fff247dcd7ebaf"
+            },
+            {
+              "kind": "subheading",
+              "hash": "509d1f6e5b3a92c371d65774e806b29d5d01309bd202f3cff4e2e59092c9e13c"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "2a57feed23f55c3ad0f2d7fbea62c247b8e2a872f061d5decedc35329aefc4c7"
+            },
+            {
+              "kind": "subheading",
+              "hash": "be5e2631a227f1b571570ee094935a39c60695ea7e4d329563df0065e459ef13"
+            },
+            {
+              "kind": "subheading",
+              "hash": "5056c30a5bfda2cb5b849fdafcbee23f96bd47b9abce4f46428815b538c4c12f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "02769422be71e017fe481e95aa0ef43b9db33d80e1030632fc526623ca280211"
+            },
+            {
+              "kind": "subheading",
+              "hash": "509d1f6e5b3a92c371d65774e806b29d5d01309bd202f3cff4e2e59092c9e13c"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "de6f12e5a24bca1868c840cd6863258d029da8cc476afea2742ed9a4f8849728"
+            },
+            {
+              "kind": "subheading",
+              "hash": "2f43799951a5dd2b6b497977165b84bf8440ecb582a41e559093fb951f641000"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "bf5f315e2afc7a13c79dc19f5a4012e9a0343ca41df74e90861344598be71523"
+            }
+          ],
+          "textHash": "d06d30c49639a162c5c38a54f38b889e7926a6632b61be023c2f4abf9a8396a7"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "8b7f3f00144ec8ffbc4a536b74b4f8aa21d39374afc827615d6e6a7fdc821f4b"
+            }
+          ],
+          "textHash": "8b7f3f00144ec8ffbc4a536b74b4f8aa21d39374afc827615d6e6a7fdc821f4b"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "0362cc41f42830c065c5d189e0d3f4fbcd0b004343b7c592c581091e72129238"
+            }
+          ],
+          "textHash": "0362cc41f42830c065c5d189e0d3f4fbcd0b004343b7c592c581091e72129238"
+        }
+      }
+    },
+    "education-devotional": {
+      "pages": [93, 94],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "8393b6b0fd6e56ae86f3136cca5be64b70b5fa89218ce5e259eeba976ac11ac9"
+            }
+          ],
+          "textHash": "8393b6b0fd6e56ae86f3136cca5be64b70b5fa89218ce5e259eeba976ac11ac9"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c390b0378356085999190d049ae1e09bbf827f5c91198a4799402866efb49657"
+            }
+          ],
+          "textHash": "c390b0378356085999190d049ae1e09bbf827f5c91198a4799402866efb49657"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "818e2720120e20f299f9aea96f0c6185a7a3079b85dbaa682dc4b160df90dd8d"
+            }
+          ],
+          "textHash": "818e2720120e20f299f9aea96f0c6185a7a3079b85dbaa682dc4b160df90dd8d"
+        }
+      }
+    },
+    "family-search": {
+      "pages": [94],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "95197e4c4f5c2ccc077f560e966d2ab22f8e740d7962128d94ee2df7973191cb"
+            }
+          ],
+          "textHash": "95197e4c4f5c2ccc077f560e966d2ab22f8e740d7962128d94ee2df7973191cb"
+        }
+      }
+    },
+    "fsy-human": {
+      "pages": [94],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "d3e8e531da3d6df5c5a72f9cf6ea19c631f3c89262c177e6148242c4375fc9a0"
+            }
+          ],
+          "textHash": "d3e8e531da3d6df5c5a72f9cf6ea19c631f3c89262c177e6148242c4375fc9a0"
+        }
+      }
+    },
+    "dance-guidelines": {
+      "pages": [94],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "6a1eef59e695aff54c7c5a5f3579f2f5df1923c31aa5ae84c22f6afceb0587ad"
+            }
+          ],
+          "textHash": "6a1eef59e695aff54c7c5a5f3579f2f5df1923c31aa5ae84c22f6afceb0587ad"
+        }
+      }
+    },
+    "dance": {
+      "pages": [95, 96],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "611a4617675ece7221fd6461ef5a911049af3677adfa4d30aa1b173e1a309d1c"
+            },
+            {
+              "kind": "subheading",
+              "hash": "e99eae9b38980a88d647e17a48213615f27b096f85b3df2480f8f238eff8edc7"
+            },
+            {
+              "kind": "subheading",
+              "hash": "41e66c8cdc46ec18ae1cfe33ff9f9a74d9974676fdbd801596df7814e908fd2f"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d87a25220ec84e991809368652796d372bcafacfa69d3b64854ef04ffe8f2548"
+            },
+            {
+              "kind": "subheading",
+              "hash": "84251ef4031a9ff06d387af8f30400fc4aa9ec20b19a687e841a03e6f6ae3b77"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "2cc1953455d493a662075de8904c6db84ad6fa30bec9b804435621bb579696f8"
+            },
+            {
+              "kind": "subheading",
+              "hash": "8e6bbcb3e971d6612388bd52cd2c2799dfb94a5b9fb5a7ea214aba7c3dc7e639"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "f5e34b2326bfc86ea6f1dcb79bf90162a03d7428f41debdc4b74bea3cc436277"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "29295735cc7f94d40da7260e9eeb464f91f6b522edac47d6d7ba10d033f0fab2"
+            },
+            {
+              "kind": "subheading",
+              "hash": "26e3a044314cbb8fd1da189616fcf918fe243078f7878ec094dd572d023d4bbc"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c0b60450260d6a519e1d62a75bd58b7114f81301ef91460f5e4619f8f7aa2e9c"
+            }
+          ],
+          "textHash": "bb71bc37f54c9cbb75bdc88ca8f71f0a3699824db0e14290a304ad9303668cbe"
+        }
+      }
+    },
+    "variety-show-rehearsal": {
+      "pages": [92, 93],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "03f23c032c6e92152c7cae1369bdb0ed5351d7404b30cbb7feb473681ecefa0f"
+            }
+          ],
+          "textHash": "03f23c032c6e92152c7cae1369bdb0ed5351d7404b30cbb7feb473681ecefa0f"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "b739e517abda4c5b44851769afb3a257c5053112db50ad82f43882a0e9a4b5e8"
+            },
+            {
+              "kind": "list",
+              "hash": "17b7d3be72d4343dcf2c895af27399eda1a727cda4ff1ca2736fc78ec936007b",
+              "itemHashes": [
+                "4b75fbf63a761f118201dfd5fa31533b8e4fae01b3d8c59cef2da56075e6b9d5",
+                "3514ce49d51aefbc887b2b2a332d9b502ce6d3a937fdf7686934882423aeecb6",
+                "7986b9e9e0d1f7c21ffc959e3188d7177f317e0da729e4560a9d556bd6440dbb",
+                "658918604e1da996d7f09da9f0eabafaa644db3711c85842ed791fc6913b21e1",
+                "781dbbc0b3b53c18b54d97ff2e8ebbffa19902cbfe667821c5f3b8ae4f2f722f",
+                "e2cb2afe9915cca52e67c045face230d4f92b80d391a7d254223c4ec14f57e13",
+                "f1bf407280737ca78c3c7f40c3b7cd5010939a0367492cb0ee1b196cc645c6b6"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0, 0]
+            }
+          ],
+          "textHash": "4722aaccc66959f52b647ecd4756d44510c91b29bdee0a264f1073f3c8fbac78"
+        }
+      }
+    },
+    "variety-show": {
+      "pages": [98],
+      "targets": {
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "ffee517e11624ac80c7318c982f05e7bf0fbd5472a6777e024964f721d9eac7e"
+            }
+          ],
+          "textHash": "ffee517e11624ac80c7318c982f05e7bf0fbd5472a6777e024964f721d9eac7e"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "dc99909ba68405c2a5c3879c2afc383c209fb04389797f5f94815c9c1c54a638"
+            }
+          ],
+          "textHash": "dc99909ba68405c2a5c3879c2afc383c209fb04389797f5f94815c9c1c54a638"
+        }
+      }
+    },
+    "family-devotional": {
+      "pages": [99, 100],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "01bc778dc96e820dd5516c216116ca9ac091bacc864130ec17e338459ea75391"
+            },
+            {
+              "kind": "subheading",
+              "hash": "afef7f4575e9104a2a9a77ad082fc777eeaca7ab943898cea5fd539e0ddcaf64"
+            },
+            {
+              "kind": "subheading",
+              "hash": "e6972374e58037f6ce05c90f5f56bbf349a5f68136ddfb5555b5799be446a48b"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d471dd4a36c8bca377fefb1c0bd93ce584fd8b73cd799da8cf804e285f06e869"
+            },
+            {
+              "kind": "list",
+              "hash": "8e63268e4678e39a895d6023187ee1ce9f584946a2d68cf4c7b9faed466aa3c0",
+              "itemHashes": [
+                "6d4b9d78f4150da10d19f61dc5ca128d6aa1a05ef92824d089680490bfe6d392",
+                "ec9288a69dab082f7b6c20604eab6dd30996963508aa0f2d861cf74dfe72501d"
+              ],
+              "itemDepths": [0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "f2c4d6117844b537849477cebf453c37029ea1a1e693a9cd5c889c84a05a6beb"
+            },
+            {
+              "kind": "list",
+              "hash": "439fbc39a0fccb10db88c9aee82460f6f7c6fa482f62702e6a9cd13c602d4b68",
+              "itemHashes": [
+                "f45bb844948539224da39610cb8949bf32169150901ac581d7773f443d468cac"
+              ],
+              "itemDepths": [0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c0f6304c569a94e667ff55a351035b386620e980a35404e176e3f8fb5dd36359"
+            }
+          ],
+          "textHash": "4ff16995c106f2dce46155ab03012089341363bdb1fdfcc6d9c4e77bfe9380a2"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "6262d2cbe9f1113ca6ee4148da698fe8abeebb05d7d5731889551cb43904f4f7"
+            }
+          ],
+          "textHash": "6262d2cbe9f1113ca6ee4148da698fe8abeebb05d7d5731889551cb43904f4f7"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "63a307ed387ea9ae883c59fef829f40f301b6f2aacc6ff01be0ac6306e9168fe"
+            }
+          ],
+          "textHash": "63a307ed387ea9ae883c59fef829f40f301b6f2aacc6ff01be0ac6306e9168fe"
+        }
+      }
+    },
+    "family-proclamation": {
+      "pages": [101, 102, 103, 104],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "subheading",
+              "hash": "35573089fef5124d2dabf37a082af60b31fb8f3cd966f64607ede8d7b8b378a3"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "401174bc8c9214b4e4a1ad0b959cd98ddd66e81f25d9b61b0a7a928dee5fb163"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "338dda910384bce253345bd2f64ff4ea84d2f15dd996d5232282d22bd077fea2"
+            },
+            {
+              "kind": "list",
+              "hash": "2ca251280b735dbe38009ed79850860fbf63125bd3320bc50cf0b4b806dc6a73",
+              "itemHashes": [
+                "5264350d34d50ca37bdebb9b7170335bf976fec5d653080fdd904d4f2ba8b5a8",
+                "4004c2986b9eba87774fecb261ccbbaede2e67dfb9981ef1c57ebe6175e2d2a7",
+                "5fd6c3d0a241d23f3c3d4a41377fdf70a2d5d8901f040987191cbfa4db9b5e82",
+                "36855595436c8d0e46ab8cb45b72ecca78cacba291b6c13e43091a8aefa034af",
+                "aca606dea9c0bedcf97bf41a437eb53645a2b40d6f0383d47311a59ded953170",
+                "91d226806aa7c21c58d0d23c41c4627fc2ffb89bb68eeafe735d0cd44d1799f3"
+              ],
+              "itemDepths": [0, 0, 0, 0, 1, 1]
+            },
+            {
+              "kind": "subheading",
+              "hash": "5c3b6a0b81003c6a6009ad7cea1310ebb80be58e77bfcd33c848e1f2198b4235"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "e394d7bc68fb69286aa476b9142dabcbf3eacffa61b6db57c27dab1634161802"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "a86d113178ac9b5853c5b2e69c248ed1f2beb795f2f36438e1d92771a25c3b83"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "4747236a063747e4d0559df0f4be330c332eb57c2d3470ea5977ac34868f3587"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "a289603654aa794bba8b5d139d305a38c0ce6bbcbcfc338e014e0a47a82a776c"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "cc1eabe0824fe8af2eafce354652ab7541c442ac347b522c3823092309f6db89"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "1af44365e3b3095d6920d49a9a0385e4ba664a42a067082533979bb56e1fbad4"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "4fe64d4157cfcb819e0fd79ad16870f7aa818374bbcebaff960a6b112f0f9f2a"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "56ee011886fd0989ca5f3fcbcce9c11d7e6b23a5a003ea1d4724bc4c0c4b86b7"
+            },
+            {
+              "kind": "subheading",
+              "hash": "86f8d504cfd1ed6948d2aec523387a3ebd6eb9bce4472c38092304da45d113a0"
+            },
+            {
+              "kind": "subheading",
+              "hash": "6260f730bb72378545df058b214f750c19bc3279c25d65de5ff0fa636a8207a2"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "9a8ee17cc8062ea5476b1fb776fe7d3f83fa64bbac2c7cc3b2bfd7cb4c61c8f7"
+            },
+            {
+              "kind": "subheading",
+              "hash": "059851655ff25c37e2b8be583553dff705c71eff1f55be60a08e8f4ba7b53a3e"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "52499bf20bbc8c9d10cc827274131cd8d90b50db696c74f05a4cc3a9f1b72c3a"
+            },
+            {
+              "kind": "subheading",
+              "hash": "717cf8f2f0f233560f10373a58c0aab3209d937c4785cddd3e14732636e5e8cc"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "d512f4a38d0fdf6308f4b7dc98f7b7a8344730728d340303767f8ae01e3f22cb"
+            },
+            {
+              "kind": "subheading",
+              "hash": "bbba5f63e8d7b349dae1a26c9e04984caf9a4ab3f5f12445d4904a026334afa2"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "b6233dfaabdce7b9afba7772f12c3f39cd84e11092a75399b81d7f25acb57af0"
+            },
+            {
+              "kind": "subheading",
+              "hash": "4f2f3dc0707a9acabd60a624da2c6b729a59167d218d4ffe6bc3054b0993985d"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "552b02e5a3a04128178ac1219f614a97d0dbc976244d8f37d624020fecbe207f"
+            }
+          ],
+          "textHash": "b185aeeb5983cd264c44ab392dd18e6d786c7075961c97897c2ecb54f1ba9442"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "list",
+              "hash": "4be108a7ed16508fe21d6af572a04b9c5213e18b3c82a8c143605141467f1874",
+              "itemHashes": [
+                "0041e79f7bccb8f8ee4c4972a3d9cc69cc095a60398185da54194e3ff75fd053",
+                "016aee01668c4a92c3936f5213b2d6def4b32afc3e9d2318cdc97f77d815519c",
+                "4cdf48af5b2ab34e28c414ad905786fcb973f0c58a01a5d64b29f5a68bc5232c",
+                "6553ac074e44dfba4ddfbcbb6f3c769f59ddac3329fed43fd274bd1240ffe773",
+                "6e51f0fc0983dea77095931c477a9f74621719aa72350d4547b32dd94c01d8b0",
+                "50bc8eb0b5d4943d0ba9d6adf6769dcafb1d6aaa64a101aef3eee60781469e4c"
+              ],
+              "itemDepths": [0, 0, 0, 0, 0, 0]
+            }
+          ],
+          "textHash": "4be108a7ed16508fe21d6af572a04b9c5213e18b3c82a8c143605141467f1874"
+        }
+      }
+    },
+    "musical-rehearsal": {
+      "pages": [74, 75, 104],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c0afd98bef41378642b29c5a0acdc54c64a2520ac5a41874a8a9df32109de499"
+            }
+          ],
+          "textHash": "c0afd98bef41378642b29c5a0acdc54c64a2520ac5a41874a8a9df32109de499"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "727d71d1c7d8533ca9e4ad885a0a5206af766bfa0163e01d529131c6a2628753"
+            }
+          ],
+          "textHash": "727d71d1c7d8533ca9e4ad885a0a5206af766bfa0163e01d529131c6a2628753"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "0a9ef979f7148c90203392695c14f29fac8aeb15b21e29c9eef05c9bfdbc538d"
+            }
+          ],
+          "textHash": "0a9ef979f7148c90203392695c14f29fac8aeb15b21e29c9eef05c9bfdbc538d"
+        }
+      }
+    },
+    "musical-devotional": {
+      "pages": [104, 105],
+      "targets": {
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "list",
+              "hash": "9fce841bfa1c10cf267641213e8e13fb11cf0345a26713c2e35822c607c56abc",
+              "itemHashes": [
+                "842c9521ec5f874e1c6052e4f1c5018727dbb8df58420ec33166c70b72e90c31",
+                "3ba022bef0470dfc6155fcab24cf647c646ca934129ffe37481fc30302bfe207",
+                "12b7d48b749ee744d079c77631d2b71e90ec72cd516fb4a9bacf48ecf492fce5",
+                "bf3da2919894562ffd2c76f07b920bb59240e1a9337240f699d812156143e29f",
+                "fb020936ccedc78e79597bb3abd3e014cfea3814354852f897b0060a1e1b720f",
+                "25beb8f6aa8608ff6f9b637429f8878bbd15db64a420e223b3f3720ec0109d0f"
+              ],
+              "itemDepths": [0, 0, 1, 1, 1, 0]
+            },
+            {
+              "kind": "subheading",
+              "hash": "20d68d4931f2f75ccd75da936efe628b3a8876fa3dd8ac6ceb9a2c3affac02df"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "85216645758fb71710a686c34775dbf977bd93d25b1920b4652cf1a99eb2b752"
+            },
+            {
+              "kind": "list",
+              "hash": "ed7247d104c58ad6edeb42cf676751a2ca84e3002cc11dbe0e2d9e9b1c550cba",
+              "itemHashes": [
+                "6d4b9d78f4150da10d19f61dc5ca128d6aa1a05ef92824d089680490bfe6d392",
+                "f45bb844948539224da39610cb8949bf32169150901ac581d7773f443d468cac"
+              ],
+              "itemDepths": [0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "20de07019bae54bd33be2019d32edc17494c8e1028a4757edc274523d5bf1362"
+            },
+            {
+              "kind": "list",
+              "hash": "9bab2143636c8696ae27f65d3dbe5311e3e6f8b26433173c246ee25ad3598f84",
+              "itemHashes": [
+                "8e5e4f4de6dc8022cdd1ff2197befd7a486021be60a050704e726bbb551a367e",
+                "1e90d1755402420562a253db3bac14f7848185ac36d45b0245307811fa27d58b",
+                "66c1f5da2a96a194a8e9c91823d313a443f0d26572c6d6e5fdddb9c3043ff969",
+                "925198fc87c2653388c2368d58d81cb179850a60829f7f7d69c4f2c333ac15c8"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "ed034c328a611533d1b623d52539ab5b2de28118204de4eb9042e0dc12752091"
+            },
+            {
+              "kind": "list",
+              "hash": "0bca7a626c6c73917e65accd3842db51b695a32cbc50e2faf2aa0aa5b427b88d",
+              "itemHashes": [
+                "ecee15176bb37e35f494a1b2511dd971cc4c38668aba881bffb499a3b5c0b7a1",
+                "58f92b816d57fac14c406887aec576c4f57b824abbc6095c8cc83ee427f4ef4e"
+              ],
+              "itemDepths": [0, 0]
+            }
+          ],
+          "textHash": "e4b12572ea7bcb800c720c8243bfbbae69584603b91f29cdaf656f4d3f87cf20"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "e69a7c52470fd3bad897a75dc810ef2121a8df50df601938be9a81b24b8c5ce7"
+            },
+            {
+              "kind": "subheading",
+              "hash": "0d4b374fd82ced3a08618c1cb4009eb2a57cc8077731b71d55d59e5a9393d819"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "c29b180694bf39095a1ff5b48ffb1dbb741c76bb3a3f3e0db39805f25ea81456"
+            }
+          ],
+          "textHash": "dad875eceedbf7f6c275d727db325429875879359f724dffca5618f0ed2bfb27"
+        }
+      }
+    },
+    "testimonies": {
+      "pages": [106],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "f5e702e0cf3acfc5b09d07b9c1fca4f07523308f2bb00ab65f388cac73ad7904"
+            }
+          ],
+          "textHash": "f5e702e0cf3acfc5b09d07b9c1fca4f07523308f2bb00ab65f388cac73ad7904"
+        },
+        "COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "57cb2cfcfae8a35091fb482fc80602decf965b96a1372608b1c086ac1f6cafb2"
+            }
+          ],
+          "textHash": "57cb2cfcfae8a35091fb482fc80602decf965b96a1372608b1c086ac1f6cafb2"
+        },
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "f13d9caf6f46fe39c4b7e528025bc2d51c794e5f7de3a9de65fe879ec430340c"
+            }
+          ],
+          "textHash": "f13d9caf6f46fe39c4b7e528025bc2d51c794e5f7de3a9de65fe879ec430340c"
+        }
+      }
+    },
+    "connect": {
+      "pages": [107],
+      "targets": {
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "c3d907ac5b66f5031410bb784fe2bdbf61c72238ca3d848bd792411f25b2d587"
+            }
+          ],
+          "textHash": "c3d907ac5b66f5031410bb784fe2bdbf61c72238ca3d848bd792411f25b2d587"
+        }
+      }
+    },
+    "slides": {
+      "pages": [108],
+      "targets": {
+        "CONSULTANTS": {
+          "blocks": [
+            {
+              "kind": "note",
+              "hash": "1e0e41b25df514eb8ce96d79a2da836f6d2fc27dd9ed3c4cc953d73753660c67"
+            }
+          ],
+          "textHash": "1e0e41b25df514eb8ce96d79a2da836f6d2fc27dd9ed3c4cc953d73753660c67"
+        },
+        "ASSISTANT_COORDINATOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "eb792b94600b7f923bb614773489cb7def5c837b83a272d424892469cc08344f"
+            }
+          ],
+          "textHash": "eb792b94600b7f923bb614773489cb7def5c837b83a272d424892469cc08344f"
+        }
+      }
+    },
+    "take-home": {
+      "pages": [108, 109],
+      "targets": {
+        "DIRECTOR": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "hash": "4b0c7d1736c2e0647c159b6d839be06626f5f8cc192b40cf18dc340a9b501b95"
+            },
+            {
+              "kind": "list",
+              "hash": "efec7b7370ba7c2f02a2d82bbb2cc7fdf0ef9b44cc7741b55aa1f87d66fcb23e",
+              "itemHashes": [
+                "cbe6864d552b845c2dd24fb3ebeaeed82a8991b0cdca092de906957722c393ec",
+                "474f59e7ecb7a88a84322f36cdfbba7923487d9fef2c72e576adbca5127b75f4",
+                "b56c5bd792b9f5b25beb34a852aa6a8461e6d8b771b475ff5673927d6df7c3e2",
+                "a1f2c073be00cc91de7f1d3ad90b6b2a684b9ae5338ec8751b6f0d26aeb4ae69"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "2b839b78ca6754b71fdd6ec617d5bd3098e2b2686964531a7dc251b18f89f155"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "355e61a77a347238a924071ea1cc5f37175d5e52640b2ffbae3c5e0b2887dfb9"
+            },
+            {
+              "kind": "subheading",
+              "hash": "c8b07dac272ea4a982dfb893105afa6b0dd571fdde5799a319717abceb9b626e"
+            },
+            {
+              "kind": "paragraph",
+              "hash": "0e887577e640ac8a4aafa72b5bf4d84f14d356d25912bb7fa0152b5b99c405be"
+            },
+            {
+              "kind": "list",
+              "hash": "41160035a3bcd2954b260f8d2df2aa029a30926d3cf856cc3d1c03680f023068",
+              "itemHashes": [
+                "07a90507add64d2aa5d0c2b6fd1d87d83c351903ac83eaea684119c3e4d2cff5",
+                "45852e8142a2562a0bab06288b78b9b51a3e4cde318d71fd24f0020829ac22c6",
+                "eb1ec568f9d1fa4880d5684568c42b02770f4eaf708c200fb84e091265cdf6e5",
+                "73311bae7a4c8a99ef09ddd0336ac0ee799b0211c580c1786b8d6109ac212b6b"
+              ],
+              "itemDepths": [0, 0, 0, 0]
+            },
+            {
+              "kind": "paragraph",
+              "hash": "ee97a1cccc4039afcc42a2fa6c909927559f116f7d885283010d729c7c7a4d79"
+            }
+          ],
+          "textHash": "7e0f1c206db0e398111ed9e5a1792cf79dd07cad84fe5cd2354414992b628aeb"
+        }
+      }
+    }
+  },
+  "agenda": {
+    "2027-02-05T18:00|Jantar": "meals",
+    "2027-02-05T19:15|Mensagem do Casal Diretor da Sessão": "welcome-message",
+    "2027-02-05T20:30|Reuniões CA's e Consultores / Consultores e Adjuntos": "day-zero-meetings",
+    "2027-02-05T20:30|Reunião Casal Diretor da Sessão e Coordenadores": "leader-meeting",
+    "2027-02-05T21:35|Reunião de Oração dos Coordenadores - CA's": "leader-meeting",
+    "2027-02-05T22:00|Staff deve se recolher": null,
+    "2027-02-06T07:00|Desjejum da Equipe": "meals",
+    "2027-02-06T08:00|Reunião Coordenadores - CA's": "leader-meeting",
+    "2027-02-06T08:30|Reunião Administrativa": "staff-meeting",
+    "2027-02-06T09:15|Preparação para o Check-in": "check-in",
+    "2027-02-06T11:00|Check-in & Almoço": "check-in",
+    "2027-02-06T13:15|Atividade \"Conheça seu Consultor\"": "know-consultant",
+    "2027-02-06T14:15|Atividade \"Conheça sua Companhia\"": "know-company",
+    "2027-02-06T15:40|Orientação": "orientation",
+    "2027-02-06T16:30|Tempo Livre": "free-time",
+    "2027-02-06T17:00|Brincadeiras da Noite no Lar": "home-evening-games",
+    "2027-02-06T18:00|Aula da Noite no Lar": "home-evening-lesson",
+    "2027-02-06T19:00|Jantar": "meals",
+    "2027-02-06T20:45|\"Refletir e Analisar\"": "reflect",
+    "2027-02-06T21:15|Contagem / Higiene pessoal / Hora do Silêncio e Estudo pessoal": "count-silence",
+    "2027-02-06T22:10|Apagar as luzes": "lights-out",
+    "2027-02-06T22:20|Reunião de Oração dos Coordenadores - CA's": "leader-meeting",
+    "2027-02-06T23:00|Staff deve se recolher": null,
+    "2027-02-07T07:00|Acordar e Se preparar para o dia": null,
+    "2027-02-07T07:45|Reunião dos CA's - Consultores": "morning-meeting",
+    "2027-02-07T08:00|Devocional Matutino dos Participantes": "morning-devotional",
+    "2027-02-07T08:15|Desjejum": "meals",
+    "2027-02-07T09:30|\"Reunião Sacramental\"": "sacrament",
+    "2027-02-07T10:40|\"Vem e Segue-me\" (Escola Dominical)": "sunday-school",
+    "2027-02-07T11:30|Tempo livre": "free-time",
+    "2027-02-07T12:30|Almoço/Ensaio do \"Programa Musical\"": "meal-musical",
+    "2027-02-07T14:30|Atividade \"Compartilhar o Evangelho\"": "share-gospel",
+    "2027-02-07T15:40|Atividade \"Força dos Jovens\"": "youth-strength",
+    "2027-02-07T16:50|Tempo Livre": "free-time",
+    "2027-02-07T18:00|Devocional com o Setenta/Presidente de Estaca": "evening-devotional",
+    "2027-02-07T19:00|Jantar": "meals",
+    "2027-02-07T20:40|\"Refletir e Analisar\"": "reflect",
+    "2027-02-07T21:20|Contagem / Higiene pessoal / Hora do Silêncio e Estudo pessoal": "count-silence",
+    "2027-02-07T22:10|Apagar as luzes": "lights-out",
+    "2027-02-07T22:20|Reunião de Oração dos Coordenadores - CA's": "leader-meeting",
+    "2027-02-07T23:00|Staff deve se recolher": null,
+    "2027-02-08T07:00|Acordar e Se preparar para o dia": null,
+    "2027-02-08T07:45|Reunião do CA's - Consultores": "morning-meeting",
+    "2027-02-08T08:00|Devocional Matutino dos Participantes": "morning-devotional",
+    "2027-02-08T08:15|Desjejum": "meals",
+    "2027-02-08T09:25|Preparação de faixas e gritos de guerra de torcidas": "flags",
+    "2027-02-08T10:10|Manhã de \"Jogos e Gritos de Guerras de Torcidas\"": "games-morning",
+    "2027-02-08T11:35|Estudo do “Vem e Segue-me”": "study-day3",
+    "2027-02-08T12:30|Almoço": "meals",
+    "2027-02-08T12:30|Ensaio do \"Programa Musical\" / Tempo livre para os jovens não envolvidos no ensaio": "musical-rehearsal",
+    "2027-02-08T12:30|Ensaio para o \"Show de Variedades\"/ Tempo livre para os jovens não envolvidos no ensaio": "variety-show-rehearsal",
+    "2027-02-08T14:00|Serão Vespertino do Casal Diretor \"Educação e Autossuficiência\"": "education-devotional",
+    "2027-02-08T15:00|Atividade “História da Família - Family Search\"": "family-search",
+    "2027-02-08T16:00|Atividade \"FSY Humano\"": "fsy-human",
+    "2027-02-08T16:50|Orientações para o baile, tomar banho e se arrumar para o baile": "dance-guidelines",
+    "2027-02-08T18:00|Jantar": "meals",
+    "2027-02-08T19:00|\"Baile\" + Lanche 30 minutos finais": "dance",
+    "2027-02-08T21:15|\"Refletir e Analisar\"": "reflect",
+    "2027-02-08T21:45|Contagem / Higiene pessoal / Hora do Silêncio e Estudo pessoal": "count-silence",
+    "2027-02-08T22:30|Apagar as luzes": "lights-out",
+    "2027-02-08T22:40|Reunião de Oração dos Coordenadores - CA's": "leader-meeting",
+    "2027-02-08T23:00|Staff deve se recolher": null,
+    "2027-02-09T07:00|Acordar e Se preparar para o dia": null,
+    "2027-02-09T07:45|Reunião do CA's - Consultores": "morning-meeting",
+    "2027-02-09T08:00|Devocional Matutino dos Participantes": "morning-devotional",
+    "2027-02-09T08:15|Desjejum": "meals",
+    "2027-02-09T09:25|Estudo do \"Vem e Segue-me\"": "study-day4",
+    "2027-02-09T10:10|Ensaio Geral para o \"Show de Variedades\" /Tempo Livre para os jovens não envolvidos no ensaio": "variety-show-rehearsal",
+    "2027-02-09T11:20|Atividade \"Show de Variedades\"": "variety-show",
+    "2027-02-09T12:50|Almoço": "meals",
+    "2027-02-09T14:00|Serão Vespertino do Casal Diretor (Rapazes)": "family-devotional",
+    "2027-02-09T15:20|Atividade \"A Família:  Proclamação ao Mundo\" (Rapazes)": "family-proclamation",
+    "2027-02-09T14:00|Atividade \"A Família:  Proclamação ao Mundo\" (Moças)": "family-proclamation",
+    "2027-02-09T15:20|Serão Vespertino do Casal Diretor (Moças)": "family-devotional",
+    "2027-02-09T16:30|Ensaio Geral do \"Programa Musical\" / Tempo Livre para os jovens não envolvidos no ensaio": "musical-rehearsal",
+    "2027-02-09T18:00|Jantar": "meals",
+    "2027-02-09T19:10|\"Programa Musical\" e \"Devocional\" - Casal Diretor": "musical-devotional",
+    "2027-02-09T20:30|Convite a Reverência para Prestar Testemunho e  \"Reuniões de Testemunhos\"": "testimonies",
+    "2027-02-09T21:40|\"Refletir e Analisar\"": "reflect",
+    "2027-02-09T22:00|Contagem / Higiene pessoal / Hora do Silêncio e Estudo pessoal": "count-silence",
+    "2027-02-09T22:40|Apagar as luzes": "lights-out",
+    "2027-02-09T22:50|Reunião de Oração do Coordenadores - CA's": "leader-meeting",
+    "2027-02-09T23:10|Staff deve se recolher": null,
+    "2027-02-10T07:00|Acordar e Se preparar para o dia": null,
+    "2027-02-10T07:45|Reunião do CA's - Consultor": "morning-meeting",
+    "2027-02-10T08:00|Devocional Matutino dos Participantes / Preparação \"O que vou Levar para Casa\"": "morning-devotional",
+    "2027-02-10T08:20|Desjejum": "meals",
+    "2027-02-10T09:30|Atividade \"Conecte-se\"": "connect",
+    "2027-02-10T10:25|Apresentação de Slides": "slides",
+    "2027-02-10T10:40|Atividade \"O Que Vou Levar para Casa\"": "take-home",
+    "2027-02-10T11:50|\"Refletir e Analisar em Companhia\"": "reflect-company",
+    "2027-02-10T12:30|Almoço/ Arrumar as Malas": "meals",
+    "2027-02-10T14:00|Saída dos Participantes": null
+  },
+  "noInstructions": [
+    "Acordar e Se preparar para o dia",
+    "Saída dos Participantes",
+    "Staff deve se recolher"
+  ]
+}
