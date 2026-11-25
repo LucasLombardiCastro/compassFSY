@@ -24,17 +24,17 @@ export function DidYouKnowBanner() {
   return (
     <section
       aria-label="Você Sabia?"
-      className="shadow-soft relative overflow-hidden rounded-3xl border border-brand-cyanStrong/25 bg-brand-cyan/10"
+      className="shadow-soft relative overflow-hidden rounded-3xl border border-brand-yellowDeep/25 bg-brand-yellow/15 dark:border-brand-yellow/20 dark:bg-brand-yellow/10"
     >
       <div className="mesh-gradient pointer-events-none absolute inset-0 opacity-20" />
 
       <div className="relative flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:p-6">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-cyanStrong/15 text-brand-cyanStrong">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow/40 text-brand-ink">
           <Lightbulb className="h-5 w-5" aria-hidden />
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-cyanStrong">
+          <p className="text-xs font-bold uppercase tracking-widest text-foreground/70">
             Você sabia?
           </p>
 
@@ -75,8 +75,8 @@ export function DidYouKnowBanner() {
                   className={cn(
                     "h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     itemIndex === index
-                      ? "w-5 bg-brand-cyanStrong"
-                      : "w-1.5 bg-brand-cyanStrong/30 hover:bg-brand-cyanStrong/50"
+                      ? "w-5 bg-brand-yellowDeep"
+                      : "w-1.5 bg-brand-yellowDeep/30 hover:bg-brand-yellowDeep/50"
                   )}
                 />
               ))}

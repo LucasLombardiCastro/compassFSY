@@ -6,39 +6,87 @@ interface LogoProps {
   className?: string;
 }
 
-export function MiniTemple({ className }: LogoProps) {
+interface ThemeAwareLogoProps extends LogoProps {
+  /** Force the light artwork even when the page is in dark mode. */
+  variant?: "auto" | "light";
+}
+
+/**
+ * Small brand mark. Decorative: always rendered next to the brand name.
+ */
+export function FsyLogo({ className }: LogoProps) {
   return (
     <Image
-      src="/images/brand/mini-temple-logo.png"
-      alt="Compass FSY"
-      width={900}
-      height={900}
+      src="/images/brand/fsy-logo-yellow.png"
+      alt=""
+      width={550}
+      height={363}
       className={cn("object-contain", className)}
     />
   );
 }
 
-export function LoginLogo({ className }: LogoProps) {
+/**
+ * Large vertical brand artwork (Rejoice in Christ), with a dark variant.
+ */
+export function VerticalLogo({
+  className,
+  variant = "auto",
+}: ThemeAwareLogoProps) {
   return (
-    <Image
-      src="/images/brand/login-logo.png"
-      alt="Compass FSY"
-      width={1618}
-      height={974}
-      className={cn("object-contain", className)}
-    />
+    <span className={cn("block shrink-0", className)}>
+      <Image
+        src="/images/brand/vertical-logo-rejoice-in-christ.png"
+        alt="FSY Campinas"
+        width={557}
+        height={1151}
+        className={cn(
+          "h-full w-auto object-contain",
+          variant === "auto" && "dark:hidden"
+        )}
+      />
+      {variant === "auto" && (
+        <Image
+          src="/images/brand/vertical-logo-rejoice-in-christ-dark.png"
+          alt="FSY Campinas"
+          width={557}
+          height={1151}
+          className="hidden h-full w-auto object-contain dark:block"
+        />
+      )}
+    </span>
   );
 }
 
-export function FullLogo({ className }: LogoProps) {
+/**
+ * Horizontal theme lockup: temple + "Alegrar-se em Cristo" (Filipenses 4:4).
+ */
+export function ThemeLogo({
+  className,
+  variant = "auto",
+}: ThemeAwareLogoProps) {
   return (
-    <Image
-      src="/images/brand/full-logo.jpg"
-      alt="Compass FSY | Campinas"
-      width={1024}
-      height={1024}
-      className={cn("object-contain", className)}
-    />
+    <span className={cn("block shrink-0", className)}>
+      <Image
+        src="/images/brand/theme-logo-light.png"
+        alt="Alegrar-se em Cristo — Filipenses 4:4"
+        width={371}
+        height={227}
+        className={cn(
+          "h-full w-auto object-contain",
+          variant === "auto" && "dark:hidden"
+        )}
+      />
+      {variant === "auto" && (
+        <Image
+          src="/images/brand/theme-logo-dark.png"
+          alt="Alegrar-se em Cristo — Filipenses 4:4"
+          width={371}
+          height={227}
+          className="hidden h-full w-auto object-contain dark:block"
+        />
+      )}
+    </span>
   );
 }
 

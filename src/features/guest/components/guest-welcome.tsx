@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
-import { MiniTemple } from "@/components/shared/brand-logos";
+import { FsyLogo } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -179,8 +179,8 @@ export function GuestWelcome() {
 
             <div className="relative flex items-center justify-between gap-3 px-6 pb-4 pr-12 pt-6 sm:px-8 sm:pr-14">
               <div className="flex items-center gap-3">
-                <span className="shadow-pop flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white">
-                  <MiniTemple className="h-full w-full rounded-2xl object-cover" />
+                <span className="shadow-pop flex h-11 items-center justify-center rounded-2xl bg-white px-3">
+                  <FsyLogo className="h-5 w-auto" />
                 </span>
                 <div>
                   <p className="font-display text-base font-extrabold leading-none text-foreground">

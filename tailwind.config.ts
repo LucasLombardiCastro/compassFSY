@@ -54,6 +54,8 @@ const config: Config = {
         brand: {
           cyan: "hsl(var(--brand-cyan))",
           cyanStrong: "hsl(var(--brand-cyan-strong))",
+          yellow: "hsl(var(--brand-yellow))",
+          yellowDeep: "hsl(var(--brand-yellow-deep))",
           magenta: "hsl(var(--brand-magenta))",
           green: "hsl(var(--brand-green))",
           orange: "hsl(var(--brand-orange))",

@@ -155,9 +155,9 @@ function PrintableAgenda({
             {/* Raw <img>: the print portal is hidden and never optimized. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/brand/login-logo.png"
+              src="/images/brand/vertical-logo-rejoice-in-christ.png"
               alt="FSY"
-              className="h-12 w-auto shrink-0"
+              className="h-16 w-auto shrink-0"
             />
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#01B6D1]">

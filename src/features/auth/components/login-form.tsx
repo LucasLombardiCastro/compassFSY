@@ -197,9 +197,9 @@ export function LoginForm({ companies }: LoginFormProps) {
             type="submit"
             variant="outline"
             size="touch"
-            className="group w-full border-brand-cyanStrong/40 bg-brand-cyan/10 text-foreground hover:bg-brand-cyan/20"
+            className="border-brand-yellow-deep/40 group w-full bg-brand-yellow/25 text-foreground hover:bg-brand-yellow/35"
           >
-            <Eye className="h-4 w-4 text-brand-cyanStrong transition-transform group-hover:scale-110" />
+            <Eye className="h-4 w-4 text-brand-ink transition-transform group-hover:scale-110" />
             Conhecer em Modo Visitante
           </Button>
         </form>

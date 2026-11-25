@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { FullLogo } from "@/components/shared/brand-logos";
+import { ThemeLogo } from "@/components/shared/brand-logos";
 import { FsyCountdown } from "@/components/shared/fsy-countdown";
 import { progressColor, ProgressRing } from "@/components/shared/progress-ring";
 import { Badge } from "@/components/ui/badge";
@@ -318,7 +318,7 @@ export function LeadershipDashboard({
         <div className="mesh-gradient animate-aurora absolute inset-0" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <FullLogo className="hidden h-16 w-16 shrink-0 rounded-2xl object-cover sm:block lg:h-20 lg:w-20" />
+            <ThemeLogo className="hidden h-20 w-auto shrink-0 drop-shadow-sm sm:block lg:h-24" />
             <div className="min-w-0">
               <p className="text-sm font-semibold uppercase tracking-wide text-brand-magenta">
                 {ROLE_LABELS[role]}
@@ -343,8 +343,8 @@ export function LeadershipDashboard({
           label="Companhias"
           value={companies.length}
           icon={Building2}
-          gradient="tile-cyan"
-          color="#01B6D1"
+          gradient="tile-yellow"
+          color="#8A5B00"
           onClick={() => setPlansOpen(true)}
         />
         <div className="hidden min-[360px]:block">
