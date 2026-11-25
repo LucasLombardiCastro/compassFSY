@@ -76,13 +76,15 @@ export default async function LoginPage() {
         </p>
       </aside>
 
-      <main className="flex items-center justify-center p-6">
-        <div className="w-full max-w-md animate-fade-up">
-          <div className="mb-8 flex justify-center">
+      <main className="relative flex items-center justify-center overflow-hidden p-6">
+        <div className="login-glow pointer-events-none absolute inset-0" />
+        <div className="relative w-full max-w-md animate-fade-up">
+          <div className="mb-8 flex items-center justify-center gap-5 sm:gap-6">
             <VerticalLogo
               variant="light"
-              className="h-36 w-auto drop-shadow-sm sm:h-44"
+              className="h-32 w-auto drop-shadow-sm sm:h-40"
             />
+            <FsyLogo className="h-16 w-auto drop-shadow-sm sm:h-20" />
           </div>
           <LoginForm
             companies={orderedCompanies.map((c) => ({
