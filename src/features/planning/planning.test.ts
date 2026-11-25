@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildAssistantCoordinatorGroups,
   buildCompanyPlanGroups,
+  completedCompanyEventIds,
 } from "@/features/planning/planning";
 import type { ActivityPlan, Company, FsyEvent } from "@/lib/types";
 
@@ -182,5 +183,48 @@ describe("buildAssistantCoordinatorGroups", () => {
   it("marks an event as not planned when there is no plan row", () => {
     const groups = buildAssistantCoordinatorGroups([assistant], [event], []);
     expect(groups[0]?.events[0]?.planned).toBe(false);
+  });
+});
+
+describe("completedCompanyEventIds", () => {
+  it("counts a joint event complete when its single slot is completed", () => {
+    const event = makeEvent({ id: "joint" });
+    const plan = makePlan({ id: "p1", event_id: "joint", is_completed: true });
+
+    const ids = completedCompanyEventIds("company-1", [event], [plan], 0);
+
+    expect(ids.has("joint")).toBe(true);
+  });
+
+  it("counts a separated event complete only when every consultant slot is completed", () => {
+    const event = makeEvent({ id: "sep", is_separated: true });
+
+    const oneDone = makePlan({
+      id: "p1",
+      event_id: "sep",
+      consultant_index: 1,
+      is_completed: true,
+    });
+    expect(
+      completedCompanyEventIds("company-1", [event], [oneDone], 2).has("sep")
+    ).toBe(false);
+
+    const allDone = [
+      makePlan({
+        id: "p1",
+        event_id: "sep",
+        consultant_index: 1,
+        is_completed: true,
+      }),
+      makePlan({
+        id: "p2",
+        event_id: "sep",
+        consultant_index: 2,
+        is_completed: true,
+      }),
+    ];
+    expect(
+      completedCompanyEventIds("company-1", [event], allDone, 2).has("sep")
+    ).toBe(true);
   });
 });

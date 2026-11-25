@@ -10,12 +10,6 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import type {
-  AdminCompany,
-  AdminConsultant,
-  AdminCoordinator,
-  AdminEvent,
-} from "@/app/(app)/admin/page";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -27,6 +21,12 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BackupButton } from "@/features/admin/components/backup-button";
+import type {
+  AdminCompany,
+  AdminConsultant,
+  AdminCoordinator,
+  AdminEvent,
+} from "@/features/admin/types";
 import { CompaniesPanel } from "@/features/companies/components/companies-panel";
 import { AssignmentTool } from "@/features/consultants/components/assignment-tool";
 import { ConsultantsPanel } from "@/features/consultants/components/consultants-panel";

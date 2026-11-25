@@ -117,3 +117,31 @@ export function buildAssistantCoordinatorGroups(
     };
   });
 }
+
+/**
+ * Which of a company's planning events are fully complete. A joint event is
+ * complete when its single slot is completed; a separated event is complete only
+ * when every consultant slot is completed — matching `buildCompanyPlanGroups`
+ * (`planned = slots.every(...)`).
+ */
+export function completedCompanyEventIds(
+  companyId: string,
+  events: FsyEvent[],
+  plans: ActivityPlan[],
+  consultantCount: number
+): Set<string> {
+  const companyPlans = plans.filter((p) => p.company_id === companyId);
+  const completed = new Set<string>();
+
+  for (const event of events) {
+    const eventPlans = companyPlans.filter((p) => p.event_id === event.id);
+    const done = event.is_separated
+      ? Array.from({ length: consultantCount }, (_, i) => i + 1).every((idx) =>
+          eventPlans.some((p) => p.consultant_index === idx && p.is_completed)
+        )
+      : eventPlans.some((p) => p.is_completed);
+    if (done) completed.add(event.id);
+  }
+
+  return completed;
+}

@@ -4,11 +4,11 @@ import { Trash2, UserRound } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { AdminCompany, AdminConsultant } from "@/app/(app)/admin/page";
 import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { AdminCompany, AdminConsultant } from "@/features/admin/types";
 import { upsertCompany } from "@/features/companies/actions";
 import type { FormState } from "@/lib/action-result";
 import { CONSULTANT_SEX_COLORS } from "@/lib/constants";

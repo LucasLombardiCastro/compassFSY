@@ -91,6 +91,13 @@ Authorization is enforced in application code (`requireAdmin`, `requireCompany`,
 | `save_activity_plan(...)` | Upsert a plan, refreshing `updated_at`. | `SECURITY DEFINER` |
 | `toggle_activity_completed(...)` | Flip `is_completed` for an existing plan. | `SECURITY DEFINER` |
 
+**Concurrency:** plan writes are **last-write-wins**. `save_activity_plan` upserts on
+the partial unique index (`event_id, company_id, consultant_index` or
+`event_id, profile_id`), overwriting `planning_text`/`is_completed` and refreshing
+`updated_at`, so concurrent saves are idempotent and the last save wins. There is no
+optimistic concurrency or merge; two editors of the same slot will overwrite each
+other.
+
 ## Row Level Security
 
 RLS is **enabled** on all six tables. Only one policy exists:

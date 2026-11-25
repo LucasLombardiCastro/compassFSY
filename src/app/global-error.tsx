@@ -1,8 +1,6 @@
 "use client";
 
-import { THEME_STORAGE_KEY } from "@/lib/constants";
-
-const themeScript = `(function(){try{var k="${THEME_STORAGE_KEY}";var s=localStorage.getItem(k);var d=s!=="light";document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+import { THEME_INIT_SCRIPT } from "@/lib/constants";
 
 export default function GlobalError({
   reset,
@@ -13,7 +11,7 @@ export default function GlobalError({
   return (
     <html lang="pt-BR" className="dark" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
         <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-background p-6 text-center text-foreground">

@@ -3,8 +3,8 @@
 import { CalendarCheck2, MapPin, NotebookPen } from "lucide-react";
 import { useState } from "react";
 
-import type { AgendaEventData } from "@/app/(app)/agenda/page";
 import { WarningNotebook } from "@/components/shared/warning-notebook";
+import type { AgendaEventData } from "@/features/agenda/types";
 import { PersonCarousel } from "@/features/planning/components/person-carousel";
 import { PlanEditor } from "@/features/planning/components/plan-editor";
 import { cn, formatTime } from "@/lib/utils";

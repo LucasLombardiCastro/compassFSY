@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
 import {
@@ -112,6 +113,10 @@ export async function deleteConsultant(id: string): Promise<FormState> {
 
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
+
+  if (!z.string().uuid().safeParse(id).success) {
+    return { error: "Dados inválidos" };
+  }
 
   const admin = createAdminClient();
   const { error } = await admin

@@ -12,7 +12,7 @@ export const consultantUpsertSchema = z.object({
     .min(14, "Idade inválida")
     .max(99, "Idade inválida"),
   sex: z.enum(["MALE", "FEMALE"], {
-    errorMap: () => ({ message: "Selecione o sexo" }),
+    message: "Selecione o sexo",
   }),
   whatsapp: z
     .string()

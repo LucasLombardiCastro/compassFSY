@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FullLogo } from "@/components/shared/brand-logos";
 import { FsyCountdown } from "@/components/shared/fsy-countdown";
 import { DayProgressCards } from "@/features/dashboard/components/day-progress-cards";
+import { completedCompanyEventIds } from "@/features/planning/planning";
 import { ScriptureEditor } from "@/features/scripture/components/scripture-editor";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ActivityPlan, Company } from "@/lib/types";
@@ -38,8 +39,11 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
   );
   const plans = plansRes.data as ActivityPlan[];
 
-  const completedEventIds = new Set(
-    plans.filter((p) => p.is_completed).map((p) => p.event_id)
+  const completedEventIds = completedCompanyEventIds(
+    companyId,
+    companyEvents,
+    plans,
+    consultants.length
   );
   const coordinators = coordinatorsRes.data ?? [];
 

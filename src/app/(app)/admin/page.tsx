@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { AdminPanel } from "@/features/admin/components/admin-panel";
+import type {
+  AdminCompany,
+  AdminConsultant,
+  AdminCoordinator,
+  AdminEvent,
+} from "@/features/admin/types";
 import { buildDressCodeMap } from "@/features/agenda/dress-code";
 import { getSessionUser, requireAdmin } from "@/features/auth/session";
 import { toConsultantView } from "@/features/consultants/consultant";
@@ -15,7 +21,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   Company,
   CompanyConsultant,
-  ConsultantSex,
   EventDaySetting,
   FsyEvent,
   Profile,
@@ -23,48 +28,6 @@ import type {
 import { toDatetimeLocal } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-
-export interface AdminCompany {
-  id: string;
-  name: string;
-  assistant_coordinator_male_id: string | null;
-  assistant_coordinator_female_id: string | null;
-  consultants: string[];
-  consultantIds: string[];
-}
-
-export interface AdminConsultant {
-  id: string;
-  code: string;
-  firstName: string;
-  lastName: string;
-  fullName: string;
-  age: number | null;
-  sex: ConsultantSex;
-  whatsapp: string;
-  companyId: string | null;
-}
-
-export interface AdminEvent {
-  id: string;
-  title: string;
-  start_time: string;
-  end_time: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  location: string;
-  color_code: string;
-  target_roles: string[];
-  is_separated: boolean;
-  requires_planning: boolean;
-}
-
-export interface AdminCoordinator {
-  id: string;
-  full_name: string;
-  role: string;
-}
 
 export const metadata: Metadata = { title: "Administração" };
 

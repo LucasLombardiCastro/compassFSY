@@ -3,11 +3,11 @@
 import { useActionState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 
-import type { AdminConsultant } from "@/app/(app)/admin/page";
 import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { AdminConsultant } from "@/features/admin/types";
 import { upsertConsultant } from "@/features/consultants/actions";
 import type { FormState } from "@/lib/action-result";
 import { CONSULTANT_SEXES } from "@/lib/constants";

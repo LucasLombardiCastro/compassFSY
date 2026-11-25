@@ -10,7 +10,6 @@ import {
 import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import type { AdminCompany, AdminConsultant } from "@/app/(app)/admin/page";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import type { AdminCompany, AdminConsultant } from "@/features/admin/types";
 import { deleteConsultant } from "@/features/consultants/actions";
 import { ConsultantForm } from "@/features/consultants/components/consultant-form";
 import { CONSULTANT_SEX_COLORS } from "@/lib/constants";

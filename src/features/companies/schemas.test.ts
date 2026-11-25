@@ -8,7 +8,7 @@ describe("companyUpsertSchema", () => {
   it("accepts a new company with a password and consultants", () => {
     const parsed = companyUpsertSchema.parse({
       name: "Companhia 1",
-      password: "123456",
+      password: "12345678",
       consultantIds: [CONSULTANT_ID],
     });
     expect(parsed.consultantIds).toEqual([CONSULTANT_ID]);

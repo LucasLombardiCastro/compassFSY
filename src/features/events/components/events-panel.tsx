@@ -4,7 +4,6 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import type { AdminEvent } from "@/app/(app)/admin/page";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import type { AdminEvent } from "@/features/admin/types";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
 import { DressCodeEditor } from "@/features/agenda/components/dress-code-editor";
 import { deleteEvent } from "@/features/events/actions";

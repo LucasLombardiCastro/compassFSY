@@ -64,6 +64,11 @@ describe("Sao Paulo timezone boundary", () => {
       "2027-02-05T18:00"
     );
   });
+
+  it("derives the Campinas day for events that cross the UTC date boundary", () => {
+    // 22:20-03:00 is already 01:20 UTC the next day; the local day stays Feb 6.
+    expect(toDateKey("2027-02-06T22:20:00-03:00")).toBe("2027-02-06");
+  });
 });
 
 describe("WhatsApp helpers", () => {

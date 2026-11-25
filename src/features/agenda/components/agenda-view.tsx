@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import type { AgendaEventData } from "@/app/(app)/agenda/page";
 import { RefreshButton } from "@/components/shared/refresh-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,6 +28,7 @@ import { AgendaLegend } from "@/features/agenda/components/agenda-legend";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
 import { defaultDressCodeForDate } from "@/features/agenda/dress-code";
 import { AgendaExport } from "@/features/agenda/export/agenda-export";
+import type { AgendaEventData } from "@/features/agenda/types";
 import { CompanyPlansModal } from "@/features/planning/components/company-plans-modal";
 import {
   EventPlanEditor,

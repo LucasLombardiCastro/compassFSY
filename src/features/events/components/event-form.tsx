@@ -3,12 +3,12 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import type { AdminEvent } from "@/app/(app)/admin/page";
 import { MiniTempleSpinner } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { AdminEvent } from "@/features/admin/types";
 import { upsertEvent } from "@/features/events/actions";
 import type { FormState } from "@/lib/action-result";
 import { ACTIVITY_TYPES, EVENT_COLORS, TARGET_ROLES } from "@/lib/constants";

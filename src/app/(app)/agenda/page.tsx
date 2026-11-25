@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AgendaView } from "@/features/agenda/components/agenda-view";
+import type { AgendaEventData } from "@/features/agenda/types";
 import { getSessionUser } from "@/features/auth/session";
 import {
   GUEST_PROFILE_ID,
@@ -26,23 +27,6 @@ import type {
 } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-export interface AgendaEventData {
-  id: string;
-  title: string;
-  start_time: string;
-  end_time: string;
-  location: string;
-  color_code: string;
-  is_separated: boolean;
-  requires_planning: boolean;
-  target_roles: string[];
-  plans: {
-    consultantIndex: number;
-    planningText: string;
-    isCompleted: boolean;
-  }[];
-}
 
 export const metadata: Metadata = { title: "Agenda" };
 

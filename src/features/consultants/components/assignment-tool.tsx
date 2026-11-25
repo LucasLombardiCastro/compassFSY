@@ -5,7 +5,6 @@ import { MessageCircle, PersonStanding, UsersRound } from "lucide-react";
 import { useMemo, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import type { AdminCompany, AdminConsultant } from "@/app/(app)/admin/page";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -14,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import type { AdminCompany, AdminConsultant } from "@/features/admin/types";
 import { assignConsultant } from "@/features/consultants/actions";
 import { CONSULTANT_SEX_COLORS } from "@/lib/constants";
 import { cn, formatWhatsapp, whatsappHref } from "@/lib/utils";
