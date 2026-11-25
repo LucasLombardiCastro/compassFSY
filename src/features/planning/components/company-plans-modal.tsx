@@ -48,6 +48,9 @@ export function CompanyPlansModal({
 }: CompanyPlansModalProps) {
   const [groupId, setGroupId] = useState<string | null>(null);
   const [eventId, setEventId] = useState<string | null>(null);
+  // Kept here (instead of inside GroupItem) so opening an activity and pressing
+  // "Voltar" returns to the day the user was browsing, not the first day.
+  const [day, setDay] = useState<string | null>(null);
   const lastInit = useRef<string | null>(null);
 
   // Groups/events are derived from props so a `router.refresh()` (the modal's
@@ -74,13 +77,19 @@ export function CompanyPlansModal({
     lastInit.current = initialGroupId ?? null;
     setGroupId(initialGroupId ?? null);
     setEventId(null);
+    setDay(null);
   }, [open, initialGroupId]);
 
   const showBack = Boolean(group || event);
 
   const handleBack = () => {
-    if (event) setEventId(null);
-    else setGroupId(null);
+    if (event) {
+      // Keep `day` so returning from the activity restores the last day seen.
+      setEventId(null);
+      return;
+    }
+    setGroupId(null);
+    setDay(null);
   };
 
   const title = group ? `${group.name} | Planejamento` : "Planejamento";
@@ -92,6 +101,7 @@ export function CompanyPlansModal({
         if (!v) {
           setGroupId(null);
           setEventId(null);
+          setDay(null);
         }
         onOpenChange(v);
       }}
@@ -134,12 +144,20 @@ export function CompanyPlansModal({
           {event && group ? (
             <ActivityDetail key={event.id} event={event} />
           ) : group ? (
-            <GroupItem group={group} onSelectEvent={(e) => setEventId(e.id)} />
+            <GroupItem
+              group={group}
+              day={day}
+              onDayChange={setDay}
+              onSelectEvent={(e) => setEventId(e.id)}
+            />
           ) : (
             <GroupsList
               companies={companies}
               assistants={assistants}
-              onSelect={(g) => setGroupId(g.id)}
+              onSelect={(g) => {
+                setDay(null);
+                setGroupId(g.id);
+              }}
             />
           )}
         </div>
@@ -309,9 +327,13 @@ function GroupInfo({ group }: { group: PlanGroup }) {
 
 function GroupItem({
   group,
+  day,
+  onDayChange,
   onSelectEvent,
 }: {
   group: PlanGroup;
+  day: string | null;
+  onDayChange: (day: string) => void;
   onSelectEvent: (event: PlanEvent) => void;
 }) {
   const dateKeys = useMemo(() => {
@@ -320,7 +342,7 @@ function GroupItem({
     return Array.from(keys).sort();
   }, [group.events]);
 
-  const [activeDay, setActiveDay] = useState<string>(dateKeys[0] ?? "");
+  const activeDay = day && dateKeys.includes(day) ? day : (dateKeys[0] ?? "");
 
   const dayEvents = useMemo(
     () => group.events.filter((e) => toDateKey(e.start_time) === activeDay),
@@ -339,7 +361,7 @@ function GroupItem({
     <div className="space-y-3 pb-2">
       <GroupInfo group={group} />
 
-      <DayCarousel days={dateKeys} value={activeDay} onChange={setActiveDay} />
+      <DayCarousel days={dateKeys} value={activeDay} onChange={onDayChange} />
 
       {dayEvents.length === 0 ? (
         <p className="text-sm text-muted-foreground">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FullLogo } from "@/components/shared/brand-logos";
 import { FsyCountdown } from "@/components/shared/fsy-countdown";
 import { DayProgressCards } from "@/features/dashboard/components/day-progress-cards";
+import { DidYouKnowBanner } from "@/features/dashboard/components/did-you-know-banner";
 import { completedCompanyEventIds } from "@/features/planning/planning";
 import { ScriptureEditor } from "@/features/scripture/components/scripture-editor";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -172,6 +173,8 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
           </div>
         </section>
       </div>
+
+      <DidYouKnowBanner />
 
       {perDay.length > 0 && (
         <section>

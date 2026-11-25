@@ -5,14 +5,17 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import {
+  changePasswordSchema,
   companyLoginSchema,
   leadershipLoginSchema,
 } from "@/features/auth/schemas";
+import { getSessionUser, isGuestUser } from "@/features/auth/session";
 import {
   signCompanySession,
   signGuestSession,
 } from "@/features/auth/session-token";
 import type { FormState } from "@/lib/action-result";
+import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
@@ -95,6 +98,55 @@ export async function loginLeadership(
   cookieStore.delete(GUEST_COOKIE);
 
   redirect("/dashboard");
+}
+
+// Allows a leadership member to replace their own Supabase Auth password. The
+// current password is verified first, since `updateUser` alone does not require
+// re-authentication.
+export async function changePassword(
+  _prev: FormState,
+  formData: FormData
+): Promise<FormState> {
+  if (await isGuestUser()) return { success: GUEST_MODE_MESSAGE };
+
+  const session = await getSessionUser();
+  if (session?.type !== "PROFILE") {
+    return { error: "Acesso restrito à liderança." };
+  }
+
+  const parsed = changePasswordSchema.safeParse({
+    currentPassword: formData.get("currentPassword"),
+    newPassword: formData.get("newPassword"),
+    confirmPassword: formData.get("confirmPassword"),
+  });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user?.email) {
+    return { error: "Sessão expirada. Entre novamente." };
+  }
+
+  const { error: verifyError } = await supabase.auth.signInWithPassword({
+    email: user.email,
+    password: parsed.data.currentPassword,
+  });
+  if (verifyError) {
+    return { error: "Senha atual incorreta." };
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    password: parsed.data.newPassword,
+  });
+  if (error) {
+    return { error: "Não foi possível alterar a senha. Tente novamente." };
+  }
+
+  return { success: "Senha alterada com sucesso!" };
 }
 
 // Opens the read-only demonstration. No credentials are required and no

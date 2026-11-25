@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BookOpen,
   CalendarDays,
   ChevronDown,
   ChevronUp,
@@ -28,6 +29,7 @@ import { AgendaLegend } from "@/features/agenda/components/agenda-legend";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
 import { defaultDressCodeForDate } from "@/features/agenda/dress-code";
 import { AgendaExport } from "@/features/agenda/export/agenda-export";
+import { HandbookDialog } from "@/features/agenda/handbook/components/handbook-dialog";
 import type { AgendaEventData } from "@/features/agenda/types";
 import { CompanyPlansModal } from "@/features/planning/components/company-plans-modal";
 import {
@@ -51,6 +53,8 @@ interface AgendaViewProps {
   initialDay?: string;
   /** Dress code by local date key (`YYYY-MM-DD`). */
   dressCodes?: Record<string, string>;
+  /** Hidden in the public guest demo so handbook excerpts stay internal. */
+  showHandbook?: boolean;
 }
 
 type ViewMode = "calendar" | "cards";
@@ -65,11 +69,16 @@ export function AgendaView({
   assistantNames,
   initialDay,
   dressCodes = {},
+  showHandbook = true,
 }: AgendaViewProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("calendar");
   const [openId, setOpenId] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [handbookEvent, setHandbookEvent] = useState<AgendaEventData | null>(
+    null
+  );
+  const [saveSignal, setSaveSignal] = useState(0);
   const [direction, setDirection] = useState(1);
   const [pulseWarnings, setPulseWarnings] = useState(true);
 
@@ -120,6 +129,13 @@ export function AgendaView({
   const goToDay = (next: string) => {
     setDirection(dateKeys.indexOf(next) >= activeIndex ? 1 : -1);
     setActiveDay(next);
+  };
+
+  const openHandbook = (event: AgendaEventData) => {
+    // Ask every mounted plan editor to submit its dirty text before the
+    // handbook panel covers the modal. The editor stays mounted underneath.
+    setSaveSignal((current) => current + 1);
+    setHandbookEvent(event);
   };
 
   return (
@@ -203,6 +219,9 @@ export function AgendaView({
                       canEdit={canEdit}
                       pulseWarning={pulseWarnings}
                       open={openId === event.id}
+                      saveSignal={saveSignal}
+                      showHandbook={showHandbook}
+                      onOpenHandbook={openHandbook}
                       onToggle={() =>
                         setOpenId((cur) => (cur === event.id ? null : event.id))
                       }
@@ -230,8 +249,18 @@ export function AgendaView({
         event={selectedEvent}
         consultants={consultants}
         canEdit={canEdit}
+        saveSignal={saveSignal}
+        showHandbook={showHandbook}
+        onOpenHandbook={openHandbook}
         onOpenChange={(event) => setSelectedEventId(event?.id ?? null)}
       />
+
+      {showHandbook && (
+        <HandbookDialog
+          event={handbookEvent}
+          onClose={() => setHandbookEvent(null)}
+        />
+      )}
     </div>
   );
 }
@@ -240,11 +269,17 @@ function EventDetailDialog({
   event,
   consultants,
   canEdit,
+  saveSignal,
+  showHandbook,
+  onOpenHandbook,
   onOpenChange,
 }: {
   event: AgendaEventData | null;
   consultants: string[];
   canEdit: boolean;
+  saveSignal: number;
+  showHandbook: boolean;
+  onOpenHandbook: (event: AgendaEventData) => void;
   onOpenChange: (event: AgendaEventData | null) => void;
 }) {
   return (
@@ -282,6 +317,18 @@ function EventDetailDialog({
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1">
+                {showHandbook && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => onOpenHandbook(event)}
+                    aria-label="Instruções do manual"
+                    title="Instruções do manual"
+                    className="h-9 w-9 shrink-0 rounded-full text-muted-foreground"
+                  >
+                    <BookOpen className="h-4 w-4" />
+                  </Button>
+                )}
                 <RefreshButton />
                 <DialogClose asChild>
                   <Button
@@ -298,7 +345,11 @@ function EventDetailDialog({
             </DialogHeader>
             <div className="min-w-0 px-5 pb-4 pt-2">
               {canEdit ? (
-                <EventPlanEditor event={event} consultants={consultants} />
+                <EventPlanEditor
+                  event={event}
+                  consultants={consultants}
+                  saveSignal={saveSignal}
+                />
               ) : (
                 <p className="text-sm text-muted-foreground">
                   Somente visualização.
@@ -640,6 +691,9 @@ function EventCard({
   canEdit,
   open,
   pulseWarning,
+  saveSignal,
+  showHandbook,
+  onOpenHandbook,
   onToggle,
 }: {
   event: AgendaEventData;
@@ -648,6 +702,9 @@ function EventCard({
   canEdit: boolean;
   open: boolean;
   pulseWarning: boolean;
+  saveSignal: number;
+  showHandbook: boolean;
+  onOpenHandbook: (event: AgendaEventData) => void;
   onToggle: () => void;
 }) {
   const needsPlanning = event.requires_planning !== false;
@@ -710,6 +767,7 @@ function EventCard({
                       <EventPlanEditor
                         event={event}
                         consultants={consultants}
+                        saveSignal={saveSignal}
                       />
                     ) : (
                       <p className="text-sm text-muted-foreground">
@@ -722,31 +780,51 @@ function EventCard({
             </AnimatePresence>
           )}
 
-          {needsPlanning &&
-            canEdit &&
-            (open ? (
-              <div className="mt-2 flex justify-center">
+          {(showHandbook || (needsPlanning && canEdit)) && (
+            <div
+              className={cn(
+                "mt-2 flex items-center gap-2",
+                needsPlanning && open && "justify-center",
+                !needsPlanning && "justify-end"
+              )}
+            >
+              {needsPlanning &&
+                canEdit &&
+                (open ? (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onToggle}
+                    className="h-8 w-8 rounded-full text-muted-foreground"
+                    title="Recolher"
+                  >
+                    <ChevronUp className="h-4 w-4" />
+                  </Button>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={onToggle}
+                    className="flex-1 rounded-full"
+                  >
+                    Planejar atividade
+                    <ChevronDown className="h-4 w-4" />
+                  </Button>
+                ))}
+
+              {showHandbook && (
                 <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={onToggle}
-                  className="h-8 w-8 rounded-full text-muted-foreground"
-                  title="Recolher"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onOpenHandbook(event)}
+                  className="shrink-0 gap-1.5 rounded-full"
                 >
-                  <ChevronUp className="h-4 w-4" />
+                  <BookOpen className="h-4 w-4" />
+                  Manual
                 </Button>
-              </div>
-            ) : (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onToggle}
-                className="mt-2 w-full rounded-full"
-              >
-                Planejar atividade
-                <ChevronDown className="h-4 w-4" />
-              </Button>
-            ))}
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
     </motion.div>

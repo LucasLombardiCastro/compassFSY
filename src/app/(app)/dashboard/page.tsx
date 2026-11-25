@@ -121,11 +121,15 @@ export default async function DashboardPage() {
     plans
   );
 
-  const coordinators = profiles.map((p) => ({
-    id: p.id,
-    full_name: p.full_name,
-    role: p.role,
-  }));
+  // Assistant coordinators do not need the leadership roster: hide it both
+  // visually and from the client payload.
+  const coordinators = isAssistant
+    ? []
+    : profiles.map((p) => ({
+        id: p.id,
+        full_name: p.full_name,
+        role: p.role,
+      }));
 
   return (
     <>
@@ -140,6 +144,7 @@ export default async function DashboardPage() {
         companyGroups={companyGroups}
         assistants={assistantGroups}
         isAdmin={isGuest || isAdminRole(effectiveRole)}
+        canChangePassword={!isGuest}
       />
     </>
   );

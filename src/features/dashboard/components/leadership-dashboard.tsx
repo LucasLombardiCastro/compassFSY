@@ -19,6 +19,8 @@ import { FsyCountdown } from "@/components/shared/fsy-countdown";
 import { progressColor, ProgressRing } from "@/components/shared/progress-ring";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChangePasswordCard } from "@/features/dashboard/components/change-password-card";
+import { DidYouKnowBanner } from "@/features/dashboard/components/did-you-know-banner";
 import { LeaderEditDialog } from "@/features/leaders/components/leader-edit-dialog";
 import { CompanyPlansModal } from "@/features/planning/components/company-plans-modal";
 import {
@@ -232,6 +234,7 @@ interface LeadershipDashboardProps {
   companyGroups: PlanGroup[];
   assistants: PlanGroup[];
   isAdmin: boolean;
+  canChangePassword: boolean;
 }
 
 function companyCompletion(
@@ -267,6 +270,7 @@ export function LeadershipDashboard({
   companyGroups,
   assistants,
   isAdmin,
+  canChangePassword,
 }: LeadershipDashboardProps) {
   const [plansOpen, setPlansOpen] = useState(false);
   const [focusedCompanyId, setFocusedCompanyId] = useState<string | null>(null);
@@ -327,6 +331,10 @@ export function LeadershipDashboard({
           </div>
           <FsyCountdown startIso={fsyStartIso} className="shrink-0" />
         </div>
+      </div>
+
+      <div className="hidden sm:block">
+        <DidYouKnowBanner />
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 min-[360px]:grid-cols-3 sm:gap-4">
@@ -424,7 +432,7 @@ export function LeadershipDashboard({
         )}
       </section>
 
-      {coordinators.length > 0 && (
+      {role !== "ASSISTANT_COORDINATOR" && coordinators.length > 0 && (
         <Card className="shadow-soft border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <CardTitle className="flex items-center gap-2 text-base">
@@ -463,6 +471,8 @@ export function LeadershipDashboard({
           </CardContent>
         </Card>
       )}
+
+      {canChangePassword && <ChangePasswordCard />}
 
       <CompanyPlansModal
         open={plansOpen || focusedCompanyId !== null}

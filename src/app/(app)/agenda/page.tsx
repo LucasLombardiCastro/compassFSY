@@ -276,6 +276,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
         assistants={assistantGroups}
         initialDay={initialDay}
         dressCodes={dressCodes}
+        showHandbook={!isGuest}
       />
     </>
   );
