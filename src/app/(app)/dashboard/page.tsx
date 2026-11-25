@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getSessionUser, isAdminRole } from "@/features/auth/session";
+import { sortCompaniesByName } from "@/features/companies/order";
 import { CompanyDashboard } from "@/features/dashboard/components/company-dashboard";
 import { LeadershipDashboard } from "@/features/dashboard/components/leadership-dashboard";
 import {
@@ -83,6 +84,8 @@ export default async function DashboardPage() {
     profiles = (coordinatorsRes.data ?? []) as Profile[];
     consultants = consultantsRes.data ?? [];
   }
+
+  allCompanies = sortCompaniesByName(allCompanies);
 
   const isAssistant = effectiveRole === "ASSISTANT_COORDINATOR";
 

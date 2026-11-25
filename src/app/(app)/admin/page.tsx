@@ -10,6 +10,7 @@ import type {
 } from "@/features/admin/types";
 import { buildDressCodeMap } from "@/features/agenda/dress-code";
 import { getSessionUser, requireAdmin } from "@/features/auth/session";
+import { sortCompaniesByName } from "@/features/companies/order";
 import { toConsultantView } from "@/features/consultants/consultant";
 import {
   guestCompanies,
@@ -72,6 +73,8 @@ export default async function AdminPage() {
     profiles = (profilesRes.data ?? []) as Profile[];
     daySettings = (daySettingsRes.data ?? []) as EventDaySetting[];
   }
+
+  companies = sortCompaniesByName(companies);
 
   const adminCompanies: AdminCompany[] = companies.map((c) => {
     const assigned = consultants.filter((x) => x.company_id === c.id);

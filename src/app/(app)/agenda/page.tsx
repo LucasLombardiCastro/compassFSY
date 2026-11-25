@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AgendaView } from "@/features/agenda/components/agenda-view";
 import type { AgendaEventData } from "@/features/agenda/types";
 import { getSessionUser } from "@/features/auth/session";
+import { sortCompaniesByName } from "@/features/companies/order";
 import {
   GUEST_PROFILE_ID,
   guestCompanies,
@@ -187,6 +188,8 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
       (dressCodeRes.data ?? []).map((row) => [row.date, row.dress_code])
     );
   }
+
+  allCompanies = sortCompaniesByName(allCompanies);
 
   const ownEvents = allEvents.filter((e) =>
     e.target_roles.includes(targetRole)
