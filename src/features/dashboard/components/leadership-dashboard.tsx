@@ -19,9 +19,14 @@ import { FsyCountdown } from "@/components/shared/fsy-countdown";
 import { progressColor, ProgressRing } from "@/components/shared/progress-ring";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChangePasswordCard } from "@/features/dashboard/components/change-password-card";
+import { DidYouKnowBanner } from "@/features/dashboard/components/did-you-know-banner";
 import { LeaderEditDialog } from "@/features/leaders/components/leader-edit-dialog";
 import { CompanyPlansModal } from "@/features/planning/components/company-plans-modal";
-import type { PlanGroup } from "@/features/planning/planning";
+import {
+  completedCompanyEventIds,
+  type PlanGroup,
+} from "@/features/planning/planning";
 import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
 import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -229,20 +234,21 @@ interface LeadershipDashboardProps {
   companyGroups: PlanGroup[];
   assistants: PlanGroup[];
   isAdmin: boolean;
+  canChangePassword: boolean;
 }
 
 function companyCompletion(
   company: Company,
   companyEvents: FsyEvent[],
-  plans: ActivityPlan[]
+  plans: ActivityPlan[],
+  consultantCount: number
 ) {
-  const companyPlans = plans.filter((p) => p.company_id === company.id);
-  const completedEventIds = new Set(
-    companyPlans.filter((p) => p.is_completed).map((p) => p.event_id)
-  );
-  const completed = companyEvents.filter((e) =>
-    completedEventIds.has(e.id)
-  ).length;
+  const completed = completedCompanyEventIds(
+    company.id,
+    companyEvents,
+    plans,
+    consultantCount
+  ).size;
   const total = companyEvents.length;
   return total === 0 ? 100 : Math.round((completed / total) * 100);
 }
@@ -264,6 +270,7 @@ export function LeadershipDashboard({
   companyGroups,
   assistants,
   isAdmin,
+  canChangePassword,
 }: LeadershipDashboardProps) {
   const [plansOpen, setPlansOpen] = useState(false);
   const [focusedCompanyId, setFocusedCompanyId] = useState<string | null>(null);
@@ -278,14 +285,20 @@ export function LeadershipDashboard({
 
   const rows = companies.map((company) => {
     const group = groupById.get(company.id);
+    const consultantNames = group?.subtitle ?? [];
     const assistantIds = [
       company.assistant_coordinator_male_id,
       company.assistant_coordinator_female_id,
     ].filter((id): id is string => Boolean(id));
     return {
       company,
-      pct: companyCompletion(company, companyEvents, plans),
-      consultants: group?.subtitle ?? [],
+      pct: companyCompletion(
+        company,
+        companyEvents,
+        plans,
+        consultantNames.length
+      ),
+      consultants: consultantNames,
       assistants: assistantIds
         .map((id) => coordinatorById.get(id))
         .filter((name): name is string => Boolean(name)),
@@ -318,6 +331,10 @@ export function LeadershipDashboard({
           </div>
           <FsyCountdown startIso={fsyStartIso} className="shrink-0" />
         </div>
+      </div>
+
+      <div className="hidden sm:block">
+        <DidYouKnowBanner />
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 min-[360px]:grid-cols-3 sm:gap-4">
@@ -415,7 +432,7 @@ export function LeadershipDashboard({
         )}
       </section>
 
-      {coordinators.length > 0 && (
+      {role !== "ASSISTANT_COORDINATOR" && coordinators.length > 0 && (
         <Card className="shadow-soft border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <CardTitle className="flex items-center gap-2 text-base">
@@ -454,6 +471,8 @@ export function LeadershipDashboard({
           </CardContent>
         </Card>
       )}
+
+      {canChangePassword && <ChangePasswordCard />}
 
       <CompanyPlansModal
         open={plansOpen || focusedCompanyId !== null}

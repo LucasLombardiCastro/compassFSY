@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getSessionUser, isAdminRole } from "@/features/auth/session";
+import { sortCompaniesByName } from "@/features/companies/order";
 import { CompanyDashboard } from "@/features/dashboard/components/company-dashboard";
 import { LeadershipDashboard } from "@/features/dashboard/components/leadership-dashboard";
 import {
@@ -19,6 +20,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ActivityPlan,
   Company,
+  CompanyConsultant,
   FsyEvent,
   Profile,
   ProfileRole,
@@ -57,7 +59,7 @@ export default async function DashboardPage() {
   let events: FsyEvent[];
   let plans: ActivityPlan[];
   let profiles: Profile[];
-  let consultants: { company_id: string; consultant_name: string }[];
+  let consultants: CompanyConsultant[];
 
   if (isGuest) {
     allCompanies = guestCompanies();
@@ -82,6 +84,8 @@ export default async function DashboardPage() {
     profiles = (coordinatorsRes.data ?? []) as Profile[];
     consultants = consultantsRes.data ?? [];
   }
+
+  allCompanies = sortCompaniesByName(allCompanies);
 
   const isAssistant = effectiveRole === "ASSISTANT_COORDINATOR";
 
@@ -117,11 +121,15 @@ export default async function DashboardPage() {
     plans
   );
 
-  const coordinators = profiles.map((p) => ({
-    id: p.id,
-    full_name: p.full_name,
-    role: p.role,
-  }));
+  // Assistant coordinators do not need the leadership roster: hide it both
+  // visually and from the client payload.
+  const coordinators = isAssistant
+    ? []
+    : profiles.map((p) => ({
+        id: p.id,
+        full_name: p.full_name,
+        role: p.role,
+      }));
 
   return (
     <>
@@ -136,6 +144,7 @@ export default async function DashboardPage() {
         companyGroups={companyGroups}
         assistants={assistantGroups}
         isAdmin={isGuest || isAdminRole(effectiveRole)}
+        canChangePassword={!isGuest}
       />
     </>
   );

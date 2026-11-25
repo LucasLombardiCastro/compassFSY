@@ -4,7 +4,6 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import type { AdminCompany } from "@/app/(app)/admin/page";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -13,17 +12,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import type { AdminCompany, AdminConsultant } from "@/features/admin/types";
 import { deleteCompany } from "@/features/companies/actions";
 import { CompanyForm } from "@/features/companies/components/company-form";
 
 interface CompaniesPanelProps {
   companies: AdminCompany[];
   assistantCoordinators: { id: string; full_name: string }[];
+  consultants: AdminConsultant[];
 }
 
 export function CompaniesPanel({
   companies,
   assistantCoordinators,
+  consultants,
 }: CompaniesPanelProps) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminCompany | undefined>();
@@ -103,6 +105,7 @@ export function CompaniesPanel({
           <CompanyForm
             company={editing}
             coordinators={assistantCoordinators}
+            consultants={consultants}
             onClose={() => setOpen(false)}
           />
         </DialogContent>

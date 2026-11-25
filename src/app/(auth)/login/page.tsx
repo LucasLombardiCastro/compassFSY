@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { LoginLogo, MiniTemple } from "@/components/shared/brand-logos";
 import { LoginForm } from "@/features/auth/components/login-form";
 import { getSessionUser } from "@/features/auth/session";
+import { sortCompaniesByName } from "@/features/companies/order";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = { title: "Entrar" };
@@ -18,6 +19,8 @@ export default async function LoginPage() {
     .from("companies")
     .select("id, name")
     .order("name", { ascending: true });
+
+  const orderedCompanies = sortCompaniesByName(companies ?? []);
 
   return (
     <div className="theme-light grid min-h-dvh bg-background text-foreground lg:grid-cols-[1.1fr_1fr]">
@@ -79,7 +82,7 @@ export default async function LoginPage() {
             <LoginLogo className="h-auto w-72 max-w-full sm:w-80" />
           </div>
           <LoginForm
-            companies={(companies ?? []).map((c) => ({
+            companies={orderedCompanies.map((c) => ({
               id: c.id,
               name: c.name,
             }))}

@@ -2,6 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
 import { companyUpsertSchema } from "@/features/companies/schemas";
@@ -18,16 +19,15 @@ export async function upsertCompany(
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
 
-  const consultantNames = formData
-    .getAll("consultantNames")
-    .map((v) => String(v).trim())
-    .filter(Boolean);
+  const submittedConsultantIds = formData
+    .getAll("consultantIds")
+    .map((value) => String(value));
 
   const parsed = companyUpsertSchema.safeParse({
     id: formData.get("id") || undefined,
     name: formData.get("name"),
     password: formData.get("password") || undefined,
-    consultantNames,
+    consultantIds: submittedConsultantIds,
     assistantCoordinatorMaleId:
       formData.get("assistantCoordinatorMaleId") || null,
     assistantCoordinatorFemaleId:
@@ -39,7 +39,7 @@ export async function upsertCompany(
   }
 
   const admin = createAdminClient();
-  const { id, password, ...companyData } = parsed.data;
+  const { id, password, consultantIds, ...companyData } = parsed.data;
 
   let companyId: string;
 
@@ -82,14 +82,27 @@ export async function upsertCompany(
     companyId = created.id;
   }
 
-  await admin.from("company_consultants").delete().eq("company_id", companyId);
-  if (consultantNames.length > 0) {
-    await admin.from("company_consultants").insert(
-      consultantNames.map((name) => ({
-        company_id: companyId,
-        consultant_name: name,
-      }))
-    );
+  const { data: currentAssignments } = await admin
+    .from("company_consultants")
+    .select("id")
+    .eq("company_id", companyId);
+
+  const removedIds = (currentAssignments ?? [])
+    .map((row) => row.id)
+    .filter((consultantId) => !consultantIds.includes(consultantId));
+
+  if (removedIds.length > 0) {
+    await admin
+      .from("company_consultants")
+      .update({ company_id: null })
+      .in("id", removedIds);
+  }
+
+  if (consultantIds.length > 0) {
+    await admin
+      .from("company_consultants")
+      .update({ company_id: companyId })
+      .in("id", consultantIds);
   }
 
   revalidatePath("/admin");
@@ -102,6 +115,10 @@ export async function deleteCompany(id: string): Promise<FormState> {
 
   const staff = await requireAdmin();
   if (!staff) return { error: "Acesso restrito aos admins." };
+
+  if (!z.string().uuid().safeParse(id).success) {
+    return { error: "Dados inválidos" };
+  }
 
   const admin = createAdminClient();
   const { error } = await admin.from("companies").delete().eq("id", id);

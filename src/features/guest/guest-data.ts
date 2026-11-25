@@ -1,4 +1,8 @@
 import { AGENDA_LOCATION, AGENDA_SCHEDULE } from "@/features/agenda/schedule";
+import {
+  buildConsultantCode,
+  splitConsultantName,
+} from "@/features/consultants/code";
 import type {
   ActivityPlan,
   Company,
@@ -98,13 +102,23 @@ export function guestCompanies(): Company[] {
 
 export function guestConsultants(): CompanyConsultant[] {
   const rows: CompanyConsultant[] = [];
+  const usedCodes = new Set<string>();
   let n = 0;
   COMPANY_SEEDS.forEach((seed, ci) => {
     seed.consultants.forEach((name) => {
       n += 1;
+      const { firstName, lastName } = splitConsultantName(name);
+      const code = buildConsultantCode(firstName, lastName, usedCodes);
+      usedCodes.add(code);
       rows.push({
         id: consultantId(n),
         company_id: companyId(ci + 1),
+        code,
+        first_name: firstName,
+        last_name: lastName,
+        age: 19 + (n % 8),
+        sex: firstName.toLowerCase().endsWith("a") ? "FEMALE" : "MALE",
+        whatsapp: `551199999${String(n).padStart(4, "0")}`,
         consultant_name: name,
         created_at: CREATED,
       });

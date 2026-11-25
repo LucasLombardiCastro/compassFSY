@@ -6,6 +6,7 @@ import { isGuestUser, requireAdmin } from "@/features/auth/session";
 import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { clientEnv, getServerEnv } from "@/lib/env";
+import { logger } from "@/lib/logger";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function triggerBackup(password: string): Promise<FormState> {
@@ -62,10 +63,13 @@ export async function triggerBackup(password: string): Promise<FormState> {
 
   if (response.status !== 204) {
     const detail = await response.text().catch(() => "");
+    // Log the technical detail server-side; return only a safe message.
+    logger.error("backup dispatch failed", {
+      status: response.status,
+      detail: detail.slice(0, 500),
+    });
     return {
-      error: `Falha ao disparar o backup (HTTP ${response.status})${
-        detail ? `: ${detail.slice(0, 200)}` : ""
-      }`,
+      error: `Falha ao disparar o backup (HTTP ${response.status}).`,
     };
   }
 

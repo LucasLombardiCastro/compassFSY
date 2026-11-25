@@ -71,9 +71,38 @@ export function localToIso(local: string): string {
 
 export function toDateKey(date: string | Date) {
   const d = new Date(date);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
-    d.getDate()
-  ).padStart(2, "0")}`;
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: EVENT_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+}
+
+/**
+ * Normalizes a WhatsApp number to the digits-only international format used by
+ * wa.me links. Brazilian local numbers (10 or 11 digits) get the 55 prefix.
+ */
+export function normalizeWhatsapp(value: string): string {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length === 10 || digits.length === 11) return `55${digits}`;
+  return digits;
+}
+
+export function whatsappHref(value: string): string {
+  return `https://wa.me/${normalizeWhatsapp(value)}`;
+}
+
+export function formatWhatsapp(value: string): string {
+  const digits = normalizeWhatsapp(value);
+  const local = digits.startsWith("55") ? digits.slice(2) : digits;
+  if (local.length === 11) {
+    return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+  }
+  if (local.length === 10) {
+    return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
+  }
+  return value;
 }
 
 // Earliest event date = kickoff do FSY. Falls back to the configured date.

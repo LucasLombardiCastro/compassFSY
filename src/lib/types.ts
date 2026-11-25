@@ -20,11 +20,25 @@ export interface Company {
   created_at: string;
 }
 
+export type ConsultantSex = "MALE" | "FEMALE";
+
 export interface CompanyConsultant {
   id: string;
-  company_id: string;
+  company_id: string | null;
+  code: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  age: number | null;
+  sex: ConsultantSex | null;
+  whatsapp: string | null;
   consultant_name: string;
   created_at: string;
+}
+
+export interface EventDaySetting {
+  date: string;
+  dress_code: string;
+  updated_at: string;
 }
 
 export interface FsyEvent {

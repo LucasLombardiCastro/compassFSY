@@ -3,6 +3,11 @@ export const GUEST_DISPLAY_NAME = "Visitante";
 // localStorage key for the light/dark theme preference (see ThemeToggle).
 export const THEME_STORAGE_KEY = "fsy-theme";
 
+// Inline script applied before first paint so the theme never flashes the wrong
+// colours. Dark is the default; only an explicit "light" choice opts out.
+// Shared by the root layout and global-error so the two stay in sync.
+export const THEME_INIT_SCRIPT = `(function(){try{var k="${THEME_STORAGE_KEY}";var s=localStorage.getItem(k);var d=s!=="light";document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+
 // Returned by every write action while in guest mode. The mutation is skipped
 // entirely, so the demonstration never touches the database.
 export const GUEST_MODE_MESSAGE =
@@ -17,6 +22,16 @@ export const EVENT_COLORS = [
   { value: "#6DB344", label: "Verde" },
   { value: "#F68D2E", label: "Laranja" },
 ] as const;
+
+export const CONSULTANT_SEXES = [
+  { value: "MALE", label: "Homem" },
+  { value: "FEMALE", label: "Mulher" },
+] as const;
+
+export const CONSULTANT_SEX_COLORS: Record<string, string> = {
+  MALE: "#01B6D1",
+  FEMALE: "#E10F54",
+};
 
 export const PROFILE_ROLES = [
   { value: "DIRECTOR", label: "Casal Dir." },

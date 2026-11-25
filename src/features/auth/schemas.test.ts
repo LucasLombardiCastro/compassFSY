@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { companyLoginSchema, leadershipLoginSchema } from "./schemas";
+import {
+  changePasswordSchema,
+  companyLoginSchema,
+  leadershipLoginSchema,
+} from "./schemas";
 
 const UUID = "11111111-1111-4111-8111-111111111111";
 
@@ -33,6 +37,46 @@ describe("leadershipLoginSchema", () => {
     expect(
       leadershipLoginSchema.safeParse({ email: "x", password: "secret" })
         .success
+    ).toBe(false);
+  });
+});
+
+describe("changePasswordSchema", () => {
+  it("accepts a matching new password with at least 8 characters", () => {
+    expect(
+      changePasswordSchema.safeParse({
+        currentPassword: "old-secret",
+        newPassword: "new-secret",
+        confirmPassword: "new-secret",
+      }).success
+    ).toBe(true);
+  });
+
+  it("rejects a short or mismatched new password", () => {
+    expect(
+      changePasswordSchema.safeParse({
+        currentPassword: "old-secret",
+        newPassword: "short",
+        confirmPassword: "short",
+      }).success
+    ).toBe(false);
+
+    expect(
+      changePasswordSchema.safeParse({
+        currentPassword: "old-secret",
+        newPassword: "new-secret",
+        confirmPassword: "different",
+      }).success
+    ).toBe(false);
+  });
+
+  it("rejects reusing the current password", () => {
+    expect(
+      changePasswordSchema.safeParse({
+        currentPassword: "same-secret",
+        newPassword: "same-secret",
+        confirmPassword: "same-secret",
+      }).success
     ).toBe(false);
   });
 });

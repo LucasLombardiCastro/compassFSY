@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { AgendaView } from "@/features/agenda/components/agenda-view";
+import type { AgendaEventData } from "@/features/agenda/types";
 import { getSessionUser } from "@/features/auth/session";
+import { sortCompaniesByName } from "@/features/companies/order";
 import {
   GUEST_PROFILE_ID,
   guestCompanies,
@@ -19,29 +21,13 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ActivityPlan,
   Company,
+  CompanyConsultant,
   FsyEvent,
   Profile,
   TargetRole,
 } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-export interface AgendaEventData {
-  id: string;
-  title: string;
-  start_time: string;
-  end_time: string;
-  location: string;
-  color_code: string;
-  is_separated: boolean;
-  requires_planning: boolean;
-  target_roles: string[];
-  plans: {
-    consultantIndex: number;
-    planningText: string;
-    isCompleted: boolean;
-  }[];
-}
 
 export const metadata: Metadata = { title: "Agenda" };
 
@@ -65,8 +51,8 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
   const admin = createAdminClient();
 
   if (user.type === "COMPANY") {
-    const [eventsRes, consultantsRes, plansRes, companyRes] = await Promise.all(
-      [
+    const [eventsRes, consultantsRes, plansRes, companyRes, dressCodeRes] =
+      await Promise.all([
         admin.from("events").select("*").order("start_time"),
         admin
           .from("company_consultants")
@@ -84,8 +70,8 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
           )
           .eq("id", user.companyId)
           .single(),
-      ]
-    );
+        admin.from("event_day_settings").select("date, dress_code"),
+      ]);
 
     const events = (eventsRes.data ?? []).filter((e) =>
       e.target_roles.includes("CONSULTANTS")
@@ -94,6 +80,9 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
       (c) => c.consultant_name
     );
     const plans = plansRes.data as ActivityPlan[];
+    const dressCodes = Object.fromEntries(
+      (dressCodeRes.data ?? []).map((row) => [row.date, row.dress_code])
+    );
 
     const assistantIds = [
       companyRes.data?.assistant_coordinator_male_id,
@@ -144,6 +133,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
           companyName={user.companyName}
           assistantNames={assistantNames}
           initialDay={initialDay}
+          dressCodes={dressCodes}
         />
       </>
     );
@@ -157,9 +147,10 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
   let allEvents: FsyEvent[];
   let myPlans: ActivityPlan[];
   let allCompanies: Company[];
-  let allConsultants: { company_id: string; consultant_name: string }[];
+  let allConsultants: CompanyConsultant[];
   let allPlans: ActivityPlan[];
   let profiles: Profile[];
+  let dressCodes: Record<string, string> = {};
 
   if (isGuest) {
     allEvents = guestEvents();
@@ -176,6 +167,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
       consultantsRes,
       allPlansRes,
       profilesRes,
+      dressCodeRes,
     ] = await Promise.all([
       admin.from("events").select("*").order("start_time"),
       admin.from("activity_plans").select("*").eq("profile_id", user.profileId),
@@ -183,6 +175,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
       admin.from("company_consultants").select("*").order("created_at"),
       admin.from("activity_plans").select("*"),
       admin.from("profiles").select("*").order("full_name"),
+      admin.from("event_day_settings").select("date, dress_code"),
     ]);
 
     allEvents = (eventsRes.data ?? []) as FsyEvent[];
@@ -191,7 +184,12 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
     allConsultants = consultantsRes.data ?? [];
     allPlans = allPlansRes.data as ActivityPlan[];
     profiles = (profilesRes.data ?? []) as Profile[];
+    dressCodes = Object.fromEntries(
+      (dressCodeRes.data ?? []).map((row) => [row.date, row.dress_code])
+    );
   }
+
+  allCompanies = sortCompaniesByName(allCompanies);
 
   const ownEvents = allEvents.filter((e) =>
     e.target_roles.includes(targetRole)
@@ -277,6 +275,8 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
         companies={companyGroups}
         assistants={assistantGroups}
         initialDay={initialDay}
+        dressCodes={dressCodes}
+        showHandbook={!isGuest}
       />
     </>
   );

@@ -3,8 +3,8 @@
 import { CalendarCheck2, MapPin, NotebookPen } from "lucide-react";
 import { useState } from "react";
 
-import type { AgendaEventData } from "@/app/(app)/agenda/page";
 import { WarningNotebook } from "@/components/shared/warning-notebook";
+import type { AgendaEventData } from "@/features/agenda/types";
 import { PersonCarousel } from "@/features/planning/components/person-carousel";
 import { PlanEditor } from "@/features/planning/components/plan-editor";
 import { cn, formatTime } from "@/lib/utils";
@@ -12,6 +12,7 @@ import { cn, formatTime } from "@/lib/utils";
 interface EventPlanEditorProps {
   event: AgendaEventData;
   consultants: string[];
+  saveSignal?: number;
 }
 
 function NoPlanningNotice({ className }: { className?: string }) {
@@ -68,13 +69,23 @@ export function NoPlanningSummary({
   );
 }
 
-export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
+export function EventPlanEditor({
+  event,
+  consultants,
+  saveSignal = 0,
+}: EventPlanEditorProps) {
   if (event.requires_planning === false) {
     return <NoPlanningNotice />;
   }
 
   if (event.is_separated && consultants.length > 0) {
-    return <SeparatedPlanEditors event={event} consultants={consultants} />;
+    return (
+      <SeparatedPlanEditors
+        event={event}
+        consultants={consultants}
+        saveSignal={saveSignal}
+      />
+    );
   }
 
   const plan = event.plans.find((p) => p.consultantIndex === 0);
@@ -89,6 +100,7 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
       }
       initialText={plan?.planningText ?? ""}
       initialCompleted={plan?.isCompleted ?? false}
+      saveSignal={saveSignal}
     />
   );
 }
@@ -96,9 +108,11 @@ export function EventPlanEditor({ event, consultants }: EventPlanEditorProps) {
 function SeparatedPlanEditors({
   event,
   consultants,
+  saveSignal,
 }: {
   event: AgendaEventData;
   consultants: string[];
+  saveSignal: number;
 }) {
   const [activeIndex, setActiveIndex] = useState(1);
   const active = consultants.some((_, i) => i + 1 === activeIndex)
@@ -138,6 +152,7 @@ function SeparatedPlanEditors({
               initialCompleted={plan?.isCompleted ?? false}
               showHeader={false}
               visible={idx === active}
+              saveSignal={saveSignal}
             />
           </div>
         );

@@ -27,6 +27,9 @@ interface PlanEditorProps {
   /** False while the editor is hidden by a selector; recalculates height when
    * it becomes visible again. */
   visible?: boolean;
+  /** Incremented by the parent when it needs to flush unsaved text, e.g. before
+   * opening the handbook. Reuses the normal form submission/save action. */
+  saveSignal?: number;
 }
 
 export function PlanEditor({
@@ -38,6 +41,7 @@ export function PlanEditor({
   initialCompleted,
   showHeader = true,
   visible = true,
+  saveSignal = 0,
 }: PlanEditorProps) {
   const [value, setValue] = useState(initialText);
   const [baseline, setBaseline] = useState(initialText);
@@ -48,6 +52,7 @@ export function PlanEditor({
   valueRef.current = value;
 
   const [checkPending, startCheck] = useTransition();
+  const formRef = useRef<HTMLFormElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const baselineRef = useRef(baseline);
   baselineRef.current = baseline;
@@ -90,6 +95,16 @@ export function PlanEditor({
   }, [value, visible]);
 
   const dirty = value !== baseline;
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
+
+  // The handbook button lives outside this form. When the parent asks for a
+  // flush, submit the normal save action so the text is persisted before the
+  // reader changes context.
+  useEffect(() => {
+    if (saveSignal === 0 || !dirtyRef.current) return;
+    formRef.current?.requestSubmit();
+  }, [saveSignal]);
 
   const onCheckedChange = (v: boolean) => {
     setChecked(v);
@@ -100,7 +115,7 @@ export function PlanEditor({
   };
 
   return (
-    <form action={action} className="min-w-0 space-y-3">
+    <form ref={formRef} action={action} className="min-w-0 space-y-3">
       <input type="hidden" name="eventId" value={eventId} />
       <input type="hidden" name="consultantIndex" value={consultantIndex} />
       <input type="hidden" name="isCompleted" value={checked ? "1" : "0"} />

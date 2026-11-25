@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 
 import { getSessionUser } from "@/features/auth/session";
-import { savePlanSchema } from "@/features/planning/schemas";
+import {
+  savePlanSchema,
+  toggleCompletedSchema,
+} from "@/features/planning/schemas";
 import type { FormState } from "@/lib/action-result";
 import { GUEST_MODE_MESSAGE } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -82,16 +85,40 @@ export async function toggleCompleted(
   if (!user) return { error: "Sessão expirada. Faça login novamente." };
   if (user.type === "GUEST") return { success: GUEST_MODE_MESSAGE };
 
+  const parsed = toggleCompletedSchema.safeParse({
+    eventId,
+    isCompleted,
+    consultantIndex,
+  });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
+  }
+
   const admin = createAdminClient();
+
+  const { data: event } = await admin
+    .from("events")
+    .select("target_roles")
+    .eq("id", parsed.data.eventId)
+    .single();
+
+  if (!event) return { error: "Atividade não encontrada" };
+
+  const expectedRole = user.type === "PROFILE" ? user.role : "COMPANY";
+  if (!event.target_roles.includes(roleToTarget[expectedRole])) {
+    return { error: "Você não tem permissão para planejar esta atividade" };
+  }
+
   const companyId = user.type === "COMPANY" ? user.companyId : null;
   const profileId = user.type === "PROFILE" ? user.profileId : null;
 
   const { error } = await admin.rpc("toggle_activity_completed", {
-    p_event_id: eventId,
+    p_event_id: parsed.data.eventId,
     p_company_id: companyId,
     p_profile_id: profileId,
-    p_consultant_index: user.type === "COMPANY" ? consultantIndex : 0,
-    p_is_completed: isCompleted,
+    p_consultant_index:
+      user.type === "COMPANY" ? parsed.data.consultantIndex : 0,
+    p_is_completed: parsed.data.isCompleted,
   });
 
   if (error) {

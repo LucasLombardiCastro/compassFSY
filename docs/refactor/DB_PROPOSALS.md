@@ -94,3 +94,17 @@ of the *same* box becomes common.
 
 Decision needed from the owner before any of these is implemented.
 
+## 6. Consultants + dress code (migration created, not applied)
+
+The admin "Consultores" page and the per-day "Roupa" field require:
+
+- `company_consultants.code`, `first_name`, `last_name`, `age`, `sex`,
+  `whatsapp`, and a nullable `company_id` (plus a unique partial index on
+  `code`);
+- `event_day_settings (date PK, dress_code, updated_at)` with the official
+  2027 dress-code rows.
+
+Both are shipped in
+`supabase/migrations/20261026120000_consultants_and_dress_code.sql` and reflected
+in `schema.sql`. They must be applied to the Supabase project before the new
+screens can write to those columns. This agent does not run SQL.
