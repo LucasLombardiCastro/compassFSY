@@ -101,7 +101,7 @@ export function FsyCountdown({ startIso, className }: FsyCountdownProps) {
         <CalendarClock
           className={cn(
             "h-6 w-6 shrink-0",
-            live ? "text-brand-green" : "text-brand-cyanStrong"
+            live ? "text-brand-green" : "text-brand-orange"
           )}
         />
         <div className="leading-none">

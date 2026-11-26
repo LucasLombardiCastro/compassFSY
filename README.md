@@ -19,6 +19,15 @@ piece: anyone can explore the whole product in a safe, read-only **guest mode**.
 - **Admin panel**: CRUD for companies, consultants, events and leaders; manual
   database backup trigger.
 
+## Public site (SEO)
+
+The marketing surface is intentionally small and public: `/`, `/demo`,
+`/planejamento-fsy` and `/sobre`. The authenticated app (`/dashboard`,
+`/agenda`, `/admin`) and `/login` are marked `noindex`. `robots.txt` and
+`sitemap.xml` are generated from the canonical `NEXT_PUBLIC_SITE_URL`, and the
+home page carries Organization, WebSite, WebApplication, Event and FAQ
+structured data. Preview deployments receive an `X-Robots-Tag: noindex` header.
+
 ## Tech stack
 
 | Layer | Choice |
@@ -59,6 +68,7 @@ proposed migration workflow.
 
 | Variable | Scope | Purpose |
 |---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | public | Canonical public origin used by metadata, `robots.txt` and `sitemap.xml` (`https://www.fsycompass.com.br`) |
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | server | Service-role key (bypasses RLS; never exposed) |

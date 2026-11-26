@@ -26,10 +26,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { AgendaLegend } from "@/features/agenda/components/agenda-legend";
+import { CheckInPresentationLink } from "@/features/agenda/components/check-in-presentation-link";
 import { DayCarousel } from "@/features/agenda/components/day-carousel";
 import { defaultDressCodeForDate } from "@/features/agenda/dress-code";
 import { AgendaExport } from "@/features/agenda/export/agenda-export";
 import { HandbookDialog } from "@/features/agenda/handbook/components/handbook-dialog";
+import { resolveHandbookEntry } from "@/features/agenda/handbook/handbook";
 import type { AgendaEventData } from "@/features/agenda/types";
 import { CompanyPlansModal } from "@/features/planning/components/company-plans-modal";
 import {
@@ -282,6 +284,10 @@ function EventDetailDialog({
   onOpenHandbook: (event: AgendaEventData) => void;
   onOpenChange: (event: AgendaEventData | null) => void;
 }) {
+  const isCheckIn = event
+    ? resolveHandbookEntry(event)?.id === "check-in"
+    : false;
+
   return (
     <Dialog
       open={Boolean(event)}
@@ -344,6 +350,11 @@ function EventDetailDialog({
               </div>
             </DialogHeader>
             <div className="min-w-0 px-5 pb-4 pt-2">
+              {showHandbook && isCheckIn && (
+                <div className="mb-4">
+                  <CheckInPresentationLink />
+                </div>
+              )}
               {canEdit ? (
                 <EventPlanEditor
                   event={event}

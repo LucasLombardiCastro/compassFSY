@@ -10,7 +10,36 @@ import { COMPANY_COOKIE, GUEST_COOKIE } from "@/lib/types";
 
 const PROTECTED_ROUTES = ["/dashboard", "/agenda", "/admin"];
 
+// Public marketing pages never need a session. Skipping Supabase Auth here
+// keeps the landing pages fast and avoids a network round-trip for crawlers.
+const PUBLIC_PATHS = new Set([
+  "/",
+  "/demo",
+  "/planejamento-fsy",
+  "/sobre",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/icon.png",
+  "/apple-icon.png",
+  "/favicon.ico",
+]);
+
+const PUBLIC_PREFIXES = ["/_next/", "/images/", "/opengraph-image"];
+
+// Internal training presentation. Authenticated staff only; guests are sent
+// back to the agenda even though they have a valid guest session.
+const PRESENTATION_PREFIX = "/apresentacao";
+
 export async function updateSession(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (
+    PUBLIC_PATHS.has(pathname) ||
+    PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+  ) {
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,
@@ -61,7 +90,18 @@ export async function updateSession(request: NextRequest) {
 
   const isAuthenticated =
     Boolean(user) || Boolean(companySession) || guestSession;
-  const { pathname } = request.nextUrl;
+
+  if (
+    pathname === PRESENTATION_PREFIX ||
+    pathname.startsWith(`${PRESENTATION_PREFIX}/`)
+  ) {
+    if (guestSession) {
+      return NextResponse.redirect(new URL("/agenda", request.url));
+    }
+    if (!isAuthenticated) {
+      return NextResponse.redirect(new URL("/login", request.url));
+    }
+  }
 
   if (pathname === "/login" && isAuthenticated) {
     return NextResponse.redirect(new URL("/dashboard", request.url));

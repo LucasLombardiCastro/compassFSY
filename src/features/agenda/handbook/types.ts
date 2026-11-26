@@ -1,10 +1,12 @@
 export type HandbookRole =
   "CONSULTANTS" | "ASSISTANT_COORDINATOR" | "COORDINATOR" | "DIRECTOR";
 
+export type HandbookListItem = string | { text: string; depth?: number };
+
 export type HandbookBlock =
   | { kind: "subheading"; text: string }
   | { kind: "paragraph"; text: string }
-  | { kind: "list"; items: string[] }
+  | { kind: "list"; items: HandbookListItem[] }
   | { kind: "quote"; text: string; attribution?: string }
   | { kind: "note"; text: string };
 

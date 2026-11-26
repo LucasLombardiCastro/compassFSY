@@ -19,7 +19,8 @@ ships in Phase 3. Every step is independently shippable (one PR), keeps the
 - Add E2E coverage for the critical flows; strengthen the action tests.
 - Produce the four deliverable documents (`AGENTS.md`, `README.md`,
   `ARCHITECTURE.md`, `PLAN.md`) plus a dashboard-metric data dictionary.
-- Remove the approved dead/unwanted code (SEO work + cleanup candidates).
+- Remove the approved dead/unwanted code (the baseline SEO experiment + cleanup
+  candidates); section 9 documents the later, owner-approved public SEO scope.
 - Deliver the RAG foundation (design only — no RAG implementation).
 
 ## Non-goals
@@ -115,6 +116,21 @@ then observability, then the RAG foundation.
 | R-02 | Chunking strategy + multilingual embedding model choice | Medium | Low | Low | — | Documented strategy with hierarchy/overlap/metadata | [x] |
 | R-03 | Two-path question design (handbook retrieval vs. vetted read-only tools) + permission model | High | Medium | Low | S-03 | Permission metadata attaches before retrieval; tools reuse existing guards | [x] |
 | R-04 | Architecture proposal (vector store, retriever, LLM, streaming, rate limits) + pt-BR evaluation set (25–30 pairs) | Medium | Medium | Low | R-03 | Proposal + eval set committed | [x] |
+
+### 9. Public SEO surface (owner-approved; event visibility)
+
+> B-01 remains the historical baseline. This section is a new, explicitly
+> approved scope: make the public event pages indexable without exposing the
+> authenticated app.
+
+| ID | Step | Impact | Effort | Risk | Depends | Acceptance | Status |
+|---|---|---|---|---|---|---|---|
+| SEO-01 | Canonical `NEXT_PUBLIC_SITE_URL`, root metadata, Open Graph image, `robots.ts`, `sitemap.ts`, `noindex` on login/app, preview `X-Robots-Tag` | High | Low | Low | — | Public head tags, sitemap and robots resolve on the production domain; private routes excluded | [x] |
+| SEO-02 | Replace the `/` redirect with a public landing page (event info, features, FAQ, guest CTA) | High | Medium | Low | SEO-01 | `/` returns 200 with unique title, description, canonical and H1 | [x] |
+| SEO-03 | Add `/demo`, `/planejamento-fsy` and `/sobre` with the independence disclaimer | High | Medium | Low | SEO-02 | Public, indexable, disclaimer visible on every page | [x] |
+| SEO-04 | JSON-LD: Organization, WebSite, WebApplication, Event and FAQ; sitemap/robots unit tests | Medium | Low | Low | SEO-02 | Valid schema; sitemap test proves private routes never leak | [x] |
+| SEO-05 | Domain + Search Console setup: `www` primary, apex 301, DNS verification, sitemap submission, request indexing | High | Low | Low | SEO-01 | Domain property verified; `/` indexed; sitemap successful | [ ] |
+| SEO-06 | Off-page: GitHub/LinkedIn links, event-channel outreach, weekly GSC monitoring | Medium | Medium | Low | SEO-03 | At least 3 relevant inbound links; impressions tracked for target queries | [ ] |
 
 ---
 

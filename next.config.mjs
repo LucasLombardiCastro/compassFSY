@@ -1,4 +1,7 @@
 /** @type {import('next').NextConfig} */
+const isPreviewDeployment =
+  Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production";
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -14,6 +17,9 @@ const nextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          ...(isPreviewDeployment
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
         ],
       },
     ];

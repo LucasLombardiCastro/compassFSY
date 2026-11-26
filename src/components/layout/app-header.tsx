@@ -11,7 +11,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { MiniTemple } from "@/components/shared/brand-logos";
+import { FsyLogo } from "@/components/shared/brand-logos";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -44,8 +44,8 @@ export function AppHeader({
       <div className="container flex h-16 max-w-5xl items-center justify-between">
         <div className="flex items-center gap-3 sm:gap-6">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="shadow-pop flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl">
-              <MiniTemple className="h-full w-full rounded-xl object-cover" />
+            <span className="shadow-pop flex h-9 w-9 items-center justify-center rounded-xl bg-white">
+              <FsyLogo className="w-5" />
             </span>
             <span className="text-lg tracking-tight text-foreground">
               <span className="font-extrabold">Compass FSY</span>
@@ -64,7 +64,7 @@ export function AppHeader({
                   className={cn(
                     "relative px-3.5 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "text-brand-cyanStrong"
+                      ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -72,7 +72,7 @@ export function AppHeader({
                   {active && (
                     <motion.span
                       layoutId="nav-underline-desktop"
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-cyanStrong"
+                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-yellow"
                       transition={{
                         type: "spring",
                         stiffness: 400,
@@ -88,7 +88,7 @@ export function AppHeader({
 
         <div className="flex items-center gap-3">
           {isGuest ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cyan/20 px-3 py-1.5 text-xs font-bold text-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-yellow/40 px-3 py-1.5 text-xs font-bold text-foreground">
               <span className="hidden sm:inline">{displayName}</span>
               <span className="sm:hidden">Visitante</span>
             </span>
@@ -121,7 +121,7 @@ export function AppHeader({
               className={cn(
                 "relative flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 text-sm",
                 active
-                  ? "font-semibold text-brand-cyanStrong"
+                  ? "font-semibold text-foreground"
                   : "text-muted-foreground"
               )}
             >
@@ -130,7 +130,7 @@ export function AppHeader({
               {active && (
                 <motion.span
                   layoutId="nav-underline-mobile"
-                  className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-brand-cyanStrong"
+                  className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-brand-yellow"
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
                 />
               )}

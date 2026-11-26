@@ -1,7 +1,7 @@
 import { CalendarDays, UserRound } from "lucide-react";
 import Link from "next/link";
 
-import { FullLogo } from "@/components/shared/brand-logos";
+import { ThemeLogo } from "@/components/shared/brand-logos";
 import { FsyCountdown } from "@/components/shared/fsy-countdown";
 import { DayProgressCards } from "@/features/dashboard/components/day-progress-cards";
 import { DidYouKnowBanner } from "@/features/dashboard/components/did-you-know-banner";
@@ -94,7 +94,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-4">
-            <FullLogo className="mt-1 h-16 w-16 shrink-0 rounded-2xl object-cover sm:h-20 sm:w-20" />
+            <ThemeLogo className="mt-1 hidden h-20 w-auto shrink-0 drop-shadow-sm sm:block sm:h-24" />
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-widest text-brand-cyanStrong">
                 Bem-Vindo à

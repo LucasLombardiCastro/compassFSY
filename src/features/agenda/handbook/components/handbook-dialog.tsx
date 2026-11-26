@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CheckInPresentationLink } from "@/features/agenda/components/check-in-presentation-link";
 import { resolveHandbookEntry } from "@/features/agenda/handbook/handbook";
 import type {
   HandbookBlock,
@@ -121,8 +122,10 @@ function HandbookBody({ entry }: { entry: HandbookEntry }) {
 
   return (
     <div className="space-y-5">
+      {entry.id === "check-in" && <CheckInPresentationLink />}
+
       <p className="rounded-xl bg-muted/70 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-        Trechos do <strong>Manual da Equipe FSY 2027</strong> (
+        Instruções do <strong>Manual da Equipe FSY 2027</strong> (
         {formatPages(entry.pages)}).
       </p>
 
@@ -211,11 +214,15 @@ function HandbookBlockView({ block }: { block: HandbookBlock }) {
     case "list":
       return (
         <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-foreground/90 marker:text-brand-magenta/70">
-          {block.items.map((item, index) => (
-            <li key={index}>
-              <InlineText text={item} />
-            </li>
-          ))}
+          {block.items.map((item, index) => {
+            const text = typeof item === "string" ? item : item.text;
+            const depth = typeof item === "string" ? 0 : (item.depth ?? 0);
+            return (
+              <li key={index} className={depth > 0 ? "ml-5" : undefined}>
+                <InlineText text={text} />
+              </li>
+            );
+          })}
         </ul>
       );
     case "quote":

@@ -33,6 +33,12 @@ npm run lint:fix              # eslint --fix
 npm run format                # prettier --write .
 npm run test:watch            # vitest in watch mode
 
+# Handbook fidelity (needs Manual_Equipe.pdf locally; it is gitignored)
+npm run handbook:snapshot     # PDF -> .handbook/manual-snapshot.json (local)
+npm run handbook:content      # snapshot + source map -> generated-content.ts
+npm run handbook:manifest     # snapshot + source map -> fidelity-manifest.json
+npm run handbook:audit        # explain handbook fidelity failures
+
 npm run db:types              # regenerate src/types/database.ts (needs SUPABASE_PROJECT_ID)
 npx vitest run <path/to.test.ts>   # run a single test file
 ```
@@ -142,6 +148,12 @@ Behaviour over implementation (ADR 0005). Pin `TZ=America/Sao_Paulo` (already se
 in `vitest.config.mts`); keep tests deterministic. Write characterization/unit
 tests for pure domain logic and targeted authorization-branch tests for actions.
 Do not chase a global coverage number.
+
+Handbook content is generated, not hand-edited. `fidelity.test.ts` compares every
+activity, role, block, list depth and page reference with the committed hash
+manifest. If it fails, fix `src/features/agenda/handbook/fidelity/source-map.ts`
+or the extractor, then run the four `handbook:*` commands and review the diff.
+Never edit `generated-content.ts` or `fidelity-manifest.json` by hand.
 
 ## Do / Don't
 

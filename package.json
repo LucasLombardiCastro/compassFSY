@@ -2,6 +2,7 @@
   "name": "fsy-planner-2027",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "packageManager": "npm@11.16.0",
   "engines": {
     "node": ">=24.0.0"
@@ -18,7 +19,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "knip": "knip",
-    "db:types": "supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" > src/types/database.ts"
+    "db:types": "supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" > src/types/database.ts",
+    "handbook:snapshot": "node scripts/handbook/extract.ts",
+    "handbook:manifest": "node scripts/handbook/manifest.ts",
+    "handbook:content": "node scripts/handbook/generate-content.ts",
+    "handbook:audit": "node scripts/handbook/audit.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.1.3",

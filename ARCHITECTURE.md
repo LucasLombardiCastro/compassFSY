@@ -160,6 +160,18 @@ role guard → Zod validate → operate → `revalidatePath` → `FormState`. Se
 - 0005 — testing strategy: behaviour over implementation.
 - 0006 — shared `authedAction` wrapper for server actions.
 
+## Handbook fidelity
+
+The activity handbook dialogs are generated from `Manual_Equipe.pdf`, which is
+internal and gitignored. A committed source map
+(`features/agenda/handbook/fidelity/source-map.ts`) defines the exact PDF range
+for every activity. `generated-content.ts` is produced from that map, and
+`fidelity-manifest.json` stores the expected block hashes (never the manual
+text). `fidelity.test.ts` fails on any wording, punctuation, ordering, list
+depth, role or page-reference difference. The PDF snapshot lives in
+`.handbook/` locally; CI verifies the committed hashes. See
+[`docs/handbook-fidelity.md`](docs/handbook-fidelity.md) and ADR 0007.
+
 ## RAG integration points
 
 A retrieval-augmented assistant would plug in as **read-only, session-scoped**

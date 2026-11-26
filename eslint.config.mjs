@@ -45,6 +45,17 @@ const eslintConfig = [
       "simple-import-sort/exports": "error",
     },
   },
+  {
+    // k6 injects these globals; the scripts never run inside the Next.js app.
+    files: ["scripts/load/**/*.js"],
+    languageOptions: {
+      globals: {
+        __ENV: "readonly",
+        __ITER: "readonly",
+        __VU: "readonly",
+      },
+    },
+  },
 ];
 
 export default eslintConfig;
