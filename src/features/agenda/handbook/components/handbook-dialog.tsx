@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CheckInPresentationLink } from "@/features/agenda/components/check-in-presentation-link";
 import { resolveHandbookEntry } from "@/features/agenda/handbook/handbook";
 import type {
   HandbookBlock,
@@ -121,8 +122,10 @@ function HandbookBody({ entry }: { entry: HandbookEntry }) {
 
   return (
     <div className="space-y-5">
+      {entry.id === "check-in" && <CheckInPresentationLink />}
+
       <p className="rounded-xl bg-muted/70 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-        Trechos do <strong>Manual da Equipe FSY 2027</strong> (
+        Instruções do <strong>Manual da Equipe FSY 2027</strong> (
         {formatPages(entry.pages)}).
       </p>
 

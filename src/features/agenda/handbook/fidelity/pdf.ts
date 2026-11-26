@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
+import { normalizeForMatch } from "./normalize.ts";
 import type {
   ManualSnapshot,
   SnapshotBlock,
@@ -367,6 +368,30 @@ function buildBlocksFromLines(input: SnapshotLine[]): SnapshotBlock[] {
   flushListItem();
 
   return blocks;
+}
+
+/** Lines that were not carried into a block, e.g. because of a parser bug. */
+export function findUncoveredLines(snapshot: ManualSnapshot): Array<{
+  page: number;
+  text: string;
+}> {
+  const uncovered: Array<{ page: number; text: string }> = [];
+
+  for (const page of snapshot.pages) {
+    const blockText = normalizeForMatch(
+      page.blocks.map((block) => block.text).join(" ")
+    );
+    for (const line of page.lines) {
+      if (isFooterLine(line)) continue;
+      const lineText = normalizeForMatch(line.text.replace(/^[●○•◦▪]\s*/, ""));
+      if (lineText.length === 0) continue;
+      if (!blockText.includes(lineText)) {
+        uncovered.push({ page: page.index, text: line.text });
+      }
+    }
+  }
+
+  return uncovered;
 }
 
 export function buildSnapshotFromXml(

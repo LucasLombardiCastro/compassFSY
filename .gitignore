@@ -44,3 +44,7 @@ next-env.d.ts
 # internal spec (repo will be public later)
 *.pdf
 /.handbook/
+
+# k6 load-test artifacts
+scripts/load/results/*
+!scripts/load/results/.gitkeep

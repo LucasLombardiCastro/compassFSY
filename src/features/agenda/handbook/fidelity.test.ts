@@ -11,11 +11,18 @@ import {
 } from "@/features/agenda/handbook/fidelity/canonical";
 import { compareContentToManifest } from "@/features/agenda/handbook/fidelity/compare";
 import { normalizeHandbookText } from "@/features/agenda/handbook/fidelity/normalize";
-import { buildSnapshotFromXml } from "@/features/agenda/handbook/fidelity/pdf";
+import {
+  buildSnapshotFromXml,
+  findUncoveredLines,
+} from "@/features/agenda/handbook/fidelity/pdf";
 import { findHandbookRule as auditFindRule } from "@/features/agenda/handbook/fidelity/rules";
-import { roleForHeading } from "@/features/agenda/handbook/fidelity/source-map";
+import {
+  HANDBOOK_SOURCE_MAP,
+  roleForHeading,
+} from "@/features/agenda/handbook/fidelity/source-map";
 import type {
   FidelityManifest,
+  ManualSnapshot,
   SnapshotBlock,
   SourceSkip,
 } from "@/features/agenda/handbook/fidelity/types";
@@ -32,6 +39,7 @@ const manifestPath = resolve(
   process.cwd(),
   "src/features/agenda/handbook/fidelity-manifest.json"
 );
+const snapshotPath = resolve(process.cwd(), ".handbook/manual-snapshot.json");
 const manifest = JSON.parse(
   readFileSync(manifestPath, "utf8")
 ) as FidelityManifest;
@@ -107,6 +115,11 @@ describe("handbook fidelity gate", () => {
   it("covers every content entry in the source map and manifest", () => {
     const contentIds = HANDBOOK_CONTENT.map((entry) => entry.id).sort();
     expect(Object.keys(manifest.entries).sort()).toEqual(contentIds);
+    expect(Object.keys(HANDBOOK_SOURCE_MAP).sort()).toEqual(contentIds);
+    for (const [key, source] of Object.entries(HANDBOOK_SOURCE_MAP)) {
+      expect(source.entryId).toBe(key);
+      expect(source.slices.length).toBeGreaterThan(0);
+    }
   });
 
   it("uses the same agenda resolver as the app", () => {
@@ -144,6 +157,19 @@ describe("handbook fidelity gate", () => {
       expect(createHash("sha256").update(pdf).digest("hex")).toBe(
         manifest.pdfSha256
       );
+    }
+  );
+
+  it.runIf(existsSync(snapshotPath))(
+    "does not drop any PDF line while building blocks",
+    () => {
+      const snapshot = JSON.parse(
+        readFileSync(snapshotPath, "utf8")
+      ) as ManualSnapshot;
+      expect(
+        createHash("sha256").update(JSON.stringify(snapshot)).digest("hex")
+      ).toBe(manifest.snapshotSha256);
+      expect(findUncoveredLines(snapshot)).toEqual([]);
     }
   );
 });

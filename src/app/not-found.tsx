@@ -13,7 +13,7 @@ export default function NotFound() {
         O endereço acessado não existe ou foi movido.
       </p>
       <Link
-        href="/dashboard"
+        href="/"
         className="rounded-full bg-brand-ink px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-ink/90 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
       >
         Voltar ao início

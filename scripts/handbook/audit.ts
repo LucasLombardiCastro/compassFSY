@@ -8,6 +8,7 @@ import {
 } from "../../src/features/agenda/handbook/fidelity/canonical.ts";
 import { compareContentToManifest } from "../../src/features/agenda/handbook/fidelity/compare.ts";
 import { buildAllEntries } from "../../src/features/agenda/handbook/fidelity/extract.ts";
+import { findUncoveredLines } from "../../src/features/agenda/handbook/fidelity/pdf.ts";
 import { HANDBOOK_SOURCE_MAP } from "../../src/features/agenda/handbook/fidelity/source-map.ts";
 import type {
   CanonicalBlock,
@@ -65,6 +66,36 @@ if (existsSync(pdfPath)) {
 const snapshot: ManualSnapshot | undefined = existsSync(snapshotPath)
   ? (JSON.parse(readFileSync(snapshotPath, "utf8")) as ManualSnapshot)
   : undefined;
+
+if (snapshot) {
+  const snapshotHash = createHash("sha256")
+    .update(JSON.stringify(snapshot))
+    .digest("hex");
+  if (snapshotHash !== manifest.snapshotSha256) {
+    failures.unshift({
+      entryId: "*",
+      target: "manifest",
+      message:
+        "local snapshot is stale; regenerate content and manifest after changing the PDF or extractor",
+    });
+  }
+
+  const uncovered = findUncoveredLines(snapshot);
+  for (const line of uncovered.slice(0, 20)) {
+    failures.unshift({
+      entryId: "*",
+      target: "manifest",
+      message: `PDF line was not carried into a block (page ${line.page}): ${line.text}`,
+    });
+  }
+  if (uncovered.length > 20) {
+    failures.unshift({
+      entryId: "*",
+      target: "manifest",
+      message: `${uncovered.length - 20} more uncovered PDF lines`,
+    });
+  }
+}
 
 const expectedEntries = snapshot
   ? new Map(

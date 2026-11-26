@@ -8,7 +8,10 @@ import { getSessionUser } from "@/features/auth/session";
 import { sortCompaniesByName } from "@/features/companies/order";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export const metadata: Metadata = { title: "Entrar" };
+export const metadata: Metadata = {
+  title: "Entrar",
+  robots: { index: false, follow: true },
+};
 
 export default async function LoginPage() {
   const user = await getSessionUser();
