@@ -15,6 +15,13 @@ export const SITE_DESCRIPTION =
   "Organize a agenda e o planejamento das atividades do FSY Campinas 2027 (5 a 10 de fevereiro). Ferramenta independente para consultores e coordenadores, com modo visitante.";
 export const SITE_LOCALE = "pt_BR";
 
+const SOCIAL_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: 'Cartaz do FSY Compass para a Sessão Campinas 2027, com o templo, o tema "Alegrar-se em Cristo" e a logo FSY.',
+};
+
 export const GITHUB_URL = "https://github.com/LucasLombardiCastro";
 export const AUTHOR = {
   name: "Lucas Lombardi Castro",
@@ -120,11 +127,13 @@ export function pageMetadata({
       title: socialTitle,
       description,
       url,
+      images: [SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
+      images: [SOCIAL_IMAGE],
     },
   };
 }
