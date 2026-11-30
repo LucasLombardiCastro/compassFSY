@@ -19,6 +19,7 @@
     --ink: 200 63% 12%; /* #0B2230 */
 
     --background: 189 43% 98%;
+    --paper: 43 33% 97%;
     --foreground: 200 63% 12%;
     --card: 0 0% 100%;
     --card-foreground: 200 63% 12%;
@@ -44,6 +45,7 @@
     color-scheme: dark;
 
     --background: 200 45% 7%;
+    --paper: 200 45% 7%;
     --foreground: 189 32% 96%;
     --card: 200 38% 10%;
     --card-foreground: 189 32% 96%;
@@ -319,6 +321,77 @@
       0 2px 6px hsl(var(--ink) / 0.06),
       0 18px 40px -18px hsl(var(--ink) / 0.35);
   }
+  .brand-cta {
+    background-image: linear-gradient(
+      hsl(var(--brand-yellow)),
+      hsl(var(--brand-yellow))
+    );
+    background-position: left center;
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition:
+      background-size 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .brand-cta:hover,
+  .brand-cta:focus-visible {
+    background-size: 100% 100%;
+    color: hsl(var(--ink));
+    transform: translateY(-1px);
+    box-shadow: 0 18px 40px -18px hsl(var(--ink) / 0.35);
+  }
+  .brand-cta:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .brand-cta .cta-arrow {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .brand-cta:hover .cta-arrow,
+  .brand-cta:focus-visible .cta-arrow {
+    transform: translateX(3px);
+  }
+  .animated-underline {
+    background-image: linear-gradient(
+      hsl(var(--brand-yellow)),
+      hsl(var(--brand-yellow))
+    );
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animated-underline:hover,
+  .animated-underline:focus-visible {
+    background-size: 100% 2px;
+  }
+  .animate-period {
+    display: inline-block;
+    animation: period-pulse 3.2s ease-in-out infinite;
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  .marquee:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+  .marquee-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
+  }
 }
 
 @keyframes float {
@@ -347,6 +420,27 @@
   }
   100% {
     background-position: 200% 50%;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes period-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.8;
   }
 }
 

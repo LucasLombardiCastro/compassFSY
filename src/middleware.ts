@@ -14,8 +14,6 @@ const PROTECTED_ROUTES = ["/dashboard", "/agenda", "/admin"];
 // keeps the landing pages fast and avoids a network round-trip for crawlers.
 const PUBLIC_PATHS = new Set([
   "/",
-  "/demo",
-  "/planejamento-fsy",
   "/sobre",
   "/robots.txt",
   "/sitemap.xml",
