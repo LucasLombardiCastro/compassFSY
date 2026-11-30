@@ -23,9 +23,10 @@ const SOCIAL_IMAGE = {
 };
 
 export const GITHUB_URL = "https://github.com/LucasLombardiCastro";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/lucaslombardicastro/";
 export const AUTHOR = {
   name: "Lucas Lombardi Castro",
-  url: GITHUB_URL,
+  url: LINKEDIN_URL,
 };
 
 const FSY_EVENT = {
@@ -47,25 +48,13 @@ export const PUBLIC_ROUTES = [
     path: "/",
     changeFrequency: "weekly",
     priority: 1,
-    lastModified: "2026-11-25",
-  },
-  {
-    path: "/demo",
-    changeFrequency: "weekly",
-    priority: 0.9,
-    lastModified: "2026-11-25",
-  },
-  {
-    path: "/planejamento-fsy",
-    changeFrequency: "monthly",
-    priority: 0.8,
-    lastModified: "2026-11-25",
+    lastModified: "2026-11-29",
   },
   {
     path: "/sobre",
     changeFrequency: "monthly",
     priority: 0.6,
-    lastModified: "2026-11-25",
+    lastModified: "2026-11-29",
   },
 ] as const;
 
@@ -146,7 +135,7 @@ function organizationSchema() {
     url: SITE_URL,
     logo: absoluteUrl("/images/brand/fsy-logo-yellow.png"),
     description: SITE_DESCRIPTION,
-    sameAs: [GITHUB_URL],
+    sameAs: [GITHUB_URL, LINKEDIN_URL],
     founder: {
       "@type": "Person",
       name: AUTHOR.name,
@@ -210,21 +199,6 @@ function eventSchema() {
     },
     image: [absoluteUrl("/images/brand/fsy-logo-yellow.png")],
     url: SITE_URL,
-  };
-}
-
-export function faqSchema(items: { question: string; answer: string }[]) {
-  return {
-    "@type": "FAQPage",
-    "@id": `${SITE_URL}/#faq`,
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
   };
 }
 

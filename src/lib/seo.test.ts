@@ -11,8 +11,8 @@ import {
 
 describe("seo", () => {
   it("builds absolute URLs from paths and preserves external URLs", () => {
-    expect(absoluteUrl("/demo")).toBe(`${SITE_URL}/demo`);
-    expect(absoluteUrl("demo")).toBe(`${SITE_URL}/demo`);
+    expect(absoluteUrl("/sobre")).toBe(`${SITE_URL}/sobre`);
+    expect(absoluteUrl("sobre")).toBe(`${SITE_URL}/sobre`);
     expect(absoluteUrl("https://example.com/x")).toBe("https://example.com/x");
   });
 
@@ -22,8 +22,6 @@ describe("seo", () => {
 
     expect(entries).toHaveLength(PUBLIC_ROUTES.length);
     expect(urls).toContain(SITE_URL);
-    expect(urls).toContain(`${SITE_URL}/demo`);
-    expect(urls).toContain(`${SITE_URL}/planejamento-fsy`);
     expect(urls).toContain(`${SITE_URL}/sobre`);
 
     for (const privatePath of ["/dashboard", "/agenda", "/admin", "/api"]) {
@@ -50,13 +48,13 @@ describe("seo", () => {
 
   it("sets a canonical URL and social title on page metadata", () => {
     const metadata = pageMetadata({
-      title: "Demonstração",
-      description: "Prévia do produto.",
-      path: "/demo",
+      title: "Sobre",
+      description: "Página sobre o projeto.",
+      path: "/sobre",
     });
 
-    expect(metadata.description).toBe("Prévia do produto.");
-    expect(metadata.alternates?.canonical).toBe(absoluteUrl("/demo"));
-    expect(metadata.openGraph?.title).toBe("Demonstração · Compass FSY");
+    expect(metadata.description).toBe("Página sobre o projeto.");
+    expect(metadata.alternates?.canonical).toBe(absoluteUrl("/sobre"));
+    expect(metadata.openGraph?.title).toBe("Sobre · Compass FSY");
   });
 });

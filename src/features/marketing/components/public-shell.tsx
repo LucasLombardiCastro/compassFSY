@@ -1,32 +1,31 @@
-import { Github } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { FsyLogo } from "@/components/shared/brand-logos";
+import { BrandVideo } from "@/features/marketing/components/brand-video";
+import { SectionLabel } from "@/features/marketing/components/section-label";
+import { SiteHeader } from "@/features/marketing/components/site-header";
 import { PUBLIC_NAV } from "@/features/marketing/content";
-import { DISCLAIMER, GITHUB_URL, SITE_NAME } from "@/lib/seo";
-import { cn } from "@/lib/utils";
+import {
+  AUTHOR,
+  DISCLAIMER,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  SITE_NAME,
+} from "@/lib/seo";
 
 interface PublicShellProps {
   children: ReactNode;
 }
 
-/**
- * The marketing pages force the light theme, but `html.dark` is still an
- * ancestor. These explicit classes keep primary CTAs dark-ink (matching the
- * login screen) instead of inheriting the app's dark-mode button styles.
- */
-export function publicPrimaryButtonClass(size: "lg" | "sm" = "lg") {
-  return cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold shadow-soft transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98]",
-    size === "lg" ? "h-11 px-7 text-sm" : "h-8 px-3.5 text-xs",
-    "bg-brand-ink text-white hover:bg-brand-ink/90"
-  );
-}
+const footerMarqueeItems = Array.from(
+  { length: 5 },
+  () => "Compass FSY · Campinas 2027"
+);
 
 export function PublicShell({ children }: PublicShellProps) {
   return (
-    <div className="theme-light min-h-dvh bg-background text-foreground">
+    <div id="topo" className="theme-light min-h-dvh bg-paper text-foreground">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -34,127 +33,134 @@ export function PublicShell({ children }: PublicShellProps) {
         Pular para o conteúdo
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md">
-        <div className="container flex flex-wrap items-center justify-between gap-3 py-3">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5"
-            aria-label={`${SITE_NAME} — página inicial`}
-          >
-            <span className="shadow-pop flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-              <FsyLogo className="w-5" />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-display text-base font-extrabold tracking-tight">
-                {SITE_NAME}
-              </span>
-              <span className="block text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                Campinas 2027
-              </span>
-            </span>
-          </Link>
-
-          <nav
-            aria-label="Navegação principal"
-            className="order-3 flex w-full items-center gap-1 overflow-x-auto pb-1 md:order-2 md:w-auto md:pb-0"
-          >
-            {PUBLIC_NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="order-2 md:order-3">
-            <Link
-              href="/login"
-              className={cn(publicPrimaryButtonClass("sm"), "px-4")}
-            >
-              Entrar
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="conteudo">{children}</main>
 
-      <footer className="mt-16 border-t border-border/60 bg-card/60">
-        <div className="container grid gap-10 py-12 md:grid-cols-[1.25fr_1fr]">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="shadow-soft flex h-9 w-9 items-center justify-center rounded-xl bg-white">
-                <FsyLogo className="w-4" />
-              </span>
-              <div className="leading-tight">
-                <p className="font-display text-sm font-extrabold">
-                  {SITE_NAME}
-                </p>
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  Campinas 2027
-                </p>
-              </div>
-            </div>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Planejamento de atividades para o FSY Campinas 2027: agenda,
-              planos por companhia e acompanhamento do progresso em um só lugar.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-6 text-sm">
-            <div>
-              <p className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                Navegar
-              </p>
-              <ul className="mt-3 space-y-2">
-                {PUBLIC_NAV.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
+      <footer className="bg-brand-ink text-white">
+        <div
+          aria-hidden
+          className="marquee overflow-hidden border-y border-brand-ink/10 bg-brand-yellow py-3 text-brand-ink"
+        >
+          <div className="marquee-fade">
+            <div className="animate-marquee flex w-max">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 items-center">
+                  {footerMarqueeItems.map((item, index) => (
+                    <span
+                      key={`${copy}-${index}`}
+                      className="flex items-center gap-6 px-6 font-display text-[11px] font-black uppercase tracking-[0.24em]"
                     >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                      {item}
+                      <span className="h-1 w-1 shrink-0 rounded-full bg-brand-ink/50" />
+                    </span>
+                  ))}
+                </div>
+              ))}
             </div>
-            <div>
-              <p className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                Projeto
+          </div>
+        </div>
+
+        <div className="container">
+          <div className="grid gap-8 py-8 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-start">
+            <div className="min-w-0">
+              <SectionLabel tone="dark">FSY Campinas 2027</SectionLabel>
+
+              <div className="mt-3 flex items-center gap-3">
+                <p className="font-display text-4xl font-black tracking-tight sm:text-5xl">
+                  Compass FSY<span className="text-brand-yellow">.</span>
+                </p>
+                <div className="relative isolate aspect-square w-12 shrink-0 overflow-hidden rounded-full border border-brand-yellow/30 bg-brand-ink sm:w-14">
+                  <BrandVideo
+                    src="/images/brand/fsy.webm"
+                    poster="/images/brand/fsy-poster.jpg"
+                  />
+                </div>
+              </div>
+
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-white/60">
+                Agenda, planos e progresso em um só lugar.
               </p>
-              <ul className="mt-3 space-y-2">
-                <li>
-                  <Link
-                    href="/login"
-                    className="text-muted-foreground transition-colors hover:text-foreground"
+
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+                <span className="text-white/50">Feito por</span>
+                <a
+                  href={AUTHOR.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="animated-underline group inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-brand-yellow"
+                >
+                  {AUTHOR.name}
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+                <span className="flex items-center gap-2">
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`LinkedIn de ${AUTHOR.name}`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/60 transition-all hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-ink"
                   >
-                    Entrar no sistema
-                  </Link>
-                </li>
-                <li>
+                    <Linkedin className="h-3.5 w-3.5" />
+                  </a>
                   <a
                     href={GITHUB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+                    aria-label={`GitHub de ${AUTHOR.name}`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/60 transition-all hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-ink"
                   >
-                    <Github className="h-4 w-4" />
-                    GitHub
+                    <Github className="h-3.5 w-3.5" />
                   </a>
-                </li>
-              </ul>
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 lg:items-end">
+              <nav
+                aria-label="Navegação do rodapé"
+                className="flex flex-wrap gap-x-4 gap-y-1.5 lg:justify-end"
+              >
+                <Link
+                  href="/"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
+                >
+                  Início
+                </Link>
+                {PUBLIC_NAV.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="text-sm text-white/60 transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <Link
+                  href="/login"
+                  className="text-sm font-semibold text-brand-yellow transition-colors hover:text-white"
+                >
+                  Entrar
+                </Link>
+              </nav>
+
+              <Link
+                href="#topo"
+                className="group inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40 transition-colors hover:text-brand-yellow"
+              >
+                Voltar ao topo
+                <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
+              </Link>
             </div>
           </div>
-        </div>
 
-        <div className="border-t border-border/60">
-          <div className="container flex flex-col gap-2 py-6 text-xs leading-relaxed text-muted-foreground md:flex-row md:items-center md:justify-between">
-            <p className="max-w-3xl">{DISCLAIMER}</p>
-            <p className="shrink-0 font-medium">{SITE_NAME} · Campinas 2027</p>
+          <div className="flex flex-col gap-2 border-t border-white/10 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-3xl text-[10px] leading-relaxed text-white/40">
+              {DISCLAIMER}
+            </p>
+            <p className="shrink-0 text-[10px] text-white/30">
+              © {new Date().getFullYear()} {SITE_NAME}
+            </p>
           </div>
         </div>
       </footer>

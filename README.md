@@ -21,12 +21,12 @@ piece: anyone can explore the whole product in a safe, read-only **guest mode**.
 
 ## Public site (SEO)
 
-The marketing surface is intentionally small and public: `/`, `/demo`,
-`/planejamento-fsy` and `/sobre`. The authenticated app (`/dashboard`,
-`/agenda`, `/admin`) and `/login` are marked `noindex`. `robots.txt` and
-`sitemap.xml` are generated from the canonical `NEXT_PUBLIC_SITE_URL`, and the
-home page carries Organization, WebSite, WebApplication, Event and FAQ
-structured data. Preview deployments receive an `X-Robots-Tag: noindex` header.
+The marketing surface is intentionally small and public: `/` and `/sobre`. The
+authenticated app (`/dashboard`, `/agenda`, `/admin`) and `/login` are marked
+`noindex`. `robots.txt` and `sitemap.xml` are generated from the canonical
+`NEXT_PUBLIC_SITE_URL`, and the home page carries Organization, WebSite,
+WebApplication and Event structured data. Preview deployments receive an
+`X-Robots-Tag: noindex` header.
 
 ## Tech stack
 

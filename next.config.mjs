@@ -5,6 +5,20 @@ const isPreviewDeployment =
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/demo",
+        destination: "/login",
+        permanent: true,
+      },
+      {
+        source: "/planejamento-fsy",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
