@@ -50,6 +50,9 @@
     "tailwindcss-animate": "^1.0.7",
     "zod": "^4.6.7"
   },
+  "overrides": {
+    "postcss": "$postcss"
+  },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@types/bcryptjs": "^2.4.6",
@@ -63,7 +66,7 @@
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "knip": "^6.39.0",
-    "postcss": "^8.4.49",
+    "postcss": "^8.5.34",
     "postcss-load-config": "^6.0.1",
     "prettier": "^3.9.9",
     "prettier-plugin-tailwindcss": "^0.8.1",
