@@ -41,7 +41,8 @@ clone a working copy, run the quality gate, then make it public.
 - Default branch `main`; protect it with required PR, CI checks and conversation
   resolution.
 - Enable secret scanning + push protection, Dependabot alerts, private
-  vulnerability reporting and CodeQL.
+  vulnerability reporting and Code scanning/CodeQL. CodeQL runs only after the
+  repository is public (private repos require GitHub Advanced Security).
 - Add description, website, topics and social preview.
 - Create release `v1.0.0` after the first successful deploy.
 
