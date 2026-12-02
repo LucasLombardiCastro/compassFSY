@@ -36,11 +36,13 @@ src/
 │   ├── planning/            # plan editor and progress rules
 │   ├── agenda/              # agenda, schedule, dress code, PDF export, handbook
 │   ├── dashboard/           # leadership and company dashboards
-│   ├── companies/           # company CRUD + scripture
+│   ├── companies/           # company CRUD
 │   ├── consultants/         # consultant profiles and assignment
 │   ├── leaders/             # leadership CRUD and role hierarchy
 │   ├── events/              # event CRUD
+│   ├── scripture/           # per-company scripture editor
 │   ├── admin/               # admin panel shell
+│   ├── marketing/           # landing page, public shell and content
 │   └── guest/               # guest mock data and UI
 ├── components/
 │   ├── ui/                  # shadcn primitives
