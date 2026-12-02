@@ -18,6 +18,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "knip": "knip",
     "db:types": "supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" > src/types/database.ts",
     "handbook:snapshot": "node scripts/handbook/extract.ts",

@@ -22,7 +22,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
-      include: ["lib/**", "features/**", "components/**"],
+      include: ["src/lib/**", "src/features/**", "src/components/**"],
     },
   },
 });

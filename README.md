@@ -73,8 +73,6 @@ proposed migration workflow.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | server | Service-role key (bypasses RLS; never exposed) |
 | `SESSION_SECRET` | server | Signs company/guest JWTs (32+ random bytes) |
-| `GITHUB_BACKUP_PAT` | server | Fine-grained PAT with `actions:write` (manual backup) |
-| `GITHUB_BACKUP_REPO` | server | `OWNER/REPO` for the backup workflow |
 | `SUPABASE_PROJECT_ID` | CLI | Used only by `npm run db:types` |
 
 ## Scripts
@@ -121,24 +119,11 @@ npm run typecheck && npm run lint && npm run format:check && npm run test && npm
 
 ## Deployment & backups
 
-Push to GitHub and import into Vercel with the same environment variables. The
-`.github/workflows/backup.yml` workflow dumps the database daily to Cloudflare R2
-(or a 7-day workflow artifact) and can be triggered from `/admin`.
-`.github/workflows/keep-alive.yml` prevents the Supabase free-tier inactivity pause.
-
-Configure the workflows under **Settings → Secrets and variables → Actions**:
-
-| Name | Type | Value |
-|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Variable | `https://<project-ref>.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Variable | Project anon key |
-| `SUPABASE_DB_HOST` | Secret | **Session pooler** host from Dashboard → Connect (`aws-0-<region>.pooler.supabase.com`). Do **not** use `db.<project-ref>.supabase.co`: it is IPv6-only and unreachable from GitHub runners. |
-| `SUPABASE_DB_USER` | Secret | `postgres.<project-ref>` |
-| `SUPABASE_DB_PASSWORD` | Secret | Database password |
-| `R2_BUCKET` | Secret | Optional: Cloudflare R2 bucket name (otherwise only the 7-day artifact is kept) |
-| `R2_ENDPOINT_URL` | Secret | Optional: `https://<account-id>.r2.cloudflarestorage.com` |
-| `R2_ACCESS_KEY_ID` | Secret | Optional: R2 access key |
-| `R2_SECRET_ACCESS_KEY` | Secret | Optional: R2 secret key |
+Push to GitHub and import into Vercel with the same environment variables.
+`.github/workflows/keep-alive.yml` prevents the Supabase free-tier inactivity
+pause. Automatic database backups are paused; see
+[`docs/operations/backup-restore.md`](docs/operations/backup-restore.md) for the
+manual backup and restore procedure.
 
 ## Security notes
 

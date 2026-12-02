@@ -6,10 +6,17 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/blob-report
+/.nyc_output
 
 # next.js
 /.next/
 /out/
+/.turbo/
+/.cache/
+*.tsbuildinfo
 
 # production
 /build
@@ -18,16 +25,12 @@
 .DS_Store
 Thumbs.db
 *.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 *.log
 
 # local env files
 .env
-.env*.local
+.env.*
+!.env.example
 
 # vercel / supabase
 .vercel
@@ -36,14 +39,21 @@ yarn-error.log*
 # editors
 .vscode/
 .idea/
+.fleet/
+.history/
+*.swp
 
-# typescript (generated)
-*.tsbuildinfo
-next-env.d.ts
-
-# internal spec (repo will be public later)
-*.pdf
+# generated / internal / private data
+/Manual_Equipe.pdf
+/docs/reference/
 /.handbook/
+/companhias_*.csv
+/backups/
+*.sql
+*.sql.gz
+*.dump
+*.numbers
+*.xlsx
 
 # k6 load-test artifacts
 scripts/load/results/*
