@@ -1,6 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "ignore": ["src/components/ui/**", "scripts/load/**"],
-  "ignoreDependencies": ["eslint-config-next"],
+  "ignoreDependencies": [
+    "eslint-config-next",
+    "@secretlint/secretlint-rule-preset-recommend"
+  ],
   "ignoreBinaries": ["supabase", "gs"]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "fsy-planner-2027",
+  "name": "compass-fsy",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -24,7 +24,9 @@
     "handbook:snapshot": "node scripts/handbook/extract.ts",
     "handbook:manifest": "node scripts/handbook/manifest.ts",
     "handbook:content": "node scripts/handbook/generate-content.ts",
-    "handbook:audit": "node scripts/handbook/audit.ts"
+    "handbook:audit": "node scripts/handbook/audit.ts",
+    "prepare": "husky",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.1.3",
@@ -54,7 +56,11 @@
     "postcss": "$postcss"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "^1.65.2",
+    "@secretlint/secretlint-rule-preset-recommend": "^9.3.4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.7",
@@ -65,13 +71,34 @@
     "eslint-config-next": "^15.5.25",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.4.1",
+    "husky": "^9.1.7",
     "knip": "^6.39.0",
+    "lint-staged": "^15.5.2",
     "postcss": "^8.5.34",
     "postcss-load-config": "^6.0.1",
     "prettier": "^3.9.9",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "secretlint": "^9.3.4",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3",
     "vitest": "^5.0.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LucasLombardiCastro/compassFSY.git"
+  },
+  "homepage": "https://www.fsycompass.com.br",
+  "bugs": {
+    "url": "https://github.com/LucasLombardiCastro/compassFSY/issues"
   }
 }
