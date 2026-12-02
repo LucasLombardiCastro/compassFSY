@@ -50,6 +50,9 @@ Thumbs.db
 /companhias_*.csv
 /backups/
 *.sql
+# Keep the committed Supabase schema, seed and migrations trackable.
+!supabase/*.sql
+!supabase/migrations/*.sql
 *.sql.gz
 *.dump
 *.numbers
