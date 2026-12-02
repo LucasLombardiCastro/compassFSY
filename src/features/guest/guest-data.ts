@@ -116,7 +116,6 @@ export function guestConsultants(): CompanyConsultant[] {
         last_name: lastName,
         age: 19 + (n % 8),
         sex: firstName.toLowerCase().endsWith("a") ? "FEMALE" : "MALE",
-        whatsapp: `551199999${String(n).padStart(4, "0")}`,
         consultant_name: name,
         created_at: CREATED,
       });

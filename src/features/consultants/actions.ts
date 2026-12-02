@@ -37,7 +37,6 @@ export async function upsertConsultant(
     lastName: formData.get("lastName"),
     age: formData.get("age"),
     sex: formData.get("sex"),
-    whatsapp: formData.get("whatsapp"),
     companyId: formData.get("companyId") || null,
   });
   if (!parsed.success) {
@@ -52,8 +51,7 @@ export async function upsertConsultant(
     return { error: "Não foi possível consultar os consultores." };
   }
 
-  const { id, firstName, lastName, age, sex, whatsapp, companyId } =
-    parsed.data;
+  const { id, firstName, lastName, age, sex, companyId } = parsed.data;
 
   // Include codes that still need to be derived from legacy rows so the new
   // code never collides with a value the admin page is already showing.
@@ -89,7 +87,6 @@ export async function upsertConsultant(
     consultant_name: `${firstName} ${lastName}`.trim(),
     age,
     sex,
-    whatsapp,
     company_id: companyId ?? null,
   };
 

@@ -28,7 +28,7 @@ single source for guest mode) and in `0004`/`seed.sql`. Treat drift as a real ri
 |---|---|---|
 | `profiles` | Leadership users, 1:1 with `auth.users` | `id` (PK, FK auth.users), `full_name`, `role`, `created_at` |
 | `companies` | Companies (groups of youth) | `id` (PK), `name` (unique), `password_hash`, `scripture`, `assistant_coordinator_male_id`, `assistant_coordinator_female_id` (FK profiles) |
-| `company_consultants` | Consultant profiles (name, age, sex, WhatsApp) and optional company assignment | `id` (PK), `company_id` (FK companies, nullable), `code`, `first_name`, `last_name`, `age`, `sex`, `whatsapp`, `consultant_name` |
+| `company_consultants` | Consultant profiles (name, age, sex) and optional company assignment | `id` (PK), `company_id` (FK companies, nullable), `code`, `first_name`, `last_name`, `age`, `sex`, `consultant_name` |
 | `events` | Agenda activities | `id` (PK), `title`, `start_time`, `end_time`, `location`, `color_code`, `target_roles text[]`, `is_separated`, `requires_planning` |
 | `event_day_settings` | Per-day agenda settings (dress code) | `date` (PK), `dress_code`, `updated_at` |
 | `activity_plans` | Per-activity planning text | `id` (PK), `event_id` (FK events), `company_id` (FK companies, nullable), `profile_id` (FK profiles, nullable), `consultant_index`, `planning_text`, `is_completed` |

@@ -104,7 +104,6 @@ export default async function AdminPage() {
       fullName: view.fullName,
       age: view.age,
       sex: view.sex,
-      whatsapp: view.whatsapp,
       companyId: view.companyId,
     };
   });

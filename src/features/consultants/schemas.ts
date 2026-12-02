@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-import { normalizeWhatsapp } from "@/lib/utils";
-
 export const consultantUpsertSchema = z.object({
   id: z.string().uuid().optional(),
   firstName: z.string().trim().min(2, "Nome muito curto").max(80),
@@ -14,13 +12,6 @@ export const consultantUpsertSchema = z.object({
   sex: z.enum(["MALE", "FEMALE"], {
     message: "Selecione o sexo",
   }),
-  whatsapp: z
-    .string()
-    .transform(normalizeWhatsapp)
-    .refine(
-      (value) => value.length >= 12 && value.length <= 13,
-      "WhatsApp inválido"
-    ),
   companyId: z.string().uuid().nullable().optional(),
 });
 

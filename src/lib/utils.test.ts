@@ -5,14 +5,11 @@ import {
   formatTime,
   formatWeekday,
   formatWeekdayShort,
-  formatWhatsapp,
   getFsyStartIso,
   initials,
   localToIso,
-  normalizeWhatsapp,
   toDateKey,
   toDatetimeLocal,
-  whatsappHref,
 } from "@/lib/utils";
 
 describe("initials", () => {
@@ -68,26 +65,6 @@ describe("Sao Paulo timezone boundary", () => {
   it("derives the Campinas day for events that cross the UTC date boundary", () => {
     // 22:20-03:00 is already 01:20 UTC the next day; the local day stays Feb 6.
     expect(toDateKey("2027-02-06T22:20:00-03:00")).toBe("2027-02-06");
-  });
-});
-
-describe("WhatsApp helpers", () => {
-  it("normalizes local Brazilian numbers", () => {
-    expect(normalizeWhatsapp("(11) 99999-9999")).toBe("5511999999999");
-    expect(normalizeWhatsapp("11 3333-4444")).toBe("551133334444");
-  });
-
-  it("keeps a number that already has the country code", () => {
-    expect(normalizeWhatsapp("+55 11 99999-9999")).toBe("5511999999999");
-  });
-
-  it("builds a wa.me link", () => {
-    expect(whatsappHref("(11) 99999-9999")).toBe("https://wa.me/5511999999999");
-  });
-
-  it("formats the number for display", () => {
-    expect(formatWhatsapp("5511999999999")).toBe("(11) 99999-9999");
-    expect(formatWhatsapp("551133334444")).toBe("(11) 3333-4444");
   });
 });
 

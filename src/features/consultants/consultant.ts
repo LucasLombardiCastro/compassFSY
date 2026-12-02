@@ -10,7 +10,6 @@ export interface ConsultantView {
   fullName: string;
   age: number | null;
   sex: ConsultantSex;
-  whatsapp: string;
   companyId: string | null;
 }
 
@@ -43,7 +42,6 @@ export function toConsultantView(
     fullName: row.consultant_name?.trim() || `${firstName} ${lastName}`.trim(),
     age: row.age && row.age > 0 ? row.age : null,
     sex: row.sex ?? inferConsultantSex(row.consultant_name),
-    whatsapp: row.whatsapp ?? "",
     companyId: row.company_id,
   };
 }

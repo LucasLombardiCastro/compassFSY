@@ -67,7 +67,6 @@ create table if not exists public.company_consultants (
   last_name text,
   age integer,
   sex text check (sex is null or sex in ('MALE', 'FEMALE')),
-  whatsapp text,
   consultant_name text not null,
   created_at timestamptz not null default now()
 );

@@ -118,3 +118,13 @@ sign-up could create a `DIRECTOR` profile.
 `createLeader` explicitly upserts the requested role after creating the user.
 
 Migration: `supabase/migrations/20261202_harden_handle_new_user.sql`.
+
+## 2026-12-02 — Remove `company_consultants.whatsapp`
+
+**Reason:** the field is no longer collected or displayed; reducing personal
+data stored is part of the privacy cleanup.
+
+Migration: `supabase/migrations/20261202_remove_whatsapp.sql`.
+
+Run only after deploying the code that no longer reads the column and after a
+verified manual backup.

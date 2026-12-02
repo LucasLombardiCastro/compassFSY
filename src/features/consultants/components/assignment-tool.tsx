@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, PersonStanding, UsersRound } from "lucide-react";
+import { PersonStanding, UsersRound } from "lucide-react";
 import { useMemo, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
@@ -16,7 +16,7 @@ import {
 import type { AdminCompany, AdminConsultant } from "@/features/admin/types";
 import { assignConsultant } from "@/features/consultants/actions";
 import { CONSULTANT_SEX_COLORS } from "@/lib/constants";
-import { cn, formatWhatsapp, whatsappHref } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 interface AssignmentToolProps {
   companies: AdminCompany[];
@@ -328,22 +328,6 @@ export function AssignmentTool({
               <p>
                 <span className="font-semibold">Companhia:</span>{" "}
                 {selectedCompanyName}
-              </p>
-              <p className="flex items-center gap-1.5">
-                <span className="font-semibold">WhatsApp:</span>
-                {selected.whatsapp ? (
-                  <a
-                    href={whatsappHref(selected.whatsapp)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-brand-cyanStrong underline-offset-4 hover:underline"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden />
-                    {formatWhatsapp(selected.whatsapp)}
-                  </a>
-                ) : (
-                  "—"
-                )}
               </p>
             </div>
           )}

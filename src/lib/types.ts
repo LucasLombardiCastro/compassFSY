@@ -39,7 +39,6 @@ export interface CompanyConsultant {
   last_name: string | null;
   age: number | null;
   sex: ConsultantSex | null;
-  whatsapp: string | null;
   consultant_name: string;
   created_at: string;
 }
