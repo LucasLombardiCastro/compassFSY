@@ -6,10 +6,18 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      production-dependencies:
+      production-minor-patch:
         dependency-type: production
-      development-dependencies:
+        update-types: ["minor", "patch"]
+      development-minor-patch:
         dependency-type: development
+        update-types: ["minor", "patch"]
+    ignore:
+      # Framework and runtime majors are upgraded manually in dedicated PRs.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # 0.x minor bumps can be breaking; decide these manually.
+      - dependency-name: "@supabase/ssr"
   - package-ecosystem: github-actions
     directory: /
     schedule:
