@@ -87,7 +87,7 @@ Authorization is enforced in application code (`requireAdmin`, `requireCompany`,
 
 | Function | Purpose | Security |
 |---|---|---|
-| `handle_new_user()` | Trigger on `auth.users` insert → creates a `profiles` row (default role `ASSISTANT_COORDINATOR`). | `SECURITY DEFINER` |
+| `handle_new_user()` | Trigger on `auth.users` insert → creates a `profiles` row, always as `ASSISTANT_COORDINATOR`. Roles from auth metadata are ignored. | `SECURITY DEFINER` |
 | `save_activity_plan(...)` | Upsert a plan, refreshing `updated_at`. | `SECURITY DEFINER` |
 | `toggle_activity_completed(...)` | Flip `is_completed` for an existing plan. | `SECURITY DEFINER` |
 
