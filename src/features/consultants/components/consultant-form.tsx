@@ -11,7 +11,6 @@ import type { AdminConsultant } from "@/features/admin/types";
 import { upsertConsultant } from "@/features/consultants/actions";
 import type { FormState } from "@/lib/action-result";
 import { CONSULTANT_SEXES } from "@/lib/constants";
-import { formatWhatsapp } from "@/lib/utils";
 
 interface ConsultantFormProps {
   consultant?: AdminConsultant;
@@ -120,23 +119,6 @@ export function ConsultantForm({
             ))}
           </select>
         </div>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="whatsapp">WhatsApp</Label>
-        <Input
-          id="whatsapp"
-          name="whatsapp"
-          type="tel"
-          inputMode="tel"
-          defaultValue={
-            consultant?.whatsapp
-              ? formatWhatsapp(consultant.whatsapp)
-              : undefined
-          }
-          placeholder="(11) 99999-9999"
-          required
-        />
       </div>
 
       <div className="space-y-2">

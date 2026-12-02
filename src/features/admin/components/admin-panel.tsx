@@ -20,7 +20,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BackupButton } from "@/features/admin/components/backup-button";
 import type {
   AdminCompany,
   AdminConsultant,
@@ -98,7 +97,6 @@ export function AdminPanel({
             Gestão de companhias, consultores, atividades e coordenação
           </p>
         </div>
-        <BackupButton />
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>

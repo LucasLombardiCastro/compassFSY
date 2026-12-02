@@ -5,12 +5,12 @@ import { leaderCreateSchema, leaderUpdateSchema } from "./schemas";
 const UUID = "11111111-1111-4111-8111-111111111111";
 
 describe("leader schemas", () => {
-  it("creates with a role and a 6+ character password", () => {
+  it("creates with a role and a 12+ character password", () => {
     expect(
       leaderCreateSchema.safeParse({
         fullName: "Maria Silva",
         email: "maria@example.com",
-        password: "abcdef",
+        password: "abcdefghijkl",
         role: "COORDINATOR",
       }).success
     ).toBe(true);
@@ -21,7 +21,7 @@ describe("leader schemas", () => {
       leaderCreateSchema.safeParse({
         fullName: "Maria Silva",
         email: "maria@example.com",
-        password: "abcdef",
+        password: "abcdefghijkl",
         role: "STAFF",
       }).success
     ).toBe(false);

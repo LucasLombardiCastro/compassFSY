@@ -22,9 +22,7 @@ export const clientEnv = clientEnvSchema.parse({
  */
 const serverEnvSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
-  SESSION_SECRET: z.string().min(1),
-  GITHUB_BACKUP_PAT: z.string().min(1).optional(),
-  GITHUB_BACKUP_REPO: z.string().min(1).optional(),
+  SESSION_SECRET: z.string().min(32),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -40,8 +38,6 @@ export function getServerEnv(): ServerEnv {
         (process.env.NODE_ENV === "production"
           ? undefined
           : "dev-only-insecure-secret-change-me"),
-      GITHUB_BACKUP_PAT: process.env.GITHUB_BACKUP_PAT,
-      GITHUB_BACKUP_REPO: process.env.GITHUB_BACKUP_REPO,
     });
   }
 

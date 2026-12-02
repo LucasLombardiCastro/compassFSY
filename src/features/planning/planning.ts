@@ -1,4 +1,4 @@
-import type { ActivityPlan, Company, FsyEvent } from "@/lib/types";
+import type { ActivityPlan, CompanySummary, FsyEvent } from "@/lib/types";
 
 interface PlanSlot {
   consultantIndex: number;
@@ -27,7 +27,7 @@ export interface PlanGroup {
 }
 
 export function buildCompanyPlanGroups(
-  companies: Company[],
+  companies: CompanySummary[],
   events: FsyEvent[],
   plans: ActivityPlan[],
   consultantsByCompany: (companyId: string) => string[]

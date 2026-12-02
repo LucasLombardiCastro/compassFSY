@@ -42,12 +42,12 @@ describe("leadershipLoginSchema", () => {
 });
 
 describe("changePasswordSchema", () => {
-  it("accepts a matching new password with at least 8 characters", () => {
+  it("accepts a matching new password with at least 12 characters", () => {
     expect(
       changePasswordSchema.safeParse({
-        currentPassword: "old-secret",
-        newPassword: "new-secret",
-        confirmPassword: "new-secret",
+        currentPassword: "old-secret-123",
+        newPassword: "new-secret-123",
+        confirmPassword: "new-secret-123",
       }).success
     ).toBe(true);
   });
@@ -55,7 +55,7 @@ describe("changePasswordSchema", () => {
   it("rejects a short or mismatched new password", () => {
     expect(
       changePasswordSchema.safeParse({
-        currentPassword: "old-secret",
+        currentPassword: "old-secret-123",
         newPassword: "short",
         confirmPassword: "short",
       }).success
@@ -63,8 +63,8 @@ describe("changePasswordSchema", () => {
 
     expect(
       changePasswordSchema.safeParse({
-        currentPassword: "old-secret",
-        newPassword: "new-secret",
+        currentPassword: "old-secret-123",
+        newPassword: "new-secret-123",
         confirmPassword: "different",
       }).success
     ).toBe(false);
@@ -73,9 +73,9 @@ describe("changePasswordSchema", () => {
   it("rejects reusing the current password", () => {
     expect(
       changePasswordSchema.safeParse({
-        currentPassword: "same-secret",
-        newPassword: "same-secret",
-        confirmPassword: "same-secret",
+        currentPassword: "same-secret-123",
+        newPassword: "same-secret-123",
+        confirmPassword: "same-secret-123",
       }).success
     ).toBe(false);
   });

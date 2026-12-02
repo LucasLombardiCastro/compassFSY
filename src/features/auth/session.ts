@@ -42,11 +42,22 @@ async function getProfileUser(): Promise<SessionUser | null> {
     .eq("id", user.id)
     .single();
 
+  // Fail closed: a Supabase Auth user without an explicit profile must not
+  // inherit a default role.
+  if (
+    !profile ||
+    (profile.role !== "DIRECTOR" &&
+      profile.role !== "COORDINATOR" &&
+      profile.role !== "ASSISTANT_COORDINATOR")
+  ) {
+    return null;
+  }
+
   return {
     type: "PROFILE",
     profileId: user.id,
-    fullName: profile?.full_name ?? user.email ?? "",
-    role: (profile?.role ?? "ASSISTANT_COORDINATOR") as ProfileRole,
+    fullName: profile.full_name || user.email || "",
+    role: profile.role,
   };
 }
 

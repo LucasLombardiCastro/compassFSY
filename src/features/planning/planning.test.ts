@@ -5,7 +5,7 @@ import {
   buildCompanyPlanGroups,
   completedCompanyEventIds,
 } from "@/features/planning/planning";
-import type { ActivityPlan, Company, FsyEvent } from "@/lib/types";
+import type { ActivityPlan, CompanySummary, FsyEvent } from "@/lib/types";
 
 const CREATED = "2027-01-01T00:00:00.000Z";
 
@@ -39,14 +39,12 @@ function makePlan(
   };
 }
 
-const company: Company = {
+const company: CompanySummary = {
   id: "company-1",
   name: "Companhia 1",
-  password_hash: "hash",
   scripture: "Escritura",
   assistant_coordinator_male_id: null,
   assistant_coordinator_female_id: null,
-  created_at: CREATED,
 };
 
 describe("buildCompanyPlanGroups", () => {

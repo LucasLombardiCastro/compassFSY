@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { isGuestUser, requireAdmin } from "@/features/auth/session";
+import { canManageRole } from "@/features/leaders/roles";
 import {
   leaderCreateSchema,
   leaderUpdateSchema,
@@ -31,6 +32,10 @@ export async function createLeader(
     return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
   }
 
+  if (!canManageRole(adminUser.role, parsed.data.role)) {
+    return { error: "Apenas o Casal Diretor pode criar coordenadores." };
+  }
+
   const admin = createAdminClient();
 
   const {
@@ -42,7 +47,6 @@ export async function createLeader(
     email_confirm: true,
     user_metadata: {
       full_name: parsed.data.fullName,
-      role: parsed.data.role,
     },
   });
 
@@ -94,6 +98,24 @@ export async function updateLeader(
 
   const admin = createAdminClient();
   const { id, fullName, role, password } = parsed.data;
+
+  const { data: target, error: targetError } = await admin
+    .from("profiles")
+    .select("role")
+    .eq("id", id)
+    .single();
+  if (targetError || !target) {
+    return { error: "Líder não encontrado." };
+  }
+
+  if (
+    !canManageRole(adminUser.role, target.role) ||
+    !canManageRole(adminUser.role, role)
+  ) {
+    return {
+      error: "Você não tem permissão para gerenciar este nível de acesso.",
+    };
+  }
 
   const { error: profileError } = await admin
     .from("profiles")

@@ -5,6 +5,9 @@ import { getServerEnv } from "@/lib/env";
 // Edge-safe company session helpers (no `next/headers` imports).
 // Safe to use from middleware.
 
+const SESSION_ISSUER = "compass-fsy";
+const SESSION_AUDIENCE = "compass-fsy-app";
+
 function secretKey() {
   return new TextEncoder().encode(getServerEnv().SESSION_SECRET);
 }
@@ -22,8 +25,10 @@ export async function signCompanySession(payload: CompanySessionPayload) {
   })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(payload.sub)
+    .setIssuer(SESSION_ISSUER)
+    .setAudience(SESSION_AUDIENCE)
     .setIssuedAt()
-    .setExpirationTime("30d")
+    .setExpirationTime("7d")
     .sign(secretKey());
 }
 
@@ -31,7 +36,11 @@ export async function verifyCompanySession(
   token: string
 ): Promise<CompanySessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, secretKey());
+    const { payload } = await jwtVerify(token, secretKey(), {
+      issuer: SESSION_ISSUER,
+      audience: SESSION_AUDIENCE,
+      algorithms: ["HS256"],
+    });
     if (payload.role !== "COMPANY" || !payload.sub) return null;
     return {
       sub: payload.sub as string,
@@ -49,6 +58,8 @@ export async function verifyCompanySession(
 export async function signGuestSession() {
   return new SignJWT({ role: "GUEST" })
     .setProtectedHeader({ alg: "HS256" })
+    .setIssuer(SESSION_ISSUER)
+    .setAudience(SESSION_AUDIENCE)
     .setIssuedAt()
     .setExpirationTime("7d")
     .sign(secretKey());
@@ -56,7 +67,11 @@ export async function signGuestSession() {
 
 export async function verifyGuestSession(token: string): Promise<boolean> {
   try {
-    const { payload } = await jwtVerify(token, secretKey());
+    const { payload } = await jwtVerify(token, secretKey(), {
+      issuer: SESSION_ISSUER,
+      audience: SESSION_AUDIENCE,
+      algorithms: ["HS256"],
+    });
     return payload.role === "GUEST";
   } catch {
     return false;

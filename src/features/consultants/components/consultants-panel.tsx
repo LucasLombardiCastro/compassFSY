@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  MessageCircle,
-  Pencil,
-  PersonStanding,
-  Plus,
-  Trash2,
-} from "lucide-react";
+import { Pencil, PersonStanding, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
@@ -23,7 +17,6 @@ import type { AdminCompany, AdminConsultant } from "@/features/admin/types";
 import { deleteConsultant } from "@/features/consultants/actions";
 import { ConsultantForm } from "@/features/consultants/components/consultant-form";
 import { CONSULTANT_SEX_COLORS } from "@/lib/constants";
-import { formatWhatsapp, whatsappHref } from "@/lib/utils";
 
 interface ConsultantsPanelProps {
   consultants: AdminConsultant[];
@@ -87,7 +80,6 @@ export function ConsultantsPanel({
                 <th className="px-3 py-3 font-semibold">Nome</th>
                 <th className="px-3 py-3 font-semibold">Sobrenome</th>
                 <th className="px-3 py-3 font-semibold">Idade</th>
-                <th className="px-3 py-3 font-semibold">WhatsApp</th>
                 <th className="px-3 py-3 font-semibold">Companhia</th>
                 <th className="px-4 py-3 text-right font-semibold">Ações</th>
               </tr>
@@ -95,7 +87,6 @@ export function ConsultantsPanel({
             <tbody>
               {consultants.map((consultant) => {
                 const isMale = consultant.sex === "MALE";
-                const whatsapp = consultant.whatsapp;
                 return (
                   <tr
                     key={consultant.id}
@@ -128,21 +119,6 @@ export function ConsultantsPanel({
                     </td>
                     <td className="px-3 py-3 tabular-nums">
                       {consultant.age ?? "—"}
-                    </td>
-                    <td className="px-3 py-3">
-                      {whatsapp ? (
-                        <a
-                          href={whatsappHref(whatsapp)}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 font-medium text-brand-cyanStrong underline-offset-4 hover:underline"
-                        >
-                          <MessageCircle className="h-4 w-4" aria-hidden />
-                          {formatWhatsapp(whatsapp)}
-                        </a>
-                      ) : (
-                        "—"
-                      )}
                     </td>
                     <td className="px-3 py-3 text-muted-foreground">
                       {consultant.companyId

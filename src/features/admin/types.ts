@@ -21,7 +21,6 @@ export interface AdminConsultant {
   fullName: string;
   age: number | null;
   sex: ConsultantSex;
-  whatsapp: string;
   companyId: string | null;
 }
 

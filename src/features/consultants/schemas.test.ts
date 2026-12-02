@@ -7,13 +7,11 @@ const base = {
   lastName: "Souza",
   age: "22",
   sex: "FEMALE",
-  whatsapp: "(11) 99999-9999",
 };
 
 describe("consultantUpsertSchema", () => {
-  it("normalizes the WhatsApp number", () => {
+  it("parses a valid consultant payload", () => {
     const parsed = consultantUpsertSchema.parse(base);
-    expect(parsed.whatsapp).toBe("5511999999999");
     expect(parsed.age).toBe(22);
   });
 
@@ -31,12 +29,6 @@ describe("consultantUpsertSchema", () => {
   it("rejects an invalid age", () => {
     expect(
       consultantUpsertSchema.safeParse({ ...base, age: "12" }).success
-    ).toBe(false);
-  });
-
-  it("rejects an invalid WhatsApp number", () => {
-    expect(
-      consultantUpsertSchema.safeParse({ ...base, whatsapp: "123" }).success
     ).toBe(false);
   });
 });

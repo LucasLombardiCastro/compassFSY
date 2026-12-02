@@ -29,7 +29,7 @@ begin
   values (
     new.id,
     coalesce(new.raw_user_meta_data ->> 'full_name', new.email),
-    coalesce(new.raw_user_meta_data ->> 'role', 'ASSISTANT_COORDINATOR')
+    'ASSISTANT_COORDINATOR'
   )
   on conflict (id) do nothing;
   return new;
@@ -67,7 +67,6 @@ create table if not exists public.company_consultants (
   last_name text,
   age integer,
   sex text check (sex is null or sex in ('MALE', 'FEMALE')),
-  whatsapp text,
   consultant_name text not null,
   created_at timestamptz not null default now()
 );

@@ -20,6 +20,15 @@ export interface Company {
   created_at: string;
 }
 
+/** Company fields that are safe to serialize to the browser. */
+export interface CompanySummary {
+  id: string;
+  name: string;
+  scripture: string;
+  assistant_coordinator_male_id: string | null;
+  assistant_coordinator_female_id: string | null;
+}
+
 export type ConsultantSex = "MALE" | "FEMALE";
 
 export interface CompanyConsultant {
@@ -30,7 +39,6 @@ export interface CompanyConsultant {
   last_name: string | null;
   age: number | null;
   sex: ConsultantSex | null;
-  whatsapp: string | null;
   consultant_name: string;
   created_at: string;
 }
