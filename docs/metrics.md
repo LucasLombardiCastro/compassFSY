@@ -2,7 +2,7 @@
 
 Source of truth for every progress metric shown on the dashboards. Generated from
 the real code in `src/features/dashboard/` and `src/features/planning/planning.ts`.
-This is the input to the machine-readable metric catalog (RAG foundation).
+This is the source of truth for dashboard metrics.
 
 ## Progress rules
 

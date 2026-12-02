@@ -287,7 +287,7 @@ was then run successfully and reported zero failures.
 | # | Decision | Why |
 |---|---|---|
 | 1 | **Deterministic hashes, not LLM judgment** | An LLM cannot guarantee a zero-difference result. Hashes can. |
-| 2 | **Opaque manifest, not committed full text** | The PDF is internal and the repo will be public. The manifest proves equality without storing another full copy of the manual. |
+| 2 | **Committed generated content + opaque hash manifest** | The PDF itself is not committed. The generated content is published with the app and the manifest proves fidelity. |
 | 3 | **Local PDF and local snapshot** | The PDF is already gitignored. CI must not depend on a private binary or Ghostscript. |
 | 4 | **Generated content, not hand-edited excerpts** | Hand editing caused the original drift. Generation makes the PDF the source of truth. |
 | 5 | **Human-audited source map** | The PDF's layout does not map one-to-one to the agenda model. The mapping must be explicit and reviewable. |
@@ -335,9 +335,8 @@ removed for “readability”. The gate makes those edits fail immediately.
 
 ### 6.5 Privacy and repository hygiene
 
-The PDF is internal and the repository will be public. Committing the full
-manual text or another full copy of it is undesirable. The opaque manifest lets
-the public repo verify fidelity without publishing a second full copy.
+The PDF itself is not committed. The generated content is published with the
+app; the opaque manifest lets reviewers verify fidelity without diffing the PDF.
 
 ### 6.6 Lower review cost
 
@@ -355,7 +354,7 @@ changes, the website changes. If the website wants different wording, that is a
 product/content decision that must first change the manual or be recorded as an
 explicit skip with a reason.
 
-### 7.2 The manual stays internal
+### 7.2 The PDF stays out of Git
 
 `Manual_Equipe.pdf` remains gitignored. The committed artifacts are:
 

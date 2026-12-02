@@ -137,6 +137,12 @@ export function PublicShell({ children }: PublicShellProps) {
                   </Link>
                 ))}
                 <Link
+                  href="/privacidade"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
+                >
+                  Privacidade
+                </Link>
+                <Link
                   href="/login"
                   className="text-sm font-semibold text-brand-yellow transition-colors hover:text-white"
                 >

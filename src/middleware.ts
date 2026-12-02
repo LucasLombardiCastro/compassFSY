@@ -15,6 +15,8 @@ const PROTECTED_ROUTES = ["/dashboard", "/agenda", "/admin"];
 const PUBLIC_PATHS = new Set([
   "/",
   "/sobre",
+  "/privacidade",
+  "/api/health",
   "/robots.txt",
   "/sitemap.xml",
   "/icon.png",
@@ -22,7 +24,12 @@ const PUBLIC_PATHS = new Set([
   "/favicon.ico",
 ]);
 
-const PUBLIC_PREFIXES = ["/_next/", "/images/", "/opengraph-image"];
+const PUBLIC_PREFIXES = [
+  "/_next/",
+  "/images/",
+  "/opengraph-image",
+  "/.well-known/",
+];
 
 // Internal training presentation. Authenticated staff only; guests are sent
 // back to the agenda even though they have a valid guest session.

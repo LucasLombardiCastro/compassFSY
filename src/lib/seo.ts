@@ -56,6 +56,12 @@ export const PUBLIC_ROUTES = [
     priority: 0.6,
     lastModified: "2026-11-29",
   },
+  {
+    path: "/privacidade",
+    changeFrequency: "yearly",
+    priority: 0.3,
+    lastModified: "2026-12-02",
+  },
 ] as const;
 
 const PRIVATE_ROUTES = ["/dashboard", "/agenda", "/admin", "/api/"] as const;

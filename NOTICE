@@ -1,0 +1,18 @@
+# Third-party content and brand assets
+
+The MIT license in `LICENSE` applies to the source code of this project.
+
+It does **not** grant rights to:
+
+- FSY logos, wordmarks, posters, theme artwork or videos in `public/images/brand/`;
+- the FSY Campinas 2027 team manual (`Manual_Equipe.pdf`, not committed) or its
+  generated excerpts;
+- the check-in presentation in `public/apresentacao/`;
+- any third-party fonts, icons or media not authored by the project owner.
+
+Those materials are used for a volunteer, non-commercial event tool and remain
+the property of their respective owners. This project is independent and is not
+an official website of The Church of Jesus Christ of Latter-day Saints or FSY.
+
+If you reuse the code, replace or remove these assets unless you have your own
+permission to use them.
