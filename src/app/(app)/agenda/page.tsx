@@ -20,8 +20,8 @@ import {
 import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ActivityPlan,
-  Company,
   CompanyConsultant,
+  CompanySummary,
   FsyEvent,
   Profile,
   TargetRole,
@@ -146,7 +146,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
 
   let allEvents: FsyEvent[];
   let myPlans: ActivityPlan[];
-  let allCompanies: Company[];
+  let allCompanies: CompanySummary[];
   let allConsultants: CompanyConsultant[];
   let allPlans: ActivityPlan[];
   let profiles: Profile[];
@@ -171,7 +171,12 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
     ] = await Promise.all([
       admin.from("events").select("*").order("start_time"),
       admin.from("activity_plans").select("*").eq("profile_id", user.profileId),
-      admin.from("companies").select("*").order("name"),
+      admin
+        .from("companies")
+        .select(
+          "id, name, scripture, assistant_coordinator_male_id, assistant_coordinator_female_id"
+        )
+        .order("name"),
       admin.from("company_consultants").select("*").order("created_at"),
       admin.from("activity_plans").select("*"),
       admin.from("profiles").select("*").order("full_name"),
@@ -180,7 +185,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
 
     allEvents = (eventsRes.data ?? []) as FsyEvent[];
     myPlans = myPlansRes.data as ActivityPlan[];
-    allCompanies = (companiesRes.data ?? []) as Company[];
+    allCompanies = (companiesRes.data ?? []) as CompanySummary[];
     allConsultants = consultantsRes.data ?? [];
     allPlans = allPlansRes.data as ActivityPlan[];
     profiles = (profilesRes.data ?? []) as Profile[];

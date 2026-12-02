@@ -19,8 +19,8 @@ import { GUEST_DISPLAY_NAME } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ActivityPlan,
-  Company,
   CompanyConsultant,
+  CompanySummary,
   FsyEvent,
   Profile,
   ProfileRole,
@@ -55,7 +55,7 @@ export default async function DashboardPage() {
   const effectiveName = isGuest ? GUEST_DISPLAY_NAME : user.fullName;
   const profileId = isGuest ? null : user.profileId;
 
-  let allCompanies: Company[];
+  let allCompanies: CompanySummary[];
   let events: FsyEvent[];
   let plans: ActivityPlan[];
   let profiles: Profile[];
@@ -71,14 +71,19 @@ export default async function DashboardPage() {
     const admin = createAdminClient();
     const [companiesRes, eventsRes, plansRes, coordinatorsRes, consultantsRes] =
       await Promise.all([
-        admin.from("companies").select("*").order("name"),
+        admin
+          .from("companies")
+          .select(
+            "id, name, scripture, assistant_coordinator_male_id, assistant_coordinator_female_id"
+          )
+          .order("name"),
         admin.from("events").select("*").order("start_time"),
         admin.from("activity_plans").select("*"),
         admin.from("profiles").select("*").order("full_name"),
         admin.from("company_consultants").select("*").order("created_at"),
       ]);
 
-    allCompanies = (companiesRes.data ?? []) as Company[];
+    allCompanies = (companiesRes.data ?? []) as CompanySummary[];
     events = (eventsRes.data ?? []) as FsyEvent[];
     plans = (plansRes.data ?? []) as ActivityPlan[];
     profiles = (coordinatorsRes.data ?? []) as Profile[];

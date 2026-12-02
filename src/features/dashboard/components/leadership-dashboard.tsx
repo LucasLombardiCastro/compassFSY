@@ -28,7 +28,12 @@ import {
   type PlanGroup,
 } from "@/features/planning/planning";
 import { ROLE_COLORS, ROLE_LABELS } from "@/lib/constants";
-import type { ActivityPlan, Company, FsyEvent, ProfileRole } from "@/lib/types";
+import type {
+  ActivityPlan,
+  CompanySummary,
+  FsyEvent,
+  ProfileRole,
+} from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface CoordinatorRow {
@@ -227,7 +232,7 @@ interface LeadershipDashboardProps {
   role: ProfileRole;
   displayName: string;
   fsyStartIso: string;
-  companies: Company[];
+  companies: CompanySummary[];
   events: FsyEvent[];
   plans: ActivityPlan[];
   coordinators: CoordinatorRow[];
@@ -238,7 +243,7 @@ interface LeadershipDashboardProps {
 }
 
 function companyCompletion(
-  company: Company,
+  company: CompanySummary,
   companyEvents: FsyEvent[],
   plans: ActivityPlan[],
   consultantCount: number

@@ -5,8 +5,8 @@ import {
 } from "@/features/consultants/code";
 import type {
   ActivityPlan,
-  Company,
   CompanyConsultant,
+  CompanySummary,
   FsyEvent,
   Profile,
   ProfileRole,
@@ -88,15 +88,13 @@ const COMPANY_SEEDS: CompanySeed[] = [
   },
 ];
 
-export function guestCompanies(): Company[] {
+export function guestCompanies(): CompanySummary[] {
   return COMPANY_SEEDS.map((seed, i) => ({
     id: companyId(i + 1),
     name: seed.name,
-    password_hash: "$2a$10$guestdemoonlyhashplaceholder000000000000000000",
     scripture: seed.scripture,
     assistant_coordinator_male_id: profileId(seed.male),
     assistant_coordinator_female_id: profileId(seed.female),
-    created_at: CREATED,
   }));
 }
 
