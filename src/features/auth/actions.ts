@@ -41,7 +41,7 @@ export async function loginCompany(
     .single();
 
   if (!company) {
-    return { error: "Companhia não encontrada" };
+    return { error: "Credenciais inválidas" };
   }
 
   const valid = await bcrypt.compare(
@@ -49,8 +49,13 @@ export async function loginCompany(
     company.password_hash
   );
   if (!valid) {
-    return { error: "Senha incorreta" };
+    return { error: "Credenciais inválidas" };
   }
+
+  // A company login replaces any previous Supabase Auth session so the app
+  // always runs with a single, explicit session type.
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.signOut();
 
   const token = await signCompanySession({
     sub: company.id,
@@ -60,11 +65,12 @@ export async function loginCompany(
 
   const cookieStore = await cookies();
   cookieStore.delete(GUEST_COOKIE);
+  cookieStore.delete(COMPANY_COOKIE);
   cookieStore.set(COMPANY_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 30,
+    maxAge: 60 * 60 * 24 * 7,
     path: "/",
   });
 
@@ -96,6 +102,7 @@ export async function loginLeadership(
 
   const cookieStore = await cookies();
   cookieStore.delete(GUEST_COOKIE);
+  cookieStore.delete(COMPANY_COOKIE);
 
   redirect("/dashboard");
 }

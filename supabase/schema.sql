@@ -29,7 +29,7 @@ begin
   values (
     new.id,
     coalesce(new.raw_user_meta_data ->> 'full_name', new.email),
-    coalesce(new.raw_user_meta_data ->> 'role', 'ASSISTANT_COORDINATOR')
+    'ASSISTANT_COORDINATOR'
   )
   on conflict (id) do nothing;
   return new;

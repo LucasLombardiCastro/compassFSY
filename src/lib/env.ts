@@ -22,7 +22,7 @@ export const clientEnv = clientEnvSchema.parse({
  */
 const serverEnvSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
-  SESSION_SECRET: z.string().min(1),
+  SESSION_SECRET: z.string().min(32),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

@@ -108,3 +108,13 @@ Both are shipped in
 `supabase/migrations/20261026120000_consultants_and_dress_code.sql` and reflected
 in `schema.sql`. They must be applied to the Supabase project before the new
 screens can write to those columns. This agent does not run SQL.
+
+## 2026-12-02 — Harden `handle_new_user()`
+
+**Problem:** the trigger trusted `raw_user_meta_data.role`, so a public
+sign-up could create a `DIRECTOR` profile.
+
+**Proposal:** always create `ASSISTANT_COORDINATOR`; the admin action
+`createLeader` explicitly upserts the requested role after creating the user.
+
+Migration: `supabase/migrations/20261202_harden_handle_new_user.sql`.

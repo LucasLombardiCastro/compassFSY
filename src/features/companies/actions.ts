@@ -50,7 +50,7 @@ export async function upsertCompany(
       assistant_coordinator_female_id: companyData.assistantCoordinatorFemaleId,
     };
     if (password) {
-      update.password_hash = await bcrypt.hash(password, 10);
+      update.password_hash = await bcrypt.hash(password, 12);
     }
 
     const { error } = await admin.from("companies").update(update).eq("id", id);
@@ -66,7 +66,7 @@ export async function upsertCompany(
       .from("companies")
       .insert({
         name: companyData.name,
-        password_hash: await bcrypt.hash(password, 10),
+        password_hash: await bcrypt.hash(password, 12),
         assistant_coordinator_male_id: companyData.assistantCoordinatorMaleId,
         assistant_coordinator_female_id:
           companyData.assistantCoordinatorFemaleId,
