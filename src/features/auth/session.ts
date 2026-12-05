@@ -107,13 +107,3 @@ export async function requireAdmin(): Promise<{
 export function isAdminRole(role: ProfileRole) {
   return role === "DIRECTOR" || role === "COORDINATOR";
 }
-
-export async function requireCompany(): Promise<{
-  type: "COMPANY";
-  companyId: string;
-  companyName: string;
-} | null> {
-  const user = await getSessionUser();
-  if (user?.type === "COMPANY") return user;
-  return null;
-}

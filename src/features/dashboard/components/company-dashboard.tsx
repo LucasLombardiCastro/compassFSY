@@ -102,10 +102,7 @@ export async function CompanyDashboard({ companyId }: CompanyDashboardProps) {
               <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                 {company.name}
               </h1>
-              <ScriptureEditor
-                companyId={companyId}
-                initialScripture={company.scripture}
-              />
+              <ScriptureEditor initialScripture={company.scripture} />
             </div>
           </div>
 

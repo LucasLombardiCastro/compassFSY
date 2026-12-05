@@ -40,7 +40,7 @@ src/
 │   ├── consultants/         # consultant profiles and assignment
 │   ├── leaders/             # leadership CRUD and role hierarchy
 │   ├── events/              # event CRUD
-│   ├── scripture/           # per-company scripture editor
+│   ├── scripture/           # per-company scripture display
 │   ├── admin/               # admin panel shell
 │   ├── marketing/           # landing page, public shell and content
 │   └── guest/               # guest mock data and UI
